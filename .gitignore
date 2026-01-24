@@ -1,0 +1,199 @@
+# ============================================
+# Fichiers et dossiers générés par Maven
+# ============================================
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# ============================================
+# Logs et fichiers temporaires
+# ============================================
+*.log
+*.log.*
+hs_err_pid*.log
+*.tmp
+*.temp
+*.cache
+*.pid
+*.seed
+*.pid.lock
+
+# ============================================
+# Fichiers système (Windows, macOS, Linux)
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*.bak
+*.backup
+*~
+
+# ============================================
+# IntelliJ IDEA
+# ============================================
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+.idea_modules/
+atlassian-ide-plugin.xml
+
+# ============================================
+# Eclipse/STS
+# ============================================
+.project
+.classpath
+.settings/
+bin/
+.metadata
+.loadpath
+.recommenders
+.factorypath
+.buildpath
+.target
+.externalToolBuilders/
+RemoteSystemsTempFiles/
+.cproject
+.autotools
+.tern-project
+
+# ============================================
+# VS Code / Cursor (éditeurs basés sur VS Code)
+# ============================================
+.vscode/
+.cursor/
+*.code-workspace
+.history/
+
+# ============================================
+# NetBeans
+# ============================================
+nbproject/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# ============================================
+# Java et compilation
+# ============================================
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+hs_err_pid*
+
+# ============================================
+# Test coverage et rapports
+# ============================================
+jacoco.exec
+*.ec
+*.coverage
+*.lcov
+*.clover
+coverage/
+.nyc_output/
+test-results/
+surefire-reports/
+failsafe-reports/
+
+# ============================================
+# Fichiers sensibles et configuration locale
+# ============================================
+.env
+.env.local
+.env.*.local
+secrets/
+credentials.json
+*.pem
+*.key
+*.cert
+config/local.properties
+application-local.yml
+application-local.properties
+
+# ============================================
+# Fichiers de règles et instructions locales
+# ============================================
+.cursor-rules.md
+*.rules.md
+instructions.md
+
+# ============================================
+# Node.js (si utilisé pour frontend/build tools)
+# ============================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+.pnp/
+.pnp.js
+
+# ============================================
+# Python (si utilisé pour scripts)
+# ============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# ============================================
+# Docker
+# ============================================
+.dockerignore
+docker-compose.override.yml
+
+# ============================================
+# Autres fichiers de build et outils
+# ============================================
+.gradle/
+build/
+.gradletasknamecache
+.gradle-tasks
+*.orig
+*.rej
+*.patch
+*.diff
+
+# ============================================
+# Documentation générée
+# ============================================
+site/
+docs/_build/
+javadoc/
+
+# ============================================
+# Fichiers de sauvegarde et temporaires
+# ============================================
+*.save
+*.sav
+*.old
+*.orig
+*#
+.#*
