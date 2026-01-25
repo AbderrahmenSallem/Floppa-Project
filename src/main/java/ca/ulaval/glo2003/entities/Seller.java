@@ -1,4 +1,3 @@
 package ca.ulaval.glo2003.entities;
 
-public class Seller {
-}
+public class Seller {}

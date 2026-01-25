@@ -1,4 +1,3 @@
 package ca.ulaval.glo2003.application.assemblers;
 
-public class SellerAssembler {
-}
+public class SellerAssembler {}

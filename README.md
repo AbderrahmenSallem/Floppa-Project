@@ -7,8 +7,13 @@
 
 ## Commandes
 
-### Compilation
+### Installation et compilation
 
+Télécharge toutes les dépendances et compile le projet :
+
+```
+mvn clean install
+```
 ```
 mvn compile
 ```
@@ -17,4 +22,14 @@ mvn compile
 
 ```
 mvn exec:java
+```
+
+### Formatage du code 
+Vérifie que le code respecte les règles de formatage définies par le projet :
+```
+mvn spotless:check
+```
+Vérifie que le code respecte les règles de formatage définies par le projet :
+```
+mvn spotless:apply
 ```

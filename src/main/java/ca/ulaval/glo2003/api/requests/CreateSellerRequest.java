@@ -1,4 +1,3 @@
 package ca.ulaval.glo2003.api.requests;
 
-public class CreateSellerRequest {
-}
+public class CreateSellerRequest {}

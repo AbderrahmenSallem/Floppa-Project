@@ -1,4 +1,3 @@
 package ca.ulaval.glo2003.entities;
 
-public class ProductFactory {
-}
+public class ProductFactory {}
