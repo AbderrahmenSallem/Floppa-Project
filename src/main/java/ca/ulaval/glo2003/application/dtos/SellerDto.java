@@ -1,4 +1,3 @@
 package ca.ulaval.glo2003.application.dtos;
 
-public class SellerDto {
-}
+public class SellerDto {}

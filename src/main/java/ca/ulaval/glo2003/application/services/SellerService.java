@@ -1,4 +1,3 @@
 package ca.ulaval.glo2003.application.services;
 
-public class SellerService {
-}
+public class SellerService {}
