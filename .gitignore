@@ -104,20 +104,6 @@ nbdist/
 hs_err_pid*
 
 # ============================================
-# Test coverage et rapports
-# ============================================
-jacoco.exec
-*.ec
-*.coverage
-*.lcov
-*.clover
-coverage/
-.nyc_output/
-test-results/
-surefire-reports/
-failsafe-reports/
-
-# ============================================
 # Fichiers sensibles et configuration locale
 # ============================================
 .env
