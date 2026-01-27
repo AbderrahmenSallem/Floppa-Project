@@ -1,6 +1,10 @@
 package ca.ulaval.glo2003;
 
 import ca.ulaval.glo2003.api.resources.HealthResource;
+import ca.ulaval.glo2003.api.resources.SellerResource;
+import ca.ulaval.glo2003.api.responses.ConstraintViolationExceptionMapper;
+import ca.ulaval.glo2003.api.responses.InvalidSellerAgeExceptionMapper;
+import ca.ulaval.glo2003.application.extensions.DependencyBinder;
 
 import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
 import org.glassfish.jersey.server.ResourceConfig;
@@ -11,7 +15,13 @@ public class Main {
   public static final String BASE_URI = "http://0.0.0.0:8080/";
 
   public static void startServer() {
-    final ResourceConfig rc = new ResourceConfig().register(new HealthResource());
+    final ResourceConfig rc =
+        new ResourceConfig()
+            .register(new HealthResource())
+            .register(new SellerResource())
+            .register(new DependencyBinder())
+            .register(ConstraintViolationExceptionMapper.class)
+            .register(InvalidSellerAgeExceptionMapper.class);
 
     GrizzlyHttpServerFactory.createHttpServer(URI.create(BASE_URI), rc);
   }
