@@ -18,16 +18,20 @@ public class SellerService implements ISellerService {
 
   @Override
   public Seller createSeller(SellerDto dto) {
+    EnsureValidSeller(dto);
+
+    Seller seller =
+        new SellerFactory().create(dto.name, dto.birthdate, dto.email, dto.phoneNumber, dto.bio);
+    repository.createSeller(seller);
+    return seller;
+  }
+
+  private void EnsureValidSeller(SellerDto dto) {
     if (dto.birthdate != null
         && !dto.birthdate.isEmpty()
         && LocalDate.now().getYear() - LocalDate.parse(dto.birthdate).getYear() < MIN_SELLER_AGE) {
       throw new InvalidSellerAgeException(
           String.format("Seller must be %s or older", MIN_SELLER_AGE));
     }
-
-    Seller seller =
-        new SellerFactory().create(dto.name, dto.birthdate, dto.email, dto.phoneNumber, dto.bio);
-    repository.createSeller(seller);
-    return seller;
   }
 }
