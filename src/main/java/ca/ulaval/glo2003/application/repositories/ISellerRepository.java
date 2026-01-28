@@ -1,0 +1,7 @@
+package ca.ulaval.glo2003.application.repositories;
+
+import ca.ulaval.glo2003.entities.Seller;
+
+public interface ISellerRepository {
+  public void createSeller(Seller seller);
+}
