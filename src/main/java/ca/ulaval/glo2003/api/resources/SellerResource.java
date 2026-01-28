@@ -1,5 +1,6 @@
 package ca.ulaval.glo2003.api.resources;
 
+import ca.ulaval.glo2003.api.requests.CreateSellerRequest;
 import ca.ulaval.glo2003.application.dtos.SellerDto;
 import ca.ulaval.glo2003.application.services.ISellerService;
 import ca.ulaval.glo2003.entities.Seller;
@@ -20,16 +21,22 @@ import java.net.URI;
 @Path("sellers")
 public class SellerResource {
 
-  @Inject private ISellerService sellerService;
+  private ISellerService sellerService;
+
+  @Inject
+  public SellerResource(ISellerService sellerService) {
+    this.sellerService = sellerService;
+  }
 
   @POST
   @Consumes(MediaType.APPLICATION_JSON)
   @Produces(MediaType.APPLICATION_JSON)
-  public Response createSeller(@Valid SellerDto sellerDto, @Context UriInfo uriInfo) {
+  public Response createSeller(@Valid CreateSellerRequest request, @Context UriInfo uriInfo) {
 
-    Seller seller = sellerService.createSeller(sellerDto);
+    SellerDto dto = new SellerDto(request);
+    Seller seller = sellerService.createSeller(dto);
 
-    URI location = uriInfo.getAbsolutePathBuilder().path(seller.getId().toString()).build();
+    URI location = uriInfo.getAbsolutePathBuilder().path(seller.getId()).build();
 
     return Response.created(location).build();
   }

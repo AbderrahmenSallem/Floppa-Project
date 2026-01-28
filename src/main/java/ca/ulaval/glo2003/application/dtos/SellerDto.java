@@ -1,12 +1,22 @@
 package ca.ulaval.glo2003.application.dtos;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import ca.ulaval.glo2003.api.requests.CreateSellerRequest;
 
 public class SellerDto {
-  @NotBlank public String name;
-  @NotNull public String birthdate;
-  @NotBlank public String email;
-  @NotBlank public String phoneNumber;
-  @NotBlank public String bio;
+  public String name;
+  public String birthdate;
+  public String email;
+  public String phoneNumber;
+  public String bio;
+
+  public SellerDto(){}
+
+  public SellerDto(CreateSellerRequest request)
+  {
+    name = request.name;
+    birthdate = request.birthdate;
+    email = request.email;
+    phoneNumber = request.phoneNumber;
+    bio = request.bio;
+  }
 }
