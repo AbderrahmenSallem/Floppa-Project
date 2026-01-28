@@ -32,8 +32,7 @@ public class ProductResource {
   @POST
   @Consumes(MediaType.APPLICATION_JSON)
   @Produces(MediaType.APPLICATION_JSON)
-  public Response createProduct(
-      @Valid CreateProductRequest createProductRequest, @Context UriInfo uriInfo) {
+  public Response createProduct(@Valid CreateProductRequest createProductRequest, @Context UriInfo uriInfo) {
     ProductDto dto = ProductAssembler.createProductDtoFromProductRequest(createProductRequest);
     Product product = productService.createProduct(dto);
     URI location = uriInfo.getAbsolutePathBuilder().path(product.getId()).build();
