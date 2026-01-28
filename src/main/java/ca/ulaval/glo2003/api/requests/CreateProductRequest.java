@@ -8,6 +8,6 @@ import jakarta.validation.constraints.NotNull;
 public class CreateProductRequest {
   @NotBlank public String title;
   @NotBlank public String description;
-  public double suggestedPrice;
+  @NotNull public Double suggestedPrice;
   @NotNull public ProductCategory category;
 }

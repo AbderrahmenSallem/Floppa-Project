@@ -16,4 +16,8 @@ public class SellerRepositoryLocal implements ISellerRepository {
   public void createSeller(Seller seller) {
     sellers.put(seller.getId(), seller);
   }
+
+  public boolean sellerExists(String sellerId) {
+    return sellers.containsKey(sellerId);
+  }
 }

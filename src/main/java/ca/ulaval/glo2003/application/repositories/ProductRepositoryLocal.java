@@ -8,12 +8,12 @@ public class ProductRepositoryLocal implements IProductRepository {
   private static final Map<String, Product> products = new HashMap<>();
 
   @Override
-  public void saveProduct(Product product) {
+  public void createProduct(Product product) {
     products.put(product.getId(), product);
   }
 
   @Override
-  public Optional<Product> findPorductById(String id) {
-    return Optional.ofNullable(products.get(id));
+  public boolean productExists(String id) {
+    return products.containsKey(id);
   }
 }

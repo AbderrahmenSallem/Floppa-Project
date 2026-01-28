@@ -34,4 +34,8 @@ public class SellerService implements ISellerService {
           String.format("Seller must be %s or older", MIN_SELLER_AGE));
     }
   }
+
+  public boolean sellerExists(String sellerId) {
+    return repository.sellerExists(sellerId);
+  }
 }

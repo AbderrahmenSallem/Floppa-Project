@@ -8,10 +8,7 @@ import ca.ulaval.glo2003.entities.Product;
 
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
-import jakarta.ws.rs.Consumes;
-import jakarta.ws.rs.POST;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -32,9 +29,9 @@ public class ProductResource {
   @POST
   @Consumes(MediaType.APPLICATION_JSON)
   @Produces(MediaType.APPLICATION_JSON)
-  public Response createProduct(@Valid CreateProductRequest createProductRequest, @Context UriInfo uriInfo) {
+  public Response createProduct(@HeaderParam("X-Seller-Id") String sellerId, @Valid CreateProductRequest createProductRequest, @Context UriInfo uriInfo) {
     ProductDto dto = ProductAssembler.createProductDtoFromProductRequest(createProductRequest);
-    Product product = productService.createProduct(dto);
+    Product product = productService.createProduct(dto, sellerId);
     URI location = uriInfo.getAbsolutePathBuilder().path(product.getId()).build();
     return Response.created(location).build();
   }

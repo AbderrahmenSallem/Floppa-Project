@@ -7,6 +7,6 @@ public class ProductFactory {
   public static Product createProduct(
       String title, String description, double price, ProductCategory category) {
     // Create a new Product with a generated unique ID
-    return new Product(title, description, price, category, IdGenerator.generateUniqueId());
+    return new Product(title, description, price, category, IdGenerator.generateGuid());
   }
 }
