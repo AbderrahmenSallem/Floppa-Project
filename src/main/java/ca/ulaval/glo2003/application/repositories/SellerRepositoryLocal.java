@@ -1,0 +1,19 @@
+package ca.ulaval.glo2003.application.repositories;
+
+import ca.ulaval.glo2003.entities.Seller;
+
+import java.util.HashMap;
+
+public class SellerRepositoryLocal implements ISellerRepository {
+
+  private HashMap<String, Seller> sellers;
+
+  public SellerRepositoryLocal() {
+    sellers = new HashMap<>();
+  }
+
+  @Override
+  public void createSeller(Seller seller) {
+    sellers.put(seller.getId(), seller);
+  }
+}
