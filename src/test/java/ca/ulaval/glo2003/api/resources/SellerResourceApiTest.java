@@ -1,181 +1,173 @@
 package ca.ulaval.glo2003.api.resources;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import ca.ulaval.glo2003.api.requests.CreateSellerRequest;
 import ca.ulaval.glo2003.api.responses.ConstraintViolationExceptionMapper;
 import ca.ulaval.glo2003.api.responses.InvalidSellerAgeExceptionMapper;
 import ca.ulaval.glo2003.application.services.ISellerService;
 import ca.ulaval.glo2003.entities.Seller;
+
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.Application;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+
 import org.glassfish.jersey.internal.inject.AbstractBinder;
 import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.test.JerseyTest;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
 public class SellerResourceApiTest extends JerseyTest {
 
-    private ISellerService sellerServiceMock = Mockito.mock(ISellerService.class);
+  private ISellerService sellerServiceMock = Mockito.mock(ISellerService.class);
 
-    @Override
-    protected Application configure() {
-        return new ResourceConfig(SellerResource.class)
-                .register(new AbstractBinder() {
-                    @Override
-                    protected void configure() {
-                        bind(sellerServiceMock).to(ISellerService.class);
-                    }
-                })
-                .register(ConstraintViolationExceptionMapper.class)
-                .register(InvalidSellerAgeExceptionMapper.class);
-    }
+  @Override
+  protected Application configure() {
+    return new ResourceConfig(SellerResource.class)
+        .register(
+            new AbstractBinder() {
+              @Override
+              protected void configure() {
+                bind(sellerServiceMock).to(ISellerService.class);
+              }
+            })
+        .register(ConstraintViolationExceptionMapper.class)
+        .register(InvalidSellerAgeExceptionMapper.class);
+  }
 
+  @Test
+  void createSeller_whenValidRequest_returns201() {
+    // Arrange
+    CreateSellerRequest request = new CreateSellerRequest();
+    request.name = "Alice";
+    request.birthdate = "2000-06-12";
+    request.email = "alice@mail.com";
+    request.phoneNumber = "1234567890";
+    request.bio = "Hi";
 
-    @Test
-    void createSeller_whenValidRequest_returns201() {
-        // Arrange
-        CreateSellerRequest request = new CreateSellerRequest();
-        request.name = "Alice";
-        request.birthdate = "2000-06-12";
-        request.email = "alice@mail.com";
-        request.phoneNumber = "1234567890";
-        request.bio = "Hi";
+    Seller fakeSeller =
+        new Seller(
+            request.name,
+            request.birthdate,
+            request.email,
+            request.phoneNumber,
+            request.bio,
+            "111",
+            "2000-06-12");
 
-        Seller fakeSeller = new Seller(
-                request.name,
-                request.birthdate,
-                request.email,
-                request.phoneNumber,
-                request.bio,
-                "111",
-                "2000-06-12"
-        );
+    Mockito.when(sellerServiceMock.createSeller(Mockito.any())).thenReturn(fakeSeller);
 
-        Mockito.when(sellerServiceMock.createSeller(Mockito.any()))
-                .thenReturn(fakeSeller);
+    // Act
+    Response response =
+        target("sellers").request(MediaType.APPLICATION_JSON).post(Entity.json(request));
 
-        // Act
-        Response response = target("sellers")
-                .request(MediaType.APPLICATION_JSON)
-                .post(Entity.json(request));
+    // Assert
+    assertThat(response.getStatus()).isEqualTo(201);
+    assertThat(response.getHeaderString("Location")).isNotNull();
+    Mockito.verify(sellerServiceMock).createSeller(Mockito.any());
+  }
 
-        // Assert
-        assertThat(response.getStatus()).isEqualTo(201);
-        assertThat(response.getHeaderString("Location")).isNotNull();
-        Mockito.verify(sellerServiceMock).createSeller(Mockito.any());
-    }
+  @Test
+  void createSeller_whenBirthdateIsEmpty_returns201() {
+    // Arrange
+    CreateSellerRequest request = new CreateSellerRequest();
+    request.name = "Alice";
+    request.birthdate = "";
+    request.email = "alice@mail.com";
+    request.phoneNumber = "1234567890";
+    request.bio = "Hi";
 
+    Seller fakeSeller =
+        new Seller(
+            request.name,
+            request.birthdate,
+            request.email,
+            request.phoneNumber,
+            request.bio,
+            "111",
+            "2000-06-12");
 
-    @Test
-    void createSeller_whenBirthdateIsEmpty_returns201() {
-        // Arrange
-        CreateSellerRequest request = new CreateSellerRequest();
-        request.name = "Alice";
-        request.birthdate = "";
-        request.email = "alice@mail.com";
-        request.phoneNumber = "1234567890";
-        request.bio = "Hi";
+    Mockito.when(sellerServiceMock.createSeller(Mockito.any())).thenReturn(fakeSeller);
 
-        Seller fakeSeller = new Seller(
-                request.name,
-                request.birthdate,
-                request.email,
-                request.phoneNumber,
-                request.bio,
-                "111",
-                "2000-06-12"
-        );
+    // Act
+    Response response =
+        target("sellers").request(MediaType.APPLICATION_JSON).post(Entity.json(request));
 
-        Mockito.when(sellerServiceMock.createSeller(Mockito.any()))
-                .thenReturn(fakeSeller);
+    // Assert
+    assertThat(response.getStatus()).isEqualTo(201);
+    assertThat(response.getHeaderString("Location")).isNotNull();
+    Mockito.verify(sellerServiceMock).createSeller(Mockito.any());
+  }
 
-        // Act
-        Response response = target("sellers")
-                .request(MediaType.APPLICATION_JSON)
-                .post(Entity.json(request));
+  @Test
+  void createSeller_whenNameMissing_returns400() {
+    CreateSellerRequest request = new CreateSellerRequest();
+    request.birthdate = "2000-06-12";
+    request.email = "alice@mail.com";
+    request.phoneNumber = "1234567890";
+    request.bio = "Hi";
 
-        // Assert
-        assertThat(response.getStatus()).isEqualTo(201);
-        assertThat(response.getHeaderString("Location")).isNotNull();
-        Mockito.verify(sellerServiceMock).createSeller(Mockito.any());
-    }
+    Response response =
+        target("sellers").request(MediaType.APPLICATION_JSON).post(Entity.json(request));
 
-    @Test
-    void createSeller_whenNameMissing_returns400() {
-        CreateSellerRequest request = new CreateSellerRequest();
-        request.birthdate = "2000-06-12";
-        request.email = "alice@mail.com";
-        request.phoneNumber = "1234567890";
-        request.bio = "Hi";
+    assertThat(response.getStatus()).isEqualTo(400);
+  }
 
-        Response response = target("sellers")
-                .request(MediaType.APPLICATION_JSON)
-                .post(Entity.json(request));
+  @Test
+  void createSeller_whenBirthdateMissing_returns400() {
+    CreateSellerRequest request = new CreateSellerRequest();
+    request.name = "Alice";
+    request.email = "alice@mail.com";
+    request.phoneNumber = "1234567890";
+    request.bio = "Hi";
 
-        assertThat(response.getStatus()).isEqualTo(400);
-    }
+    Response response =
+        target("sellers").request(MediaType.APPLICATION_JSON).post(Entity.json(request));
 
-    @Test
-    void createSeller_whenBirthdateMissing_returns400() {
-        CreateSellerRequest request = new CreateSellerRequest();
-        request.name = "Alice";
-        request.email = "alice@mail.com";
-        request.phoneNumber = "1234567890";
-        request.bio = "Hi";
+    assertThat(response.getStatus()).isEqualTo(400);
+  }
 
-        Response response = target("sellers")
-                .request(MediaType.APPLICATION_JSON)
-                .post(Entity.json(request));
+  @Test
+  void createSeller_whenEmailMissing_returns400() {
+    CreateSellerRequest request = new CreateSellerRequest();
+    request.name = "Alice";
+    request.birthdate = "2000-06-12";
+    request.phoneNumber = "1234567890";
+    request.bio = "Hi";
 
-        assertThat(response.getStatus()).isEqualTo(400);
-    }
+    Response response =
+        target("sellers").request(MediaType.APPLICATION_JSON).post(Entity.json(request));
 
-    @Test
-    void createSeller_whenEmailMissing_returns400() {
-        CreateSellerRequest request = new CreateSellerRequest();
-        request.name = "Alice";
-        request.birthdate = "2000-06-12";
-        request.phoneNumber = "1234567890";
-        request.bio = "Hi";
+    assertThat(response.getStatus()).isEqualTo(400);
+  }
 
-        Response response = target("sellers")
-                .request(MediaType.APPLICATION_JSON)
-                .post(Entity.json(request));
+  @Test
+  void createSeller_whenPhoneNumberMissing_returns400() {
+    CreateSellerRequest request = new CreateSellerRequest();
+    request.name = "Alice";
+    request.birthdate = "2000-06-12";
+    request.email = "alice@mail.com";
+    request.bio = "Hi";
 
-        assertThat(response.getStatus()).isEqualTo(400);
-    }
+    Response response =
+        target("sellers").request(MediaType.APPLICATION_JSON).post(Entity.json(request));
 
-    @Test
-    void createSeller_whenPhoneNumberMissing_returns400() {
-        CreateSellerRequest request = new CreateSellerRequest();
-        request.name = "Alice";
-        request.birthdate = "2000-06-12";
-        request.email = "alice@mail.com";
-        request.bio = "Hi";
+    assertThat(response.getStatus()).isEqualTo(400);
+  }
 
-        Response response = target("sellers")
-                .request(MediaType.APPLICATION_JSON)
-                .post(Entity.json(request));
+  @Test
+  void createSeller_whenBioMissing_returns400() {
+    CreateSellerRequest request = new CreateSellerRequest();
+    request.name = "Alice";
+    request.birthdate = "2000-06-12";
+    request.email = "alice@mail.com";
+    request.phoneNumber = "1234567890";
 
-        assertThat(response.getStatus()).isEqualTo(400);
-    }
+    Response response =
+        target("sellers").request(MediaType.APPLICATION_JSON).post(Entity.json(request));
 
-    @Test
-    void createSeller_whenBioMissing_returns400() {
-        CreateSellerRequest request = new CreateSellerRequest();
-        request.name = "Alice";
-        request.birthdate = "2000-06-12";
-        request.email = "alice@mail.com";
-        request.phoneNumber = "1234567890";
-
-        Response response = target("sellers")
-                .request(MediaType.APPLICATION_JSON)
-                .post(Entity.json(request));
-
-        assertThat(response.getStatus()).isEqualTo(400);
-    }
+    assertThat(response.getStatus()).isEqualTo(400);
+  }
 }

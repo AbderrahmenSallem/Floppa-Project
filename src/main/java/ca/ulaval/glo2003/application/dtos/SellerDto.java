@@ -9,10 +9,9 @@ public class SellerDto {
   public String phoneNumber;
   public String bio;
 
-  public SellerDto(){}
+  public SellerDto() {}
 
-  public SellerDto(CreateSellerRequest request)
-  {
+  public SellerDto(CreateSellerRequest request) {
     name = request.name;
     birthdate = request.birthdate;
     email = request.email;
