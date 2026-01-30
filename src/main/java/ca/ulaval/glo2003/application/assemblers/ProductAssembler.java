@@ -1,3 +1,23 @@
 package ca.ulaval.glo2003.application.assemblers;
 
-public class ProductAssembler {}
+import ca.ulaval.glo2003.api.requests.CreateProductRequest;
+import ca.ulaval.glo2003.application.dtos.ProductDto;
+import ca.ulaval.glo2003.entities.Product;
+import ca.ulaval.glo2003.entities.ProductFactory;
+
+public class ProductAssembler {
+
+  public static ProductDto createProductDtoFromProductRequest(CreateProductRequest productRequest) {
+    ProductDto productDtoFromRequest = new ProductDto();
+    productDtoFromRequest.title = productRequest.title;
+    productDtoFromRequest.description = productRequest.description;
+    productDtoFromRequest.category = productRequest.category;
+    productDtoFromRequest.price = productRequest.suggestedPrice;
+    return productDtoFromRequest;
+  }
+
+  public static Product createProductFromProductDto(ProductDto productDto) {
+    return ProductFactory.createProduct(
+        productDto.title, productDto.description, productDto.price, productDto.category);
+  }
+}
