@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import ca.ulaval.glo2003.api.requests.CreateProductRequest;
 import ca.ulaval.glo2003.api.responses.ConstraintViolationExceptionMapper;
 import ca.ulaval.glo2003.api.responses.InvalidProductPriceExceptionMapper;
+import ca.ulaval.glo2003.api.responses.JasonMappingCategoryExceptionMapper;
 import ca.ulaval.glo2003.api.responses.SellerNotFoundExceptionMapper;
 import ca.ulaval.glo2003.application.services.IProductService;
 import ca.ulaval.glo2003.entities.Product;
@@ -25,157 +26,170 @@ import org.mockito.Mockito;
 
 public class ProductResourceApiTest extends JerseyTest {
 
-    private IProductService productServiceMock = Mockito.mock(IProductService.class);
+  private IProductService productServiceMock = Mockito.mock(IProductService.class);
 
-    @Override
-    protected Application configure() {
-        return new ResourceConfig(ProductResource.class)
-                .register(
-                        new AbstractBinder() {
-                            @Override
-                            protected void configure() {
-                                bind(productServiceMock).to(IProductService.class);
-                            }
-                        })
-                .register(ConstraintViolationExceptionMapper.class)
-                .register(InvalidProductPriceExceptionMapper.class)
-                .register(SellerNotFoundExceptionMapper.class);
-    }
+  @Override
+  protected Application configure() {
+    return new ResourceConfig(ProductResource.class)
+        .register(
+            new AbstractBinder() {
+              @Override
+              protected void configure() {
+                bind(productServiceMock).to(IProductService.class);
+              }
+            })
+        .register(ConstraintViolationExceptionMapper.class)
+        .register(InvalidProductPriceExceptionMapper.class)
+        .register(JasonMappingCategoryExceptionMapper.class)
+        .register(SellerNotFoundExceptionMapper.class);
+  }
 
-    @Test
-    void createProduct_whenValidRequest_returns201() {
-        // Arrange
-        CreateProductRequest request = new CreateProductRequest();
-        request.title = "Phone";
-        request.description = "New phone";
-        request.suggestedPrice = 299.99;
-        request.category = ProductCategory.ELECTRONICS;
+  @Test
+  void createProduct_whenValidRequest_returns201() {
+    // Arrange
+    CreateProductRequest request = new CreateProductRequest();
+    request.title = "Phone";
+    request.description = "New phone";
+    request.suggestedPrice = 299.99;
+    request.category = ProductCategory.ELECTRONICS;
 
-        Product fakeProduct =
-                new Product(
-                        request.title,
-                        request.description,
-                        request.suggestedPrice,
-                        request.category,
-                        "111");
+    Product fakeProduct =
+        new Product(
+            request.title, request.description, request.suggestedPrice, request.category, "111");
 
-        Mockito.when(productServiceMock.createProduct(Mockito.any(), Mockito.anyString()))
-                .thenReturn(fakeProduct);
+    Mockito.when(productServiceMock.createProduct(Mockito.any(), Mockito.anyString()))
+        .thenReturn(fakeProduct);
 
-        // Act
-        Response response =
-                target("products")
-                        .request(MediaType.APPLICATION_JSON)
-                        .header("X-Seller-Id", "seller-123")
-                        .post(Entity.json(request));
+    // Act
+    Response response =
+        target("products")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Seller-Id", "seller-123")
+            .post(Entity.json(request));
 
-        // Assert
-        assertThat(response.getStatus()).isEqualTo(201);
-        assertThat(response.getHeaderString("Location")).isNotNull();
-        Mockito.verify(productServiceMock).createProduct(Mockito.any(), Mockito.anyString());
-    }
+    // Assert
+    assertThat(response.getStatus()).isEqualTo(201);
+    assertThat(response.getHeaderString("Location")).isNotNull();
+    Mockito.verify(productServiceMock).createProduct(Mockito.any(), Mockito.anyString());
+  }
 
-    @Test
-    void createProduct_whenTitleMissing_returns400() {
-        CreateProductRequest request = new CreateProductRequest();
-        request.description = "New phone";
-        request.suggestedPrice = 299.99;
-        request.category = ProductCategory.ELECTRONICS;
+  @Test
+  void createProduct_whenTitleMissing_returns400() {
+    CreateProductRequest request = new CreateProductRequest();
+    request.description = "New phone";
+    request.suggestedPrice = 299.99;
+    request.category = ProductCategory.ELECTRONICS;
 
-        Response response =
-                target("products")
-                        .request(MediaType.APPLICATION_JSON)
-                        .header("X-Seller-Id", "seller-123")
-                        .post(Entity.json(request));
+    Response response =
+        target("products")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Seller-Id", "seller-123")
+            .post(Entity.json(request));
 
-        assertThat(response.getStatus()).isEqualTo(400);
-    }
+    assertThat(response.getStatus()).isEqualTo(400);
+  }
 
-    @Test
-    void createProduct_whenDescriptionMissing_returns400() {
-        CreateProductRequest request = new CreateProductRequest();
-        request.title = "Phone";
-        request.suggestedPrice = 299.99;
-        request.category = ProductCategory.ELECTRONICS;
+  @Test
+  void createProduct_whenDescriptionMissing_returns400() {
+    CreateProductRequest request = new CreateProductRequest();
+    request.title = "Phone";
+    request.suggestedPrice = 299.99;
+    request.category = ProductCategory.ELECTRONICS;
 
-        Response response =
-                target("products")
-                        .request(MediaType.APPLICATION_JSON)
-                        .header("X-Seller-Id", "seller-123")
-                        .post(Entity.json(request));
+    Response response =
+        target("products")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Seller-Id", "seller-123")
+            .post(Entity.json(request));
 
-        assertThat(response.getStatus()).isEqualTo(400);
-    }
+    assertThat(response.getStatus()).isEqualTo(400);
+  }
 
-    @Test
-    void createProduct_whenSuggestedPriceMissing_returns400() {
-        CreateProductRequest request = new CreateProductRequest();
-        request.title = "Phone";
-        request.description = "New phone";
-        request.category = ProductCategory.ELECTRONICS;
+  @Test
+  void createProduct_whenSuggestedPriceMissing_returns400() {
+    CreateProductRequest request = new CreateProductRequest();
+    request.title = "Phone";
+    request.description = "New phone";
+    request.category = ProductCategory.ELECTRONICS;
 
-        Response response =
-                target("products")
-                        .request(MediaType.APPLICATION_JSON)
-                        .header("X-Seller-Id", "seller-123")
-                        .post(Entity.json(request));
+    Response response =
+        target("products")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Seller-Id", "seller-123")
+            .post(Entity.json(request));
 
-        assertThat(response.getStatus()).isEqualTo(400);
-    }
+    assertThat(response.getStatus()).isEqualTo(400);
+  }
 
-    @Test
-    void createProduct_whenCategoryMissing_returns400() {
-        CreateProductRequest request = new CreateProductRequest();
-        request.title = "Phone";
-        request.description = "New phone";
-        request.suggestedPrice = 299.99;
+  @Test
+  void createProduct_whenCategoryMissing_returns400() {
+    CreateProductRequest request = new CreateProductRequest();
+    request.title = "Phone";
+    request.description = "New phone";
+    request.suggestedPrice = 299.99;
 
-        Response response =
-                target("products")
-                        .request(MediaType.APPLICATION_JSON)
-                        .header("X-Seller-Id", "seller-123")
-                        .post(Entity.json(request));
+    Response response =
+        target("products")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Seller-Id", "seller-123")
+            .post(Entity.json(request));
 
-        assertThat(response.getStatus()).isEqualTo(400);
-    }
+    assertThat(response.getStatus()).isEqualTo(400);
+  }
 
-    @Test
-    void createProduct_whenServiceThrowsInvalidProductPrice_returns400() {
-        CreateProductRequest request = new CreateProductRequest();
-        request.title = "Phone";
-        request.description = "New phone";
-        request.suggestedPrice = 0.5;
-        request.category = ProductCategory.ELECTRONICS;
+  @Test
+  void createProduct_whenServiceThrowsInvalidProductPrice_returns400() {
+    CreateProductRequest request = new CreateProductRequest();
+    request.title = "Phone";
+    request.description = "New phone";
+    request.suggestedPrice = 0.5;
+    request.category = ProductCategory.ELECTRONICS;
 
-        Mockito.when(productServiceMock.createProduct(Mockito.any(), Mockito.anyString()))
-                .thenThrow(new InvalidProductPriceException("Price must be at least 1"));
+    Mockito.when(productServiceMock.createProduct(Mockito.any(), Mockito.anyString()))
+        .thenThrow(new InvalidProductPriceException("Price must be at least 1"));
 
-        Response response =
-                target("products")
-                        .request(MediaType.APPLICATION_JSON)
-                        .header("X-Seller-Id", "seller-123")
-                        .post(Entity.json(request));
+    Response response =
+        target("products")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Seller-Id", "seller-123")
+            .post(Entity.json(request));
 
-        assertThat(response.getStatus()).isEqualTo(400);
-    }
+    assertThat(response.getStatus()).isEqualTo(400);
+  }
 
-    @Test
-    void createProduct_whenServiceThrowsSellerNotFound_returns400() {
-        CreateProductRequest request = new CreateProductRequest();
-        request.title = "Phone";
-        request.description = "New phone";
-        request.suggestedPrice = 299.99;
-        request.category = ProductCategory.ELECTRONICS;
+  @Test
+  void createProduct_whenServiceThrowsSellerNotFound_returns400() {
+    CreateProductRequest request = new CreateProductRequest();
+    request.title = "Phone";
+    request.description = "New phone";
+    request.suggestedPrice = 299.99;
+    request.category = ProductCategory.ELECTRONICS;
 
-        Mockito.when(productServiceMock.createProduct(Mockito.any(), Mockito.anyString()))
-                .thenThrow(new SellerNotFoundException("Seller with id seller-123 not found"));
+    Mockito.when(productServiceMock.createProduct(Mockito.any(), Mockito.anyString()))
+        .thenThrow(new SellerNotFoundException("Seller with id seller-123 not found"));
 
-        Response response =
-                target("products")
-                        .request(MediaType.APPLICATION_JSON)
-                        .header("X-Seller-Id", "seller-123")
-                        .post(Entity.json(request));
+    Response response =
+        target("products")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Seller-Id", "seller-123")
+            .post(Entity.json(request));
 
-        assertThat(response.getStatus()).isEqualTo(400);
-    }
+    assertThat(response.getStatus()).isEqualTo(400);
+  }
+
+  @Test
+  void createProduct_whenCategoryIsInvalid_returns400() {
+    String invalidCategoryJson =
+        "{\"title\":\"Phone\",\"description\":\"New phone\","
+            + "\"suggestedPrice\":299.99,\"category\":\"FOODD\"}";
+
+    Response response =
+        target("products")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Seller-Id", "seller-123")
+            .post(Entity.json(invalidCategoryJson));
+
+    assertThat(response.getStatus()).isEqualTo(400);
+    Mockito.verifyNoInteractions(productServiceMock);
+  }
 }

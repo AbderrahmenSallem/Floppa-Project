@@ -22,100 +22,100 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
 public class ProductServiceTest {
-    @Mock private IProductRepository repository;
-    @Mock private ISellerRepository sellerRepository;
+  @Mock private IProductRepository repository;
+  @Mock private ISellerRepository sellerRepository;
 
-    @InjectMocks private ProductService service;
+  @InjectMocks private ProductService service;
 
-    @Test
-    void createProduct_whenValidProduct_shouldCreateProduct() {
-        // Arrange
-        ProductDto dto = new ProductDto();
-        dto.title = "Phone";
-        dto.description = "New phone";
-        dto.price = 299.99;
-        dto.category = ProductCategory.ELECTRONICS;
+  @Test
+  void createProduct_whenValidProduct_shouldCreateProduct() {
+    // Arrange
+    ProductDto dto = new ProductDto();
+    dto.title = "Phone";
+    dto.description = "New phone";
+    dto.price = 299.99;
+    dto.category = ProductCategory.ELECTRONICS;
 
-        when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
+    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
 
-        // Act
-        Product result = service.createProduct(dto, "seller-123");
+    // Act
+    Product result = service.createProduct(dto, "seller-123");
 
-        // Assert
-        verify(repository).createProduct(any());
-        assertThat(result.getTitle()).isEqualTo(dto.title);
-        assertThat(result.getDescription()).isEqualTo(dto.description);
-        assertThat(result.getPrice()).isEqualTo(dto.price);
-        assertThat(result.getCategory()).isEqualTo(dto.category);
-    }
+    // Assert
+    verify(repository).createProduct(any());
+    assertThat(result.getTitle()).isEqualTo(dto.title);
+    assertThat(result.getDescription()).isEqualTo(dto.description);
+    assertThat(result.getPrice()).isEqualTo(dto.price);
+    assertThat(result.getCategory()).isEqualTo(dto.category);
+  }
 
-    @Test
-    void createProduct_whenValidProduct_shouldHaveUniqueId() {
-        // Arrange
-        ProductDto dto = new ProductDto();
-        dto.title = "Phone";
-        dto.description = "New phone";
-        dto.price = 299.99;
-        dto.category = ProductCategory.ELECTRONICS;
+  @Test
+  void createProduct_whenValidProduct_shouldHaveUniqueId() {
+    // Arrange
+    ProductDto dto = new ProductDto();
+    dto.title = "Phone";
+    dto.description = "New phone";
+    dto.price = 299.99;
+    dto.category = ProductCategory.ELECTRONICS;
 
-        when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
+    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
 
-        // Act
-        Product result = service.createProduct(dto, "seller-123");
+    // Act
+    Product result = service.createProduct(dto, "seller-123");
 
-        // Assert
-        verify(repository).createProduct(any());
-        assertThat(result.getId()).isNotNull().isNotEmpty();
-    }
+    // Assert
+    verify(repository).createProduct(any());
+    assertThat(result.getId()).isNotNull().isNotEmpty();
+  }
 
-    @Test
-    void createProduct_whenValidProduct_shouldHaveCreatedAt() {
-        // Arrange
-        ProductDto dto = new ProductDto();
-        dto.title = "Phone";
-        dto.description = "New phone";
-        dto.price = 299.99;
-        dto.category = ProductCategory.ELECTRONICS;
+  @Test
+  void createProduct_whenValidProduct_shouldHaveCreatedAt() {
+    // Arrange
+    ProductDto dto = new ProductDto();
+    dto.title = "Phone";
+    dto.description = "New phone";
+    dto.price = 299.99;
+    dto.category = ProductCategory.ELECTRONICS;
 
-        when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
+    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
 
-        // Act
-        Product result = service.createProduct(dto, "seller-123");
+    // Act
+    Product result = service.createProduct(dto, "seller-123");
 
-        // Assert
-        verify(repository).createProduct(any());
-        assertThat(result.getCreatedAt()).isNotNull();
-    }
+    // Assert
+    verify(repository).createProduct(any());
+    assertThat(result.getCreatedAt()).isNotNull();
+  }
 
-    @Test
-    void createProduct_whenPriceBelowMinimum_shouldThrowInvalidProductPriceException() {
-        // Arrange
-        ProductDto dto = new ProductDto();
-        dto.title = "Phone";
-        dto.description = "New phone";
-        dto.price = 0.5;
-        dto.category = ProductCategory.ELECTRONICS;
+  @Test
+  void createProduct_whenPriceBelowMinimum_shouldThrowInvalidProductPriceException() {
+    // Arrange
+    ProductDto dto = new ProductDto();
+    dto.title = "Phone";
+    dto.description = "New phone";
+    dto.price = 0.5;
+    dto.category = ProductCategory.ELECTRONICS;
 
-        when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
+    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
 
-        // Act & Assert
-        assertThatThrownBy(() -> service.createProduct(dto, "seller-123"))
-                .isInstanceOf(InvalidProductPriceException.class);
-    }
+    // Act & Assert
+    assertThatThrownBy(() -> service.createProduct(dto, "seller-123"))
+        .isInstanceOf(InvalidProductPriceException.class);
+  }
 
-    @Test
-    void createProduct_whenSellerDoesNotExist_shouldThrowSellerNotFoundException() {
-        // Arrange
-        ProductDto dto = new ProductDto();
-        dto.title = "Phone";
-        dto.description = "New phone";
-        dto.price = 299.99;
-        dto.category = ProductCategory.ELECTRONICS;
+  @Test
+  void createProduct_whenSellerDoesNotExist_shouldThrowSellerNotFoundException() {
+    // Arrange
+    ProductDto dto = new ProductDto();
+    dto.title = "Phone";
+    dto.description = "New phone";
+    dto.price = 299.99;
+    dto.category = ProductCategory.ELECTRONICS;
 
-        when(sellerRepository.sellerExists("seller-123")).thenReturn(false);
+    when(sellerRepository.sellerExists("seller-123")).thenReturn(false);
 
-        // Act & Assert
-        assertThatThrownBy(() -> service.createProduct(dto, "seller-123"))
-                .isInstanceOf(SellerNotFoundException.class);
-    }
+    // Act & Assert
+    assertThatThrownBy(() -> service.createProduct(dto, "seller-123"))
+        .isInstanceOf(SellerNotFoundException.class);
+  }
 }

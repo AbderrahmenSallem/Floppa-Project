@@ -4,7 +4,6 @@ import java.util.UUID;
 
 public class IdGenerator {
 
-  // Generates a unique ID as a string
   public static String generateGuid() {
     return UUID.randomUUID().toString();
   }

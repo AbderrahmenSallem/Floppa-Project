@@ -6,8 +6,8 @@ import ca.ulaval.glo2003.application.repositories.IProductRepository;
 import ca.ulaval.glo2003.application.repositories.ISellerRepository;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.exceptions.InvalidProductPriceException;
-
 import ca.ulaval.glo2003.entities.exceptions.SellerNotFoundException;
+
 import jakarta.inject.Inject;
 
 public class ProductService implements IProductService {
@@ -33,7 +33,7 @@ public class ProductService implements IProductService {
   }
 
   private void ensureSellerExists(String sellerId) {
-    if(!sellerRepository.sellerExists(sellerId)) {
+    if (!sellerRepository.sellerExists(sellerId)) {
       throw new SellerNotFoundException("Seller with id " + sellerId + " not found");
     }
   }

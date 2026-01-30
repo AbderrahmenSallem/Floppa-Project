@@ -18,7 +18,7 @@ import java.net.URI;
 
 @Path("/products")
 public class ProductResource {
-
+  private final String SELLER_HEADER_KEY = "X-Seller-Id";
   private IProductService productService;
 
   @Inject
@@ -29,7 +29,10 @@ public class ProductResource {
   @POST
   @Consumes(MediaType.APPLICATION_JSON)
   @Produces(MediaType.APPLICATION_JSON)
-  public Response createProduct(@HeaderParam("X-Seller-Id") String sellerId, @Valid CreateProductRequest createProductRequest, @Context UriInfo uriInfo) {
+  public Response createProduct(
+      @HeaderParam(SELLER_HEADER_KEY) String sellerId,
+      @Valid CreateProductRequest createProductRequest,
+      @Context UriInfo uriInfo) {
     ProductDto dto = ProductAssembler.createProductDtoFromProductRequest(createProductRequest);
     Product product = productService.createProduct(dto, sellerId);
     URI location = uriInfo.getAbsolutePathBuilder().path(product.getId()).build();
