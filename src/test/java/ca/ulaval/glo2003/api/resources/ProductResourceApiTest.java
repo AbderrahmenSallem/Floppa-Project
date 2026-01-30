@@ -55,7 +55,12 @@ public class ProductResourceApiTest extends JerseyTest {
 
     Product fakeProduct =
         new Product(
-            request.title, request.description, request.suggestedPrice, request.category, "111");
+            request.title,
+            request.description,
+            request.suggestedPrice,
+            request.category,
+            "111",
+            "seller-123");
 
     Mockito.when(productServiceMock.createProduct(Mockito.any(), Mockito.anyString()))
         .thenReturn(fakeProduct);
@@ -158,7 +163,7 @@ public class ProductResourceApiTest extends JerseyTest {
   }
 
   @Test
-  void createProduct_whenServiceThrowsSellerNotFound_returns400() {
+  void createProduct_whenServiceThrowsSellerNotFound_returns404() {
     CreateProductRequest request = new CreateProductRequest();
     request.title = "Phone";
     request.description = "New phone";
@@ -174,7 +179,7 @@ public class ProductResourceApiTest extends JerseyTest {
             .header("X-Seller-Id", "seller-123")
             .post(Entity.json(request));
 
-    assertThat(response.getStatus()).isEqualTo(400);
+    assertThat(response.getStatus()).isEqualTo(404);
   }
 
   @Test

@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import ca.ulaval.glo2003.api.requests.CreateSellerRequest;
 import ca.ulaval.glo2003.api.responses.ConstraintViolationExceptionMapper;
 import ca.ulaval.glo2003.api.responses.InvalidSellerAgeExceptionMapper;
+import ca.ulaval.glo2003.api.responses.SellerNotFoundExceptionMapper;
 import ca.ulaval.glo2003.application.services.ISellerService;
 import ca.ulaval.glo2003.entities.Seller;
 
@@ -18,6 +19,8 @@ import org.glassfish.jersey.server.ResourceConfig;
 import org.glassfish.jersey.test.JerseyTest;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
+
+import java.util.ArrayList;
 
 public class SellerResourceApiTest extends JerseyTest {
 
@@ -34,7 +37,8 @@ public class SellerResourceApiTest extends JerseyTest {
               }
             })
         .register(ConstraintViolationExceptionMapper.class)
-        .register(InvalidSellerAgeExceptionMapper.class);
+        .register(InvalidSellerAgeExceptionMapper.class)
+        .register(SellerNotFoundExceptionMapper.class);
   }
 
   @Test
@@ -169,5 +173,41 @@ public class SellerResourceApiTest extends JerseyTest {
         target("sellers").request(MediaType.APPLICATION_JSON).post(Entity.json(request));
 
     assertThat(response.getStatus()).isEqualTo(400);
+  }
+
+  @Test
+  void getSeller_whenValidSellerId_returns200() {
+    // Arrange
+    String sellerId = "123";
+    Seller fakeSeller =
+        new Seller(
+            "Alice", "2000-06-12", "alice@mail.com", "1234567890", "Hi", sellerId, "2000-06-12");
+
+    Mockito.when(sellerServiceMock.getSeller(sellerId)).thenReturn(fakeSeller);
+    Mockito.when(sellerServiceMock.getProducts(sellerId)).thenReturn(new ArrayList<>());
+
+    // Act
+    Response response = target("sellers").path(sellerId).request(MediaType.APPLICATION_JSON).get();
+
+    // Assert
+    assertThat(response.getStatus()).isEqualTo(200);
+    Mockito.verify(sellerServiceMock).getSeller(sellerId);
+    Mockito.verify(sellerServiceMock).getProducts(sellerId);
+  }
+
+  @Test
+  void getSeller_whenSellerNotFound_returns404() {
+    // Arrange
+    String sellerId = "nonexistent";
+    Mockito.when(sellerServiceMock.getSeller(sellerId))
+        .thenThrow(
+            new ca.ulaval.glo2003.entities.exceptions.SellerNotFoundException("Seller not found"));
+
+    // Act
+    Response response = target("sellers").path(sellerId).request(MediaType.APPLICATION_JSON).get();
+
+    // Assert
+    assertThat(response.getStatus()).isEqualTo(404);
+    Mockito.verify(sellerServiceMock).getSeller(sellerId);
   }
 }

@@ -6,4 +6,6 @@ public interface ISellerRepository {
   public void createSeller(Seller seller);
 
   public boolean sellerExists(String sellerId);
+
+  public Seller getseller(String sellerId);
 }

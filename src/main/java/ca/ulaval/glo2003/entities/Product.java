@@ -10,15 +10,22 @@ public class Product {
   private final ProductCategory category;
   private final String id;
   private final Instant createdAt;
+  private final String sellerId;
 
   public Product(
-      String title, String description, double price, ProductCategory category, String id) {
+      String title,
+      String description,
+      double price,
+      ProductCategory category,
+      String id,
+      String sellerId) {
     this.title = title;
     this.description = description;
     this.price = price;
     this.category = category;
     this.id = id;
     this.createdAt = Instant.now();
+    this.sellerId = sellerId;
   }
 
   public String getTitle() {
@@ -43,5 +50,9 @@ public class Product {
 
   public Instant getCreatedAt() {
     return createdAt;
+  }
+
+  public String getSellerId() {
+    return sellerId;
   }
 }

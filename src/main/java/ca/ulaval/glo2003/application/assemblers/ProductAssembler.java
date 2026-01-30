@@ -7,17 +7,23 @@ import ca.ulaval.glo2003.entities.ProductFactory;
 
 public class ProductAssembler {
 
-  public static ProductDto createProductDtoFromProductRequest(CreateProductRequest productRequest) {
+  public static ProductDto createProductDtoFromProductRequest(
+      CreateProductRequest productRequest, String sellerId) {
     ProductDto productDtoFromRequest = new ProductDto();
     productDtoFromRequest.title = productRequest.title;
     productDtoFromRequest.description = productRequest.description;
     productDtoFromRequest.category = productRequest.category;
     productDtoFromRequest.price = productRequest.suggestedPrice;
+    productDtoFromRequest.sellerId = sellerId;
     return productDtoFromRequest;
   }
 
   public static Product createProductFromProductDto(ProductDto productDto) {
     return ProductFactory.createProduct(
-        productDto.title, productDto.description, productDto.price, productDto.category);
+        productDto.title,
+        productDto.description,
+        productDto.price,
+        productDto.category,
+        productDto.sellerId);
   }
 }

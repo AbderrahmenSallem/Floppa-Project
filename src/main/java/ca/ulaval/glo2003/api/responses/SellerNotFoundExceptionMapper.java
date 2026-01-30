@@ -11,6 +11,6 @@ public class SellerNotFoundExceptionMapper implements ExceptionMapper<SellerNotF
   public Response toResponse(SellerNotFoundException ex) {
     ApiError error = new ApiError("NOT_FOUND", ex.getMessage());
 
-    return Response.status(Response.Status.BAD_REQUEST).entity(error).build();
+    return Response.status(Response.Status.NOT_FOUND).entity(error).build();
   }
 }
