@@ -32,7 +32,7 @@ public class SellerServiceTest {
   @InjectMocks private SellerService service;
 
   @Test
-  void createSeller_whenValidSeller_shouldCreateSeller() {
+  void givenValidSeller_whenCreatingSeller_thenSellerShouldBeCreated() {
     // Arrange
     SellerDto dto = new SellerDto();
     dto.name = "Abdou";
@@ -54,7 +54,7 @@ public class SellerServiceTest {
   }
 
   @Test
-  void createSeller_whenValidSeller_shouldHaveUniqueId() {
+  void givenValidSeller_whenCreatingSeller_thenSellerShouldHaveUniqueId() {
     // Arrange
     SellerDto dto = new SellerDto();
     dto.name = "Azerbaijan";
@@ -72,7 +72,7 @@ public class SellerServiceTest {
   }
 
   @Test
-  void createSeller_whenValidSeller_shouldHaveCreationDate() {
+  void givenValidSeller_whenCreatingSeller_thenSellerShouldHaveCreationDate() {
     // Arrange
     SellerDto dto = new SellerDto();
     dto.name = "Azerbaijan";
@@ -90,7 +90,7 @@ public class SellerServiceTest {
   }
 
   @Test
-  void createSeller_whenInvalidSellerAge_shouldThrowInvalidSellerAgeException() {
+  void givenInvalidSellerAge_whenCreatingSeller_thenThrowInvalidSellerAgeException() {
     // Arrange
     SellerDto dto = new SellerDto();
     dto.name = "Alice";
@@ -105,7 +105,7 @@ public class SellerServiceTest {
   }
 
   @Test
-  void createSeller_whenBirthDateEmpty_shouldCreateSeller() {
+  void givenEmptyBirthDate_whenCreatingSeller_thenSellerShouldBeCreated() {
     // Arrange
     SellerDto dto = new SellerDto();
     dto.name = "Alice";
@@ -127,7 +127,7 @@ public class SellerServiceTest {
   }
 
   @Test
-  void getSeller_whenSellerExists_shouldReturnSeller() {
+  void givenExistingSeller_whenGettingSeller_thenSellerShouldBeReturned() {
     // Arrange
     String sellerId = "123";
     Seller expectedSeller =
@@ -147,7 +147,7 @@ public class SellerServiceTest {
   }
 
   @Test
-  void getSeller_whenSellerDoesNotExist_shouldThrowSellerNotFoundException() {
+  void givenNonExistingSeller_whenGettingSeller_thenThrowSellerNotFoundException() {
     // Arrange
     String sellerId = "nonexistent";
     Mockito.when(repository.sellerExists(sellerId)).thenReturn(false);
@@ -159,7 +159,7 @@ public class SellerServiceTest {
   }
 
   @Test
-  void getProducts_shouldReturnProductsForSeller() {
+  void givenSellerId_whenGettingProducts_thenProductsShouldBeReturned() {
     // Arrange
     String sellerId = "123";
     List<Product> expectedProducts = new ArrayList<>();
@@ -175,7 +175,7 @@ public class SellerServiceTest {
   }
 
   @Test
-  void sellerExists_whenSellerExists_shouldReturnTrue() {
+  void givenExistingSeller_whenCheckingSellerExists_thenReturnTrue() {
     // Arrange
     String sellerId = "123";
     Mockito.when(repository.sellerExists(sellerId)).thenReturn(true);
@@ -189,7 +189,7 @@ public class SellerServiceTest {
   }
 
   @Test
-  void sellerExists_whenSellerDoesNotExist_shouldReturnFalse() {
+  void givenNonExistingSeller_whenCheckingSellerExists_thenReturnFalse() {
     // Arrange
     String sellerId = "nonexistent";
     Mockito.when(repository.sellerExists(sellerId)).thenReturn(false);

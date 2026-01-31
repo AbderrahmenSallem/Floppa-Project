@@ -28,7 +28,7 @@ public class ProductServiceTest {
   @InjectMocks private ProductService service;
 
   @Test
-  void createProduct_whenValidProduct_shouldCreateProduct() {
+  void givenValidProduct_whenCreatingProduct_thenProductShouldBeCreated() {
     // Arrange
     ProductDto dto = new ProductDto();
     dto.title = "Phone";
@@ -50,7 +50,7 @@ public class ProductServiceTest {
   }
 
   @Test
-  void createProduct_whenValidProduct_shouldHaveUniqueId() {
+  void givenValidProduct_whenCreatingProduct_thenProductShouldHaveUniqueId() {
     // Arrange
     ProductDto dto = new ProductDto();
     dto.title = "Phone";
@@ -69,7 +69,7 @@ public class ProductServiceTest {
   }
 
   @Test
-  void createProduct_whenValidProduct_shouldHaveCreatedAt() {
+  void givenValidProduct_whenCreatingProduct_thenProductShouldHaveCreatedAt() {
     // Arrange
     ProductDto dto = new ProductDto();
     dto.title = "Phone";
@@ -88,7 +88,7 @@ public class ProductServiceTest {
   }
 
   @Test
-  void createProduct_whenPriceBelowMinimum_shouldThrowInvalidProductPriceException() {
+  void givenPriceBelowMinimum_whenCreatingProduct_thenThrowInvalidProductPriceException() {
     // Arrange
     ProductDto dto = new ProductDto();
     dto.title = "Phone";
@@ -104,7 +104,7 @@ public class ProductServiceTest {
   }
 
   @Test
-  void createProduct_whenSellerDoesNotExist_shouldThrowSellerNotFoundException() {
+  void givenNonExistingSeller_whenCreatingProduct_thenThrowSellerNotFoundException() {
     // Arrange
     ProductDto dto = new ProductDto();
     dto.title = "Phone";

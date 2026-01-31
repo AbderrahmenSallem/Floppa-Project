@@ -45,7 +45,7 @@ public class ProductResourceApiTest extends JerseyTest {
   }
 
   @Test
-  void createProduct_whenValidRequest_returns201() {
+  void givenValidRequest_whenCreatingProduct_thenReturn201() {
     // Arrange
     CreateProductRequest request = new CreateProductRequest();
     request.title = "Phone";
@@ -79,7 +79,7 @@ public class ProductResourceApiTest extends JerseyTest {
   }
 
   @Test
-  void createProduct_whenTitleMissing_returns400() {
+  void givenMissingTitle_whenCreatingProduct_thenReturn400() {
     CreateProductRequest request = new CreateProductRequest();
     request.description = "New phone";
     request.suggestedPrice = 299.99;
@@ -95,7 +95,7 @@ public class ProductResourceApiTest extends JerseyTest {
   }
 
   @Test
-  void createProduct_whenDescriptionMissing_returns400() {
+  void givenMissingDescription_whenCreatingProduct_thenReturn400() {
     CreateProductRequest request = new CreateProductRequest();
     request.title = "Phone";
     request.suggestedPrice = 299.99;
@@ -111,7 +111,7 @@ public class ProductResourceApiTest extends JerseyTest {
   }
 
   @Test
-  void createProduct_whenSuggestedPriceMissing_returns400() {
+  void givenMissingSuggestedPrice_whenCreatingProduct_thenReturn400() {
     CreateProductRequest request = new CreateProductRequest();
     request.title = "Phone";
     request.description = "New phone";
@@ -127,7 +127,7 @@ public class ProductResourceApiTest extends JerseyTest {
   }
 
   @Test
-  void createProduct_whenCategoryMissing_returns400() {
+  void givenMissingCategory_whenCreatingProduct_thenReturn400() {
     CreateProductRequest request = new CreateProductRequest();
     request.title = "Phone";
     request.description = "New phone";
@@ -143,7 +143,7 @@ public class ProductResourceApiTest extends JerseyTest {
   }
 
   @Test
-  void createProduct_whenServiceThrowsInvalidProductPrice_returns400() {
+  void givenInvalidProductPrice_whenCreatingProduct_thenReturn400() {
     CreateProductRequest request = new CreateProductRequest();
     request.title = "Phone";
     request.description = "New phone";
@@ -163,7 +163,7 @@ public class ProductResourceApiTest extends JerseyTest {
   }
 
   @Test
-  void createProduct_whenServiceThrowsSellerNotFound_returns404() {
+  void givenNonExistingSeller_whenCreatingProduct_thenReturn404() {
     CreateProductRequest request = new CreateProductRequest();
     request.title = "Phone";
     request.description = "New phone";
@@ -183,7 +183,7 @@ public class ProductResourceApiTest extends JerseyTest {
   }
 
   @Test
-  void createProduct_whenCategoryIsInvalid_returns400() {
+  void givenInvalidCategory_whenCreatingProduct_thenReturn400() {
     String invalidCategoryJson =
         "{\"title\":\"Phone\",\"description\":\"New phone\","
             + "\"suggestedPrice\":299.99,\"category\":\"FOODD\"}";

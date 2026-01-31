@@ -43,7 +43,7 @@ public class SellerResourceApiTest extends JerseyTest {
   }
 
   @Test
-  void createSeller_whenValidRequest_returns201() {
+  void givenValidRequest_whenCreatingSeller_thenReturn201() {
     // Arrange
     CreateSellerRequest request = new CreateSellerRequest();
     request.name = "Alice";
@@ -75,7 +75,7 @@ public class SellerResourceApiTest extends JerseyTest {
   }
 
   @Test
-  void createSeller_whenBirthdateIsEmpty_returns201() {
+  void givenEmptyBirthdate_whenCreatingSeller_thenReturn201() {
     // Arrange
     CreateSellerRequest request = new CreateSellerRequest();
     request.name = "Alice";
@@ -107,7 +107,7 @@ public class SellerResourceApiTest extends JerseyTest {
   }
 
   @Test
-  void createSeller_whenNameMissing_returns400() {
+  void givenMissingName_whenCreatingSeller_thenReturn400() {
     CreateSellerRequest request = new CreateSellerRequest();
     request.birthdate = "2000-06-12";
     request.email = "alice@mail.com";
@@ -121,7 +121,7 @@ public class SellerResourceApiTest extends JerseyTest {
   }
 
   @Test
-  void createSeller_whenBirthdateMissing_returns400() {
+  void givenMissingBirthdate_whenCreatingSeller_thenReturn400() {
     CreateSellerRequest request = new CreateSellerRequest();
     request.name = "Alice";
     request.email = "alice@mail.com";
@@ -135,7 +135,7 @@ public class SellerResourceApiTest extends JerseyTest {
   }
 
   @Test
-  void createSeller_whenEmailMissing_returns400() {
+  void givenMissingEmail_whenCreatingSeller_thenReturn400() {
     CreateSellerRequest request = new CreateSellerRequest();
     request.name = "Alice";
     request.birthdate = "2000-06-12";
@@ -149,7 +149,7 @@ public class SellerResourceApiTest extends JerseyTest {
   }
 
   @Test
-  void createSeller_whenPhoneNumberMissing_returns400() {
+  void givenMissingPhoneNumber_whenCreatingSeller_thenReturn400() {
     CreateSellerRequest request = new CreateSellerRequest();
     request.name = "Alice";
     request.birthdate = "2000-06-12";
@@ -163,7 +163,7 @@ public class SellerResourceApiTest extends JerseyTest {
   }
 
   @Test
-  void createSeller_whenBioMissing_returns400() {
+  void givenMissingBio_whenCreatingSeller_thenReturn400() {
     CreateSellerRequest request = new CreateSellerRequest();
     request.name = "Alice";
     request.birthdate = "2000-06-12";
@@ -177,7 +177,7 @@ public class SellerResourceApiTest extends JerseyTest {
   }
 
   @Test
-  void getSeller_whenValidSellerId_returns200() {
+  void givenValidSellerId_whenGettingSeller_thenReturn200() {
     // Arrange
     String sellerId = "123";
     Seller fakeSeller =
@@ -197,7 +197,7 @@ public class SellerResourceApiTest extends JerseyTest {
   }
 
   @Test
-  void getSeller_whenSellerNotFound_returns404() {
+  void givenNonExistingSeller_whenGettingSeller_thenReturn404() {
     // Arrange
     String sellerId = "nonexistent";
     Mockito.when(sellerServiceMock.getSeller(sellerId))
