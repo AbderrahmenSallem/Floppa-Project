@@ -20,4 +20,9 @@ public class SellerRepositoryLocal implements ISellerRepository {
   public boolean sellerExists(String sellerId) {
     return sellers.containsKey(sellerId);
   }
+
+  @Override
+  public Seller getseller(String sellerId) {
+    return sellers.get(sellerId);
+  }
 }

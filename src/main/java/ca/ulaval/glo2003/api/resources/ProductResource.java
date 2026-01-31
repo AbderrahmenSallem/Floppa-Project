@@ -33,7 +33,8 @@ public class ProductResource {
       @HeaderParam(SELLER_HEADER_KEY) String sellerId,
       @Valid CreateProductRequest createProductRequest,
       @Context UriInfo uriInfo) {
-    ProductDto dto = ProductAssembler.createProductDtoFromProductRequest(createProductRequest);
+    ProductDto dto =
+        ProductAssembler.createProductDtoFromProductRequest(createProductRequest, sellerId);
     Product product = productService.createProduct(dto, sellerId);
     URI location = uriInfo.getAbsolutePathBuilder().path(product.getId()).build();
     return Response.created(location).build();

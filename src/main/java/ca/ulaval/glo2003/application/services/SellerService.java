@@ -1,20 +1,25 @@
 package ca.ulaval.glo2003.application.services;
 
 import ca.ulaval.glo2003.application.dtos.SellerDto;
+import ca.ulaval.glo2003.application.repositories.IProductRepository;
 import ca.ulaval.glo2003.application.repositories.ISellerRepository;
+import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.Seller;
 import ca.ulaval.glo2003.entities.SellerFactory;
 import ca.ulaval.glo2003.entities.exceptions.InvalidSellerAgeException;
+import ca.ulaval.glo2003.entities.exceptions.SellerNotFoundException;
 
 import jakarta.inject.Inject;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class SellerService implements ISellerService {
 
   private static final int MIN_SELLER_AGE = 18;
 
   @Inject private ISellerRepository repository;
+  @Inject private IProductRepository productRepository;
 
   @Override
   public Seller createSeller(SellerDto dto) {
@@ -37,5 +42,18 @@ public class SellerService implements ISellerService {
 
   public boolean sellerExists(String sellerId) {
     return repository.sellerExists(sellerId);
+  }
+
+  @Override
+  public Seller getSeller(String sellerId) {
+    if (!repository.sellerExists(sellerId)) {
+      throw new SellerNotFoundException("Seller with id " + sellerId + " not found");
+    }
+    return repository.getseller(sellerId);
+  }
+
+  @Override
+  public List<Product> getProducts(String sellerId) {
+    return productRepository.getProducts(sellerId);
   }
 }

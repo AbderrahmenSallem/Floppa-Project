@@ -8,4 +8,5 @@ public class ProductDto {
   public String description;
   public double price;
   public ProductCategory category;
+  public String sellerId;
 }

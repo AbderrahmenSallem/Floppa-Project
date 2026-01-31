@@ -16,4 +16,11 @@ public class ProductRepositoryLocal implements IProductRepository {
   public boolean productExists(String id) {
     return products.containsKey(id);
   }
+
+  @Override
+  public List<Product> getProducts(String sellerId) {
+    return products.values().stream()
+        .filter(product -> product.getSellerId().equals(sellerId))
+        .toList();
+  }
 }

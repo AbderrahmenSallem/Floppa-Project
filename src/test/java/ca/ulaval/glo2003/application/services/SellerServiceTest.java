@@ -6,21 +6,28 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 
 import ca.ulaval.glo2003.application.dtos.SellerDto;
+import ca.ulaval.glo2003.application.repositories.IProductRepository;
 import ca.ulaval.glo2003.application.repositories.ISellerRepository;
+import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.Seller;
 import ca.ulaval.glo2003.entities.exceptions.InvalidSellerAgeException;
+import ca.ulaval.glo2003.entities.exceptions.SellerNotFoundException;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @ExtendWith(MockitoExtension.class)
 public class SellerServiceTest {
   @Mock private ISellerRepository repository;
+  @Mock private IProductRepository productRepository;
 
   @InjectMocks private SellerService service;
 
@@ -117,5 +124,81 @@ public class SellerServiceTest {
     assertThat(result.getBio()).isEqualTo(dto.bio);
     assertThat(result.getPhoneNumber()).isEqualTo(dto.phoneNumber);
     assertThat(result.getEmail()).isEqualTo(dto.email);
+  }
+
+  @Test
+  void getSeller_whenSellerExists_shouldReturnSeller() {
+    // Arrange
+    String sellerId = "123";
+    Seller expectedSeller =
+        new Seller(
+            "Alice", "2000-06-12", "alice@mail.com", "1234567890", "Hi", sellerId, "2024-01-30");
+
+    Mockito.when(repository.sellerExists(sellerId)).thenReturn(true);
+    Mockito.when(repository.getseller(sellerId)).thenReturn(expectedSeller);
+
+    // Act
+    Seller result = service.getSeller(sellerId);
+
+    // Assert
+    assertThat(result).isEqualTo(expectedSeller);
+    verify(repository).sellerExists(sellerId);
+    verify(repository).getseller(sellerId);
+  }
+
+  @Test
+  void getSeller_whenSellerDoesNotExist_shouldThrowSellerNotFoundException() {
+    // Arrange
+    String sellerId = "nonexistent";
+    Mockito.when(repository.sellerExists(sellerId)).thenReturn(false);
+
+    // Act & Assert
+    assertThatThrownBy(() -> service.getSeller(sellerId))
+        .isInstanceOf(SellerNotFoundException.class);
+    verify(repository).sellerExists(sellerId);
+  }
+
+  @Test
+  void getProducts_shouldReturnProductsForSeller() {
+    // Arrange
+    String sellerId = "123";
+    List<Product> expectedProducts = new ArrayList<>();
+
+    Mockito.when(productRepository.getProducts(sellerId)).thenReturn(expectedProducts);
+
+    // Act
+    List<Product> result = service.getProducts(sellerId);
+
+    // Assert
+    assertThat(result).isEqualTo(expectedProducts);
+    verify(productRepository).getProducts(sellerId);
+  }
+
+  @Test
+  void sellerExists_whenSellerExists_shouldReturnTrue() {
+    // Arrange
+    String sellerId = "123";
+    Mockito.when(repository.sellerExists(sellerId)).thenReturn(true);
+
+    // Act
+    boolean result = service.sellerExists(sellerId);
+
+    // Assert
+    assertThat(result).isTrue();
+    verify(repository).sellerExists(sellerId);
+  }
+
+  @Test
+  void sellerExists_whenSellerDoesNotExist_shouldReturnFalse() {
+    // Arrange
+    String sellerId = "nonexistent";
+    Mockito.when(repository.sellerExists(sellerId)).thenReturn(false);
+
+    // Act
+    boolean result = service.sellerExists(sellerId);
+
+    // Assert
+    assertThat(result).isFalse();
+    verify(repository).sellerExists(sellerId);
   }
 }
