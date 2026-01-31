@@ -1,13 +1,13 @@
 package ca.ulaval.glo2003.infrastructure.extensions;
 
-import ca.ulaval.glo2003.infrastructure.repositories.IProductRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.ISellerRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.ProductRepositoryLocal;
-import ca.ulaval.glo2003.infrastructure.repositories.SellerRepositoryLocal;
 import ca.ulaval.glo2003.application.services.IProductService;
 import ca.ulaval.glo2003.application.services.ISellerService;
 import ca.ulaval.glo2003.application.services.ProductService;
 import ca.ulaval.glo2003.application.services.SellerService;
+import ca.ulaval.glo2003.infrastructure.repositories.IProductRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.ISellerRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.ProductRepositoryLocal;
+import ca.ulaval.glo2003.infrastructure.repositories.SellerRepositoryLocal;
 
 import jakarta.inject.Singleton;
 

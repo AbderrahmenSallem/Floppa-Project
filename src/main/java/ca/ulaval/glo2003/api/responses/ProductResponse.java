@@ -1,17 +1,10 @@
 package ca.ulaval.glo2003.api.responses;
 
 import ca.ulaval.glo2003.entities.Product;
+
 import jakarta.json.bind.annotation.JsonbPropertyOrder;
 
-@JsonbPropertyOrder({
-        "id",
-        "createdAt",
-        "title",
-        "description",
-        "suggestedPrice",
-        "category"
-})
-
+@JsonbPropertyOrder({"id", "createdAt", "title", "description", "suggestedPrice", "category"})
 public class ProductResponse {
   public String id;
   public String createdAt;

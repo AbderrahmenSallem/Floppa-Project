@@ -2,20 +2,20 @@ package ca.ulaval.glo2003.api.responses;
 
 import ca.ulaval.glo2003.entities.Seller;
 
-import java.util.List;
 import jakarta.json.bind.annotation.JsonbPropertyOrder;
 
-@JsonbPropertyOrder({
-        "id",
-        "createdAt",
-        "name",
-        "birthdate",
-        "email",
-        "phoneNumber",
-        "bio",
-        "products"
-})
+import java.util.List;
 
+@JsonbPropertyOrder({
+  "id",
+  "createdAt",
+  "name",
+  "birthdate",
+  "email",
+  "phoneNumber",
+  "bio",
+  "products"
+})
 public class SellerResponse {
   public String id;
   public String createdAt;
