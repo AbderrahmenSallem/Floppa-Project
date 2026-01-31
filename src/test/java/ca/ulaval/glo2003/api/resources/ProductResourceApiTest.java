@@ -10,8 +10,8 @@ import ca.ulaval.glo2003.api.responses.SellerNotFoundExceptionMapper;
 import ca.ulaval.glo2003.application.services.IProductService;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductCategory;
-import ca.ulaval.glo2003.entities.exceptions.InvalidProductPriceException;
-import ca.ulaval.glo2003.entities.exceptions.SellerNotFoundException;
+import ca.ulaval.glo2003.entities.exceptions.productExceptions.InvalidProductPriceException;
+import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
 
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.Application;

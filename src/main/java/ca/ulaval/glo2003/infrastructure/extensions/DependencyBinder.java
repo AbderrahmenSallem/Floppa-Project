@@ -1,9 +1,9 @@
-package ca.ulaval.glo2003.application.extensions;
+package ca.ulaval.glo2003.infrastructure.extensions;
 
-import ca.ulaval.glo2003.application.repositories.IProductRepository;
-import ca.ulaval.glo2003.application.repositories.ISellerRepository;
-import ca.ulaval.glo2003.application.repositories.ProductRepositoryLocal;
-import ca.ulaval.glo2003.application.repositories.SellerRepositoryLocal;
+import ca.ulaval.glo2003.infrastructure.repositories.IProductRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.ISellerRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.ProductRepositoryLocal;
+import ca.ulaval.glo2003.infrastructure.repositories.SellerRepositoryLocal;
 import ca.ulaval.glo2003.application.services.IProductService;
 import ca.ulaval.glo2003.application.services.ISellerService;
 import ca.ulaval.glo2003.application.services.ProductService;

@@ -1,7 +1,7 @@
 package ca.ulaval.glo2003;
 
 import ca.ulaval.glo2003.api.responses.*;
-import ca.ulaval.glo2003.application.extensions.DependencyBinder;
+import ca.ulaval.glo2003.infrastructure.extensions.DependencyBinder;
 
 import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
 import org.glassfish.jersey.server.ResourceConfig;

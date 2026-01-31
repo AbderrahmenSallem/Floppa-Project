@@ -1,4 +1,7 @@
-package ca.ulaval.glo2003.entities;
+package ca.ulaval.glo2003.entities.factories;
+
+import ca.ulaval.glo2003.entities.IdGenerator;
+import ca.ulaval.glo2003.entities.Seller;
 
 import java.time.LocalDate;
 

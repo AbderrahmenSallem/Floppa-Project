@@ -9,6 +9,7 @@ import ca.ulaval.glo2003.api.responses.SellerNotFoundExceptionMapper;
 import ca.ulaval.glo2003.application.services.ISellerService;
 import ca.ulaval.glo2003.entities.Seller;
 
+import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.Application;
 import jakarta.ws.rs.core.MediaType;
@@ -201,7 +202,7 @@ public class SellerResourceApiTest extends JerseyTest {
     String sellerId = "nonexistent";
     Mockito.when(sellerServiceMock.getSeller(sellerId))
         .thenThrow(
-            new ca.ulaval.glo2003.entities.exceptions.SellerNotFoundException("Seller not found"));
+            new SellerNotFoundException("Seller not found"));
 
     // Act
     Response response = target("sellers").path(sellerId).request(MediaType.APPLICATION_JSON).get();

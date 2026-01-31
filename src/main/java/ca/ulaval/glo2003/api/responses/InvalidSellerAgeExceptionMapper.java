@@ -1,6 +1,6 @@
 package ca.ulaval.glo2003.api.responses;
 
-import ca.ulaval.glo2003.entities.exceptions.InvalidSellerAgeException;
+import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.InvalidSellerAgeException;
 
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;

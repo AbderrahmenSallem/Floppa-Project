@@ -2,11 +2,11 @@ package ca.ulaval.glo2003.application.services;
 
 import ca.ulaval.glo2003.application.assemblers.ProductAssembler;
 import ca.ulaval.glo2003.application.dtos.ProductDto;
-import ca.ulaval.glo2003.application.repositories.IProductRepository;
-import ca.ulaval.glo2003.application.repositories.ISellerRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.IProductRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.ISellerRepository;
 import ca.ulaval.glo2003.entities.Product;
-import ca.ulaval.glo2003.entities.exceptions.InvalidProductPriceException;
-import ca.ulaval.glo2003.entities.exceptions.SellerNotFoundException;
+import ca.ulaval.glo2003.entities.exceptions.productExceptions.InvalidProductPriceException;
+import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
 
 import jakarta.inject.Inject;
 

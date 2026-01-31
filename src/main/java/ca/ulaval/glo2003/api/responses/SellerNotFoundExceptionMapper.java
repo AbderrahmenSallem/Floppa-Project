@@ -1,6 +1,6 @@
 package ca.ulaval.glo2003.api.responses;
 
-import ca.ulaval.glo2003.entities.exceptions.SellerNotFoundException;
+import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
 
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;

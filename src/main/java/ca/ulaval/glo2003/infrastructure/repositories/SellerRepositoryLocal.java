@@ -1,4 +1,4 @@
-package ca.ulaval.glo2003.application.repositories;
+package ca.ulaval.glo2003.infrastructure.repositories;
 
 import ca.ulaval.glo2003.entities.Seller;
 

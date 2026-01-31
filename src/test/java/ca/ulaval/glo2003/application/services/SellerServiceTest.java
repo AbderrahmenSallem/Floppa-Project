@@ -6,12 +6,12 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 
 import ca.ulaval.glo2003.application.dtos.SellerDto;
-import ca.ulaval.glo2003.application.repositories.IProductRepository;
-import ca.ulaval.glo2003.application.repositories.ISellerRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.IProductRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.ISellerRepository;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.Seller;
-import ca.ulaval.glo2003.entities.exceptions.InvalidSellerAgeException;
-import ca.ulaval.glo2003.entities.exceptions.SellerNotFoundException;
+import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.InvalidSellerAgeException;
+import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

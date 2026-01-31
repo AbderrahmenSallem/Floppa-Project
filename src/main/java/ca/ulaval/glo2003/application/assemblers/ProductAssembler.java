@@ -3,7 +3,7 @@ package ca.ulaval.glo2003.application.assemblers;
 import ca.ulaval.glo2003.api.requests.CreateProductRequest;
 import ca.ulaval.glo2003.application.dtos.ProductDto;
 import ca.ulaval.glo2003.entities.Product;
-import ca.ulaval.glo2003.entities.ProductFactory;
+import ca.ulaval.glo2003.entities.factories.ProductFactory;
 
 public class ProductAssembler {
 
