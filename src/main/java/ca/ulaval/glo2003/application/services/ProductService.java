@@ -28,13 +28,13 @@ public class ProductService implements IProductService {
 
   private void ensureValidProductCreationParams(ProductDto dto) {
     if (dto.price < MIN_PRODUCT_PRICE) {
-      throw new InvalidProductPriceException("Price must be at least 1");
+      throw new InvalidProductPriceException("Price must be at least " + MIN_PRODUCT_PRICE);
     }
   }
 
   private void ensureSellerExists(String sellerId) {
     if (!sellerRepository.sellerExists(sellerId)) {
-      throw new SellerNotFoundException("Seller with id " + sellerId + " not found");
+      throw new SellerNotFoundException("Seller not found");
     }
   }
 }
