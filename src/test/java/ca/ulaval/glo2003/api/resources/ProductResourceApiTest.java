@@ -2,11 +2,12 @@ package ca.ulaval.glo2003.api.resources;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import ca.ulaval.glo2003.api.exceptionMappers.ProductExceptionMapper;
+import ca.ulaval.glo2003.api.exceptionMappers.SellerExceptionMapper;
+import ca.ulaval.glo2003.api.exceptionMappers.requests.RequestDeserializationExceptionMapper;
+import ca.ulaval.glo2003.api.exceptionMappers.requests.RequestValidationExceptionMapper;
 import ca.ulaval.glo2003.api.requests.CreateProductRequest;
-import ca.ulaval.glo2003.api.responses.ConstraintViolationExceptionMapper;
-import ca.ulaval.glo2003.api.responses.InvalidProductPriceExceptionMapper;
-import ca.ulaval.glo2003.api.responses.JasonMappingCategoryExceptionMapper;
-import ca.ulaval.glo2003.api.responses.SellerNotFoundExceptionMapper;
+import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
 import ca.ulaval.glo2003.application.services.IProductService;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductCategory;
@@ -24,6 +25,8 @@ import org.glassfish.jersey.test.JerseyTest;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
+import java.util.Map;
+
 public class ProductResourceApiTest extends JerseyTest {
 
   private IProductService productServiceMock = Mockito.mock(IProductService.class);
@@ -38,10 +41,10 @@ public class ProductResourceApiTest extends JerseyTest {
                 bind(productServiceMock).to(IProductService.class);
               }
             })
-        .register(ConstraintViolationExceptionMapper.class)
-        .register(InvalidProductPriceExceptionMapper.class)
-        .register(JasonMappingCategoryExceptionMapper.class)
-        .register(SellerNotFoundExceptionMapper.class);
+        .register(RequestValidationExceptionMapper.class)
+        .register(RequestDeserializationExceptionMapper.class)
+        .register(ProductExceptionMapper.class)
+        .register(SellerExceptionMapper.class);
   }
 
   @Test
@@ -92,6 +95,8 @@ public class ProductResourceApiTest extends JerseyTest {
             .post(Entity.json(request));
 
     assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("MISSING_PARAMETER");
   }
 
   @Test
@@ -108,6 +113,8 @@ public class ProductResourceApiTest extends JerseyTest {
             .post(Entity.json(request));
 
     assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("MISSING_PARAMETER");
   }
 
   @Test
@@ -124,6 +131,8 @@ public class ProductResourceApiTest extends JerseyTest {
             .post(Entity.json(request));
 
     assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("MISSING_PARAMETER");
   }
 
   @Test
@@ -140,6 +149,8 @@ public class ProductResourceApiTest extends JerseyTest {
             .post(Entity.json(request));
 
     assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("MISSING_PARAMETER");
   }
 
   @Test
@@ -160,6 +171,8 @@ public class ProductResourceApiTest extends JerseyTest {
             .post(Entity.json(request));
 
     assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("INVALID_PARAMETER");
   }
 
   @Test
@@ -180,21 +193,101 @@ public class ProductResourceApiTest extends JerseyTest {
             .post(Entity.json(request));
 
     assertThat(response.getStatus()).isEqualTo(404);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("NOT_FOUND");
   }
 
   @Test
   void givenInvalidCategory_whenCreatingProduct_thenReturn400() {
-    String invalidCategoryJson =
-        "{\"title\":\"Phone\",\"description\":\"New phone\","
-            + "\"suggestedPrice\":299.99,\"category\":\"FOODD\"}";
+    Map<String, Object> invalidCategoryPayload =
+        Map.of(
+            "title", "Phone",
+            "description", "New phone",
+            "suggestedPrice", 299.99,
+            "category", "FOODD");
 
     Response response =
         target("products")
             .request(MediaType.APPLICATION_JSON)
             .header("X-Seller-Id", "seller-123")
-            .post(Entity.json(invalidCategoryJson));
+            .post(Entity.json(invalidCategoryPayload));
 
     assertThat(response.getStatus()).isEqualTo(400);
     Mockito.verifyNoInteractions(productServiceMock);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("INVALID_PARAMETER");
+  }
+
+  @Test
+  void givenCaseInsensitiveCategory_whenCreatingProduct_thenReturn201() {
+    // Arrange
+    Map<String, Object> request =
+        Map.of(
+            "title", "Phone",
+            "description", "New phone",
+            "suggestedPrice", 299.99,
+            "category", "beauty");
+
+    Product fakeProduct =
+        new Product(
+            (String) request.get("title"),
+            (String) request.get("description"),
+            (Double) request.get("suggestedPrice"),
+            ProductCategory.BEAUTY,
+            "111",
+            "seller-123");
+
+    Mockito.when(productServiceMock.createProduct(Mockito.any(), Mockito.anyString()))
+        .thenReturn(fakeProduct);
+
+    // Act
+    Response response =
+        target("products")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Seller-Id", "seller-123")
+            .post(Entity.json(request));
+
+    // Assert
+    assertThat(response.getStatus()).isEqualTo(201);
+    assertThat(response.getHeaderString("Location")).isNotNull();
+    Mockito.verify(productServiceMock).createProduct(Mockito.any(), Mockito.eq("seller-123"));
+  }
+
+  @Test
+  void givenEmptyTitle_whenCreatingProduct_thenReturn400() {
+    CreateProductRequest request = new CreateProductRequest();
+    request.title = "";
+    request.description = "New phone";
+    request.suggestedPrice = 299.99;
+    request.category = ProductCategory.ELECTRONICS;
+
+    Response response =
+        target("products")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Seller-Id", "seller-123")
+            .post(Entity.json(request));
+
+    assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("INVALID_PARAMETER");
+  }
+
+  @Test
+  void givenEmptyDescription_whenCreatingProduct_thenReturn400() {
+    CreateProductRequest request = new CreateProductRequest();
+    request.title = "Phone";
+    request.description = "";
+    request.suggestedPrice = 299.99;
+    request.category = ProductCategory.ELECTRONICS;
+
+    Response response =
+        target("products")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Seller-Id", "seller-123")
+            .post(Entity.json(request));
+
+    assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("INVALID_PARAMETER");
   }
 }

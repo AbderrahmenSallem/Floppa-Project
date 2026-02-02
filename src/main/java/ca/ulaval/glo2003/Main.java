@@ -1,6 +1,9 @@
 package ca.ulaval.glo2003;
 
-import ca.ulaval.glo2003.api.responses.*;
+import ca.ulaval.glo2003.api.exceptionMappers.ProductExceptionMapper;
+import ca.ulaval.glo2003.api.exceptionMappers.SellerExceptionMapper;
+import ca.ulaval.glo2003.api.exceptionMappers.requests.RequestDeserializationExceptionMapper;
+import ca.ulaval.glo2003.api.exceptionMappers.requests.RequestValidationExceptionMapper;
 import ca.ulaval.glo2003.infrastructure.extensions.DependencyBinder;
 
 import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
@@ -16,11 +19,10 @@ public class Main {
         new ResourceConfig()
             .packages("ca.ulaval.glo2003.api.resources")
             .register(new DependencyBinder())
-            .register(ConstraintViolationExceptionMapper.class)
-            .register(InvalidSellerAgeExceptionMapper.class)
-            .register(InvalidProductPriceExceptionMapper.class)
-            .register(SellerNotFoundExceptionMapper.class)
-            .register(JasonMappingCategoryExceptionMapper.class);
+            .register(RequestDeserializationExceptionMapper.class)
+            .register(RequestValidationExceptionMapper.class)
+            .register(ProductExceptionMapper.class)
+            .register(SellerExceptionMapper.class);
 
     GrizzlyHttpServerFactory.createHttpServer(URI.create(BASE_URI), rc);
   }

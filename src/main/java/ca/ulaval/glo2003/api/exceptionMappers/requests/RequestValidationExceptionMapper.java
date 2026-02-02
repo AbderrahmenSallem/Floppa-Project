@@ -1,4 +1,6 @@
-package ca.ulaval.glo2003.api.responses;
+package ca.ulaval.glo2003.api.exceptionMappers.requests;
+
+import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
 
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
@@ -10,7 +12,7 @@ import jakarta.ws.rs.ext.Provider;
 import java.util.stream.StreamSupport;
 
 @Provider
-public class ConstraintViolationExceptionMapper
+public class RequestValidationExceptionMapper
     implements ExceptionMapper<ConstraintViolationException> {
 
   @Override
@@ -30,7 +32,7 @@ public class ConstraintViolationExceptionMapper
     String description = field + " is required";
 
     return Response.status(Response.Status.BAD_REQUEST)
-        .entity(new ApiError(errorCode, description))
+        .entity(new ApiErrorResponse(errorCode, description))
         .build();
   }
 }

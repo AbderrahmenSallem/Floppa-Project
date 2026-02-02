@@ -2,10 +2,11 @@ package ca.ulaval.glo2003.api.resources;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import ca.ulaval.glo2003.api.exceptionMappers.SellerExceptionMapper;
+import ca.ulaval.glo2003.api.exceptionMappers.requests.RequestDeserializationExceptionMapper;
+import ca.ulaval.glo2003.api.exceptionMappers.requests.RequestValidationExceptionMapper;
 import ca.ulaval.glo2003.api.requests.CreateSellerRequest;
-import ca.ulaval.glo2003.api.responses.ConstraintViolationExceptionMapper;
-import ca.ulaval.glo2003.api.responses.InvalidSellerAgeExceptionMapper;
-import ca.ulaval.glo2003.api.responses.SellerNotFoundExceptionMapper;
+import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
 import ca.ulaval.glo2003.application.services.ISellerService;
 import ca.ulaval.glo2003.entities.Seller;
 import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
@@ -37,9 +38,9 @@ public class SellerResourceApiTest extends JerseyTest {
                 bind(sellerServiceMock).to(ISellerService.class);
               }
             })
-        .register(ConstraintViolationExceptionMapper.class)
-        .register(InvalidSellerAgeExceptionMapper.class)
-        .register(SellerNotFoundExceptionMapper.class);
+        .register(RequestValidationExceptionMapper.class)
+        .register(RequestDeserializationExceptionMapper.class)
+        .register(SellerExceptionMapper.class);
   }
 
   @Test
@@ -118,6 +119,25 @@ public class SellerResourceApiTest extends JerseyTest {
         target("sellers").request(MediaType.APPLICATION_JSON).post(Entity.json(request));
 
     assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("MISSING_PARAMETER");
+  }
+
+  @Test
+  void givenEmptyName_whenCreatingSeller_thenReturn400() {
+    CreateSellerRequest request = new CreateSellerRequest();
+    request.birthdate = "2000-06-12";
+    request.email = "alice@mail.com";
+    request.phoneNumber = "1234567890";
+    request.bio = "Hi";
+    request.name = "";
+
+    Response response =
+        target("sellers").request(MediaType.APPLICATION_JSON).post(Entity.json(request));
+
+    assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("INVALID_PARAMETER");
   }
 
   @Test
@@ -132,6 +152,8 @@ public class SellerResourceApiTest extends JerseyTest {
         target("sellers").request(MediaType.APPLICATION_JSON).post(Entity.json(request));
 
     assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("MISSING_PARAMETER");
   }
 
   @Test
@@ -146,6 +168,8 @@ public class SellerResourceApiTest extends JerseyTest {
         target("sellers").request(MediaType.APPLICATION_JSON).post(Entity.json(request));
 
     assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("MISSING_PARAMETER");
   }
 
   @Test
@@ -160,6 +184,8 @@ public class SellerResourceApiTest extends JerseyTest {
         target("sellers").request(MediaType.APPLICATION_JSON).post(Entity.json(request));
 
     assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("MISSING_PARAMETER");
   }
 
   @Test
@@ -174,6 +200,8 @@ public class SellerResourceApiTest extends JerseyTest {
         target("sellers").request(MediaType.APPLICATION_JSON).post(Entity.json(request));
 
     assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("MISSING_PARAMETER");
   }
 
   @Test
@@ -209,5 +237,58 @@ public class SellerResourceApiTest extends JerseyTest {
     // Assert
     assertThat(response.getStatus()).isEqualTo(404);
     Mockito.verify(sellerServiceMock).getSeller(sellerId);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("NOT_FOUND");
+  }
+
+  @Test
+  void givenEmptyEmail_whenCreatingSeller_thenReturn400() {
+    CreateSellerRequest request = new CreateSellerRequest();
+    request.name = "Alice";
+    request.birthdate = "2000-06-12";
+    request.email = "";
+    request.phoneNumber = "1234567890";
+    request.bio = "Hi";
+
+    Response response =
+        target("sellers").request(MediaType.APPLICATION_JSON).post(Entity.json(request));
+
+    assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("INVALID_PARAMETER");
+  }
+
+  @Test
+  void givenEmptyPhoneNumber_whenCreatingSeller_thenReturn400() {
+    CreateSellerRequest request = new CreateSellerRequest();
+    request.name = "Alice";
+    request.birthdate = "2000-06-12";
+    request.email = "alice@mail.com";
+    request.phoneNumber = "";
+    request.bio = "Hi";
+
+    Response response =
+        target("sellers").request(MediaType.APPLICATION_JSON).post(Entity.json(request));
+
+    assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("INVALID_PARAMETER");
+  }
+
+  @Test
+  void givenEmptyBio_whenCreatingSeller_thenReturn400() {
+    CreateSellerRequest request = new CreateSellerRequest();
+    request.name = "Alice";
+    request.birthdate = "2000-06-12";
+    request.email = "alice@mail.com";
+    request.phoneNumber = "1234567890";
+    request.bio = "";
+
+    Response response =
+        target("sellers").request(MediaType.APPLICATION_JSON).post(Entity.json(request));
+
+    assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("INVALID_PARAMETER");
   }
 }
