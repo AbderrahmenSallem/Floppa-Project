@@ -219,6 +219,41 @@ public class ProductResourceApiTest extends JerseyTest {
   }
 
   @Test
+  void givenCaseInsensitiveCategory_whenCreatingProduct_thenReturn201() {
+    // Arrange
+    Map<String, Object> request =
+        Map.of(
+            "title", "Phone",
+            "description", "New phone",
+            "suggestedPrice", 299.99,
+            "category", "beauty");
+
+    Product fakeProduct =
+        new Product(
+            (String) request.get("title"),
+            (String) request.get("description"),
+            (Double) request.get("suggestedPrice"),
+            ProductCategory.BEAUTY,
+            "111",
+            "seller-123");
+
+    Mockito.when(productServiceMock.createProduct(Mockito.any(), Mockito.anyString()))
+        .thenReturn(fakeProduct);
+
+    // Act
+    Response response =
+        target("products")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Seller-Id", "seller-123")
+            .post(Entity.json(request));
+
+    // Assert
+    assertThat(response.getStatus()).isEqualTo(201);
+    assertThat(response.getHeaderString("Location")).isNotNull();
+    Mockito.verify(productServiceMock).createProduct(Mockito.any(), Mockito.eq("seller-123"));
+  }
+
+  @Test
   void givenEmptyTitle_whenCreatingProduct_thenReturn400() {
     CreateProductRequest request = new CreateProductRequest();
     request.title = "";
