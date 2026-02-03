@@ -208,7 +208,7 @@ public class SellerServiceTest {
             "Alice", "2000-06-12", "alice@mail.com", "1234567890", "Hi", sellerId, "2024-01-30");
 
     Mockito.when(repository.sellerExists(sellerId)).thenReturn(true);
-    Mockito.when(repository.getseller(sellerId)).thenReturn(expectedSeller);
+    Mockito.when(repository.getSellerById(sellerId)).thenReturn(expectedSeller);
 
     // Act
     Seller result = service.getSeller(sellerId);

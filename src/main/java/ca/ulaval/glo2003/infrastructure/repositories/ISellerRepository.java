@@ -7,5 +7,5 @@ public interface ISellerRepository {
 
   public boolean sellerExists(String sellerId);
 
-  public Seller getseller(String sellerId);
+  public Seller getSellerById(String sellerId);
 }

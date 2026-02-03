@@ -22,7 +22,7 @@ public class SellerRepositoryLocal implements ISellerRepository {
   }
 
   @Override
-  public Seller getseller(String sellerId) {
+  public Seller getSellerById(String sellerId) {
     return sellers.get(sellerId);
   }
 }

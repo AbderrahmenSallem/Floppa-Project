@@ -13,7 +13,6 @@ public class ProductExceptionMapper implements ExceptionMapper<ProductException>
 
   @Override
   public Response toResponse(ProductException ex) {
-
     String errorType;
     Response.Status status;
 

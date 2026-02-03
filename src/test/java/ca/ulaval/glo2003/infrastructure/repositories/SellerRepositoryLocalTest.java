@@ -45,7 +45,7 @@ public class SellerRepositoryLocalTest {
 
     // Act
     repository.createSeller(seller);
-    Seller result = repository.getseller(seller.getId());
+    Seller result = repository.getSellerById(seller.getId());
 
     // Assert
     assertThat(result).isEqualTo(seller);
@@ -69,7 +69,7 @@ public class SellerRepositoryLocalTest {
     String sellerId = "nonexistent-id";
 
     // Act
-    Seller result = repository.getseller(sellerId);
+    Seller result = repository.getSellerById(sellerId);
 
     // Assert
     assertThat(result).isNull();

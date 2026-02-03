@@ -23,7 +23,7 @@ public class SellerService implements ISellerService {
 
   @Override
   public Seller createSeller(SellerDto dto) {
-    EnsureValidSeller(dto);
+    ensureValidSeller(dto);
 
     Seller seller =
         new SellerFactory().create(dto.name, dto.birthdate, dto.email, dto.phoneNumber, dto.bio);
@@ -31,7 +31,7 @@ public class SellerService implements ISellerService {
     return seller;
   }
 
-  private void EnsureValidSeller(SellerDto dto) {
+  private void ensureValidSeller(SellerDto dto) {
     if (dto.birthdate != null
         && !dto.birthdate.isEmpty()
         && LocalDate.now().getYear() - LocalDate.parse(dto.birthdate).getYear() < MIN_SELLER_AGE) {
@@ -49,7 +49,7 @@ public class SellerService implements ISellerService {
     if (!repository.sellerExists(sellerId)) {
       throw new SellerNotFoundException("Seller with id " + sellerId + " not found");
     }
-    return repository.getseller(sellerId);
+    return repository.getSellerById(sellerId);
   }
 
   @Override
