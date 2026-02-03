@@ -1,0 +1,28 @@
+package ca.ulaval.glo2003.infrastructure.repositories;
+
+import ca.ulaval.glo2003.entities.Product;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class ProductRepositoryLocal implements IProductRepository {
+  private final Map<String, Product> products = new HashMap<>();
+
+  @Override
+  public void createProduct(Product product) {
+    products.put(product.getId(), product);
+  }
+
+  @Override
+  public boolean productExists(String id) {
+    return products.containsKey(id);
+  }
+
+  @Override
+  public List<Product> getProducts(String sellerId) {
+    return products.values().stream()
+        .filter(product -> product.getSellerId().equals(sellerId))
+        .toList();
+  }
+}
