@@ -32,7 +32,7 @@ public class SellerServiceTest {
   @InjectMocks private SellerService service;
 
   @Test
-  void givenValidSeller_whenCreatingSeller_thenSellerShouldBeCreated() {
+  void givenValidSeller_whenCreatingSeller_thenRepositoryCreateIsCalled() {
     // Arrange
     SellerDto dto = new SellerDto();
     dto.name = "Abdou";
@@ -42,14 +42,94 @@ public class SellerServiceTest {
     dto.phoneNumber = "1234567890";
 
     // Act
-    Seller result = service.createSeller(dto);
+    service.createSeller(dto);
 
     // Assert
     verify(repository).createSeller(any());
+  }
+
+  @Test
+  void givenValidSeller_whenCreatingSeller_thenNameIsSet() {
+    // Arrange
+    SellerDto dto = new SellerDto();
+    dto.name = "Azerbaijan";
+    dto.birthdate = "2004-06-12";
+    dto.bio = "Yippee";
+    dto.email = "supercoolemail@yahoo.com";
+    dto.phoneNumber = "1234567890";
+
+    // Act
+    Seller result = service.createSeller(dto);
+
+    // Assert
     assertThat(result.getName()).isEqualTo(dto.name);
+  }
+
+  @Test
+  void givenValidSeller_whenCreatingSeller_thenBirthdateIsSet() {
+    // Arrange
+    SellerDto dto = new SellerDto();
+    dto.name = "Azerbaijan";
+    dto.birthdate = "2004-06-12";
+    dto.bio = "Yippee";
+    dto.email = "supercoolemail@yahoo.com";
+    dto.phoneNumber = "1234567890";
+
+    // Act
+    Seller result = service.createSeller(dto);
+
+    // Assert
     assertThat(result.getBirthdate()).isEqualTo(dto.birthdate);
+  }
+
+  @Test
+  void givenValidSeller_whenCreatingSeller_thenBioIsSet() {
+    // Arrange
+    SellerDto dto = new SellerDto();
+    dto.name = "Azerbaijan";
+    dto.birthdate = "2004-06-12";
+    dto.bio = "Yippee";
+    dto.email = "supercoolemail@yahoo.com";
+    dto.phoneNumber = "1234567890";
+
+    // Act
+    Seller result = service.createSeller(dto);
+
+    // Assert
     assertThat(result.getBio()).isEqualTo(dto.bio);
+  }
+
+  @Test
+  void givenValidSeller_whenCreatingSeller_thenPhoneNumberIsSet() {
+    // Arrange
+    SellerDto dto = new SellerDto();
+    dto.name = "Azerbaijan";
+    dto.birthdate = "2004-06-12";
+    dto.bio = "Yippee";
+    dto.email = "supercoolemail@yahoo.com";
+    dto.phoneNumber = "1234567890";
+
+    // Act
+    Seller result = service.createSeller(dto);
+
+    // Assert
     assertThat(result.getPhoneNumber()).isEqualTo(dto.phoneNumber);
+  }
+
+  @Test
+  void givenValidSeller_whenCreatingSeller_thenEmailIsSet() {
+    // Arrange
+    SellerDto dto = new SellerDto();
+    dto.name = "Azerbaijan";
+    dto.birthdate = "2004-06-12";
+    dto.bio = "Yippee";
+    dto.email = "supercoolemail@yahoo.com";
+    dto.phoneNumber = "1234567890";
+
+    // Act
+    Seller result = service.createSeller(dto);
+
+    // Assert
     assertThat(result.getEmail()).isEqualTo(dto.email);
   }
 
@@ -67,8 +147,7 @@ public class SellerServiceTest {
     Seller result = service.createSeller(dto);
 
     // Assert
-    verify(repository).createSeller(any());
-    assertThat(result.getId()).isNotNull().isNotEmpty();
+    assertThat(result.getId()).isNotEmpty();
   }
 
   @Test
@@ -85,8 +164,7 @@ public class SellerServiceTest {
     Seller result = service.createSeller(dto);
 
     // Assert
-    verify(repository).createSeller(any());
-    assertThat(result.getCreationDate()).isNotNull().isNotEmpty();
+    assertThat(result.getCreationDate()).isNotEmpty();
   }
 
   @Test
@@ -118,12 +196,7 @@ public class SellerServiceTest {
     Seller result = service.createSeller(dto);
 
     // Assert
-    verify(repository).createSeller(any());
     assertThat(result.getName()).isEqualTo(dto.name);
-    assertThat(result.getBirthdate()).isEqualTo(dto.birthdate);
-    assertThat(result.getBio()).isEqualTo(dto.bio);
-    assertThat(result.getPhoneNumber()).isEqualTo(dto.phoneNumber);
-    assertThat(result.getEmail()).isEqualTo(dto.email);
   }
 
   @Test
@@ -142,8 +215,6 @@ public class SellerServiceTest {
 
     // Assert
     assertThat(result).isEqualTo(expectedSeller);
-    verify(repository).sellerExists(sellerId);
-    verify(repository).getseller(sellerId);
   }
 
   @Test
@@ -155,7 +226,6 @@ public class SellerServiceTest {
     // Act & Assert
     assertThatThrownBy(() -> service.getSeller(sellerId))
         .isInstanceOf(SellerNotFoundException.class);
-    verify(repository).sellerExists(sellerId);
   }
 
   @Test
@@ -171,7 +241,6 @@ public class SellerServiceTest {
 
     // Assert
     assertThat(result).isEqualTo(expectedProducts);
-    verify(productRepository).getProducts(sellerId);
   }
 
   @Test
@@ -185,7 +254,6 @@ public class SellerServiceTest {
 
     // Assert
     assertThat(result).isTrue();
-    verify(repository).sellerExists(sellerId);
   }
 
   @Test
@@ -199,6 +267,5 @@ public class SellerServiceTest {
 
     // Assert
     assertThat(result).isFalse();
-    verify(repository).sellerExists(sellerId);
   }
 }

@@ -1,4 +1,4 @@
-package ca.ulaval.glo2003.api.resources;
+package ca.ulaval.glo2003.integration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -6,6 +6,7 @@ import ca.ulaval.glo2003.api.exceptionMappers.SellerExceptionMapper;
 import ca.ulaval.glo2003.api.exceptionMappers.requests.RequestDeserializationExceptionMapper;
 import ca.ulaval.glo2003.api.exceptionMappers.requests.RequestValidationExceptionMapper;
 import ca.ulaval.glo2003.api.requests.CreateSellerRequest;
+import ca.ulaval.glo2003.api.resources.SellerResource;
 import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
 import ca.ulaval.glo2003.application.services.ISellerService;
 import ca.ulaval.glo2003.entities.Seller;
@@ -24,7 +25,7 @@ import org.mockito.Mockito;
 
 import java.util.ArrayList;
 
-public class SellerResourceApiTest extends JerseyTest {
+public class SellerIntegrationTest extends JerseyTest {
 
   private ISellerService sellerServiceMock = Mockito.mock(ISellerService.class);
 

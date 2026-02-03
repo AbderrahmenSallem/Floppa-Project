@@ -28,7 +28,25 @@ public class ProductServiceTest {
   @InjectMocks private ProductService service;
 
   @Test
-  void givenValidProduct_whenCreatingProduct_thenProductShouldBeCreated() {
+  void givenValidProduct_whenCreatingProduct_thenRepositoryCreateIsCalled() {
+    // Arrange
+    ProductDto dto = new ProductDto();
+    dto.title = "Phone";
+    dto.description = "New phone";
+    dto.price = 299.99;
+    dto.category = ProductCategory.ELECTRONICS;
+
+    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
+
+    // Act
+    service.createProduct(dto, "seller-123");
+
+    // Assert
+    verify(repository).createProduct(any());
+  }
+
+  @Test
+  void givenValidProduct_whenCreatingProduct_thenTitleIsSet() {
     // Arrange
     ProductDto dto = new ProductDto();
     dto.title = "Phone";
@@ -42,10 +60,60 @@ public class ProductServiceTest {
     Product result = service.createProduct(dto, "seller-123");
 
     // Assert
-    verify(repository).createProduct(any());
     assertThat(result.getTitle()).isEqualTo(dto.title);
+  }
+
+  @Test
+  void givenValidProduct_whenCreatingProduct_thenDescriptionIsSet() {
+    // Arrange
+    ProductDto dto = new ProductDto();
+    dto.title = "Phone";
+    dto.description = "New phone";
+    dto.price = 299.99;
+    dto.category = ProductCategory.ELECTRONICS;
+
+    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
+
+    // Act
+    Product result = service.createProduct(dto, "seller-123");
+
+    // Assert
     assertThat(result.getDescription()).isEqualTo(dto.description);
+  }
+
+  @Test
+  void givenValidProduct_whenCreatingProduct_thenPriceIsSet() {
+    // Arrange
+    ProductDto dto = new ProductDto();
+    dto.title = "Phone";
+    dto.description = "New phone";
+    dto.price = 299.99;
+    dto.category = ProductCategory.ELECTRONICS;
+
+    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
+
+    // Act
+    Product result = service.createProduct(dto, "seller-123");
+
+    // Assert
     assertThat(result.getPrice()).isEqualTo(dto.price);
+  }
+
+  @Test
+  void givenValidProduct_whenCreatingProduct_thenCategoryIsSet() {
+    // Arrange
+    ProductDto dto = new ProductDto();
+    dto.title = "Phone";
+    dto.description = "New phone";
+    dto.price = 299.99;
+    dto.category = ProductCategory.ELECTRONICS;
+
+    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
+
+    // Act
+    Product result = service.createProduct(dto, "seller-123");
+
+    // Assert
     assertThat(result.getCategory()).isEqualTo(dto.category);
   }
 
@@ -64,8 +132,7 @@ public class ProductServiceTest {
     Product result = service.createProduct(dto, "seller-123");
 
     // Assert
-    verify(repository).createProduct(any());
-    assertThat(result.getId()).isNotNull().isNotEmpty();
+    assertThat(result.getId()).isNotEmpty();
   }
 
   @Test
@@ -83,7 +150,6 @@ public class ProductServiceTest {
     Product result = service.createProduct(dto, "seller-123");
 
     // Assert
-    verify(repository).createProduct(any());
     assertThat(result.getCreatedAt()).isNotNull();
   }
 
