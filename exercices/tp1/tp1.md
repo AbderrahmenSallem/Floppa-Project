@@ -178,33 +178,52 @@ Le tableau de bord contient les colonnes suivantes :
 ---
 
 ## 6.1. GitHub Project
+![GitHub_Project](./images/tp1-project.png)
 
 ---
 
 ## 6.2. Milestone
 
+  Détails du milestone du TP1 incluant les issues associées et la date de fin  
+  
+![GitHub_Project](./images/tp1-milestone.png)
 ---
 
 ## 6.3. Issues
+1. Issue #Vérification de la qualité et propreté du code :
+   ![Issue_1](./images/tp1-issue-1.png)
 
+2. Issue #Bug-fix & Refactorisation et standardisation des Exception Mappers
+   ![Issue_2](./images/tp1-issue-2.png)
+
+3. Issue #Tests unitaires : création des vendeurs (POST /sellers)
+   ![Issue_3](./images/tp1-issue-3.png)
 ---
 
 ## 6.4. Pull requests
 
-1. 
+1. Pull request de la branche feature/tp1-create-product à develop pour l'issue Feature/tp1 create product
+![Pull_Request_1](./images/tp1-pr-1.png)
+![Pull_Request_1](./images/tp1-review-1.png)
+![Pull_Request_1](./images/tp1-review-1.1.png)
 
 ---
 
-2. 
-
+2. Pull request de la branche feature/tp1-get-seller à develop pour Feature/tp1 get seller 
+![Pull_Request_1](./images/tp1-pr-2.png)
+![Pull_Request_1](./images/tp1-review-2.png)
 ---
 
-3. 
-
+3. Pull request de la branche feature/tp1-create-seller à develop pour Feature/tp1 create seller
+![Pull_Request_1](./images/tp1-pr-3.png)
+![Pull_Request_1](./images/tp1-review-3.png)
 ---
 
-## 6.5. Arbre de commits
+## 6.5. Arbre de commits:
 
+Aperçu de l'arbre des commits 
+
+![Arbre_Commits](./images/tp1-commit-tree.png)
 ---
 
 ### Utilisation de ChatGPT / Copilot:
