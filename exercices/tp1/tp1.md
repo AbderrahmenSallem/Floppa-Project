@@ -18,7 +18,7 @@ Il couvre les aspects suivants :
 
 ## 1. Fichiers ignorés
 
-Nous utilisons des fichiers ignorés afin d’éviter de versionner des fichiers générés automatiquement, spécifiques à l’environnement local ou inutiles pour le projet.
+Nous utilisons un fichier .gitignore afin d’éviter de versionner des fichiers générés automatiquement, spécifiques à l’environnement local ou inutiles pour le projet.
 
 ### Fichiers et dossiers ignorés
 
