@@ -235,5 +235,6 @@ Nous avons également utilisé ChatGPT afin de concevoir une architecture logici
 ## Sources
 
 - GitHub Documentation  
-- Conventional Commits  
-- Git Flow  
+- [Conventional Commits](https://www.conventionalcommits.org/)
+- [Git Flow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow)
+
