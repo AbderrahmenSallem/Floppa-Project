@@ -127,7 +127,11 @@ Notre diagramme d'architecture simplifié :
 ###### Surévaluation de la centralisation autour de 
 
   - **Problème** : 
-  - **Solution potentielle** : 
+  - **Solution potentielle** :
+    
+## Déclaration d'utilisation de l'IA:
+
+**Outils d'IA utilisés :**
   
 
 
