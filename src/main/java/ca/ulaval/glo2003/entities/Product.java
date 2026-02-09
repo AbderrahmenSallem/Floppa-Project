@@ -4,6 +4,7 @@ import java.time.Instant;
 
 public class Product {
 
+  private final String title;
   private final String description;
   private final double price;
   private final ProductCategory category;
