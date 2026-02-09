@@ -27,7 +27,7 @@ class ProductAssemblerTest {
 
     ProductDto dto = ProductAssembler.createProductDtoFromProductRequest(request, SELLER_ID);
 
-    assertThat(dto.title).isEqualTo("not the title >:(");
+    assertThat(dto.title).isEqualTo(TITLE);
   }
 
   @Test
