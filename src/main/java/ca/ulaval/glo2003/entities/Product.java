@@ -2,9 +2,9 @@ package ca.ulaval.glo2003.entities;
 
 import java.time.Instant;
 
-public class Product{
+public class Product {
 
-  private final String title;
+  //private final String title;
   private final String description;
   private final double price;
   private final ProductCategory category;
