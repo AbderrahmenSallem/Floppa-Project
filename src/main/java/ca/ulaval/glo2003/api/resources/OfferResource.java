@@ -4,7 +4,6 @@ import ca.ulaval.glo2003.api.requests.CreateOfferRequest;
 import ca.ulaval.glo2003.application.assemblers.OfferAssembler;
 import ca.ulaval.glo2003.application.dtos.OfferDto;
 import ca.ulaval.glo2003.application.services.IOfferService;
-import ca.ulaval.glo2003.entities.Offer;
 
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
@@ -37,7 +36,7 @@ public class OfferResource {
       @Context UriInfo uriInfo) {
     OfferDto offerDto =
         OfferAssembler.createProductDtoFromProductRequest(createOfferRequest, buyer, productId);
-    Offer offer = offerService.createOffer(offerDto);
+    offerService.createOffer(offerDto);
     return Response.status(Response.Status.CREATED).build();
   }
 }

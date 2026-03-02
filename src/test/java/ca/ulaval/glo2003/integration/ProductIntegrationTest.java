@@ -4,11 +4,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import ca.ulaval.glo2003.api.exceptionMappers.ProductExceptionMapper;
 import ca.ulaval.glo2003.api.exceptionMappers.SellerExceptionMapper;
+import ca.ulaval.glo2003.api.exceptionMappers.requests.InvalidQueryParameterExceptionMapper;
 import ca.ulaval.glo2003.api.exceptionMappers.requests.RequestDeserializationExceptionMapper;
 import ca.ulaval.glo2003.api.exceptionMappers.requests.RequestValidationExceptionMapper;
 import ca.ulaval.glo2003.api.requests.CreateProductRequest;
 import ca.ulaval.glo2003.api.resources.ProductResource;
 import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
+import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
 import ca.ulaval.glo2003.application.services.IProductService;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductCategory;
@@ -26,11 +28,15 @@ import org.glassfish.jersey.test.JerseyTest;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
+import java.util.List;
 import java.util.Map;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class ProductIntegrationTest extends JerseyTest {
 
   private IProductService productServiceMock = Mockito.mock(IProductService.class);
+  private final ObjectMapper objectMapper = new ObjectMapper();
 
   @Override
   protected Application configure() {
@@ -44,6 +50,7 @@ public class ProductIntegrationTest extends JerseyTest {
             })
         .register(RequestValidationExceptionMapper.class)
         .register(RequestDeserializationExceptionMapper.class)
+        .register(InvalidQueryParameterExceptionMapper.class)
         .register(ProductExceptionMapper.class)
         .register(SellerExceptionMapper.class);
   }
@@ -290,5 +297,63 @@ public class ProductIntegrationTest extends JerseyTest {
     assertThat(response.getStatus()).isEqualTo(400);
     ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
     assertThat(errorResponse.error()).isEqualTo("INVALID_PARAMETER");
+  }
+
+  @Test
+  void givenProducts_whenGettingProducts_thenReturnProductsWithOffersAndSeller() throws Exception {
+    ProductSummaryDto dto = new ProductSummaryDto();
+    dto.id = "123";
+    dto.createdAt = "2020-06-30T23:54:23.382Z";
+    dto.title = "Nice hairbrush";
+    dto.description = "Pink and all.";
+    dto.suggestedPrice = 34.21;
+    dto.category = ProductCategory.BEAUTY;
+    dto.sellerId = "abc";
+    dto.sellerName = "John Doe";
+    dto.offersCount = 2;
+    dto.avgOfferAmount = 36.43;
+
+    Mockito.when(productServiceMock.getProducts(Mockito.any())).thenReturn(List.of(dto));
+
+    Response response = target("products").request(MediaType.APPLICATION_JSON).get();
+
+    assertThat(response.getStatus()).isEqualTo(200);
+    String payload = response.readEntity(String.class);
+    Map<?, ?> body = objectMapper.readValue(payload, Map.class);
+    List<?> products = (List<?>) body.get("products");
+    assertThat(products).hasSize(1);
+    Map<?, ?> product = (Map<?, ?>) products.get(0);
+    assertThat(product.get("id")).isEqualTo("123");
+    assertThat(product.get("category")).isEqualTo("beauty");
+    Map<?, ?> seller = (Map<?, ?>) product.get("seller");
+    assertThat(seller.get("id")).isEqualTo("abc");
+    assertThat(seller.get("name")).isEqualTo("John Doe");
+    Map<?, ?> offers = (Map<?, ?>) product.get("offers");
+    assertThat(offers.get("count")).isEqualTo(2);
+    assertThat(offers.get("avgAmount")).isEqualTo(36.43);
+  }
+
+  @Test
+  void givenInvalidMinPrice_whenGettingProducts_thenReturn400() {
+    Response response =
+        target("products").queryParam("minPrice", "abc").request(MediaType.APPLICATION_JSON).get();
+
+    assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("INVALID_PARAMETER");
+  }
+
+  @Test
+  void givenMinGreaterThanMax_whenGettingProducts_thenReturn400() {
+    Response response =
+        target("products")
+            .queryParam("minPrice", "10")
+            .queryParam("maxPrice", "5")
+            .request(MediaType.APPLICATION_JSON)
+            .get();
+
+    assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.description()).isEqualTo("minPrice must be <= maxPrice");
   }
 }

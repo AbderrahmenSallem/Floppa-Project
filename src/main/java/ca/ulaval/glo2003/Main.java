@@ -3,6 +3,7 @@ package ca.ulaval.glo2003;
 import ca.ulaval.glo2003.api.exceptionMappers.OfferExceptionMapper;
 import ca.ulaval.glo2003.api.exceptionMappers.ProductExceptionMapper;
 import ca.ulaval.glo2003.api.exceptionMappers.SellerExceptionMapper;
+import ca.ulaval.glo2003.api.exceptionMappers.requests.InvalidQueryParameterExceptionMapper;
 import ca.ulaval.glo2003.api.exceptionMappers.requests.RequestDeserializationExceptionMapper;
 import ca.ulaval.glo2003.api.exceptionMappers.requests.RequestValidationExceptionMapper;
 import ca.ulaval.glo2003.infrastructure.extensions.DependencyBinder;
@@ -21,6 +22,7 @@ public class Main {
             .packages("ca.ulaval.glo2003.api.resources")
             .register(new DependencyBinder())
             .register(RequestDeserializationExceptionMapper.class)
+            .register(InvalidQueryParameterExceptionMapper.class)
             .register(RequestValidationExceptionMapper.class)
             .register(ProductExceptionMapper.class)
             .register(SellerExceptionMapper.class)

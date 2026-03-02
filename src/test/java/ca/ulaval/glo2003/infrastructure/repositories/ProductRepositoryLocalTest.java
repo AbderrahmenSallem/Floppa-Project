@@ -136,4 +136,27 @@ public class ProductRepositoryLocalTest {
     // Assert
     assertThat(result).isEmpty();
   }
+
+  @Test
+  void givenProducts_whenGettingAllProducts_thenReturnAll() {
+    Product product1 =
+        new Product(
+            "Phone",
+            "Smart phone",
+            299.99,
+            ProductCategory.ELECTRONICS,
+            "product-id-1",
+            "seller-id-1");
+
+    Product product2 =
+        new Product(
+            "Book", "Fantasy novel", 19.99, ProductCategory.FOOD, "product-id-2", "seller-id-2");
+
+    repository.createProduct(product1);
+    repository.createProduct(product2);
+
+    List<Product> result = repository.getProducts();
+
+    assertThat(result).containsExactlyInAnyOrder(product1, product2);
+  }
 }
