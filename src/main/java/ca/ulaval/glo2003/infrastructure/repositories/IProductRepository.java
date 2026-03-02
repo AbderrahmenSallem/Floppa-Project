@@ -10,4 +10,6 @@ public interface IProductRepository {
   public boolean productExists(String id);
 
   public List<Product> getProducts(String sellerId);
+
+  public Product getProduct(String id);
 }
