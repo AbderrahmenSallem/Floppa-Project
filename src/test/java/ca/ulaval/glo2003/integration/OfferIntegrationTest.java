@@ -142,7 +142,8 @@ public class OfferIntegrationTest extends JerseyTest {
     request.amount = 90.0;
 
     Mockito.when(offerServiceMock.createOffer(Mockito.any()))
-        .thenThrow(new InvalidOfferAmountException("Offer amount must be greater than product price"));
+        .thenThrow(
+            new InvalidOfferAmountException("Offer amount must be greater than product price"));
 
     Response response =
         target("products")
@@ -164,7 +165,8 @@ public class OfferIntegrationTest extends JerseyTest {
     request.amount = 150.0;
 
     Mockito.when(offerServiceMock.createOffer(Mockito.any()))
-        .thenThrow(new InvalidMessageLengthException("Message must be at least 50 characters long"));
+        .thenThrow(
+            new InvalidMessageLengthException("Message must be at least 50 characters long"));
 
     Response response =
         target("products")

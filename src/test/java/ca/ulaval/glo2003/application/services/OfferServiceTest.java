@@ -139,7 +139,8 @@ public class OfferServiceTest {
   }
 
   @Test
-  void givenAmountLowerOrEqualToProductPrice_whenCreatingOffer_thenThrowInvalidOfferAmountException() {
+  void
+      givenAmountLowerOrEqualToProductPrice_whenCreatingOffer_thenThrowInvalidOfferAmountException() {
     // Arrange
     OfferDto dto = validOfferDto();
     dto.amount = 100.0;
@@ -153,7 +154,8 @@ public class OfferServiceTest {
   }
 
   @Test
-  void givenMessageShorterThanFiftyCharacters_whenCreatingOffer_thenThrowInvalidMessageLengthException() {
+  void
+      givenMessageShorterThanFiftyCharacters_whenCreatingOffer_thenThrowInvalidMessageLengthException() {
     // Arrange
     OfferDto dto = validOfferDto();
     dto.message = "too short";
@@ -191,11 +193,6 @@ public class OfferServiceTest {
 
   private Product existingProduct() {
     return new Product(
-        "Laptop",
-        "Gaming laptop",
-        100.0,
-        ProductCategory.ELECTRONICS,
-        "product-123",
-        "seller-123");
+        "Laptop", "Gaming laptop", 100.0, ProductCategory.ELECTRONICS, "product-123", "seller-123");
   }
 }
