@@ -59,8 +59,6 @@ class ProductTest {
 
     Product newProduct = new Product(TITLE, DESCRIPTION, PRICE, CATEGORY, PRODUCT_ID, SELLER_ID);
 
-    Instant afterCreation = Instant.now();
-
     assertThat(newProduct.getCreatedAt()).isAtLeast(beforeCreation);
   }
 

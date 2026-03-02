@@ -329,7 +329,7 @@ public class ProductIntegrationTest extends JerseyTest {
     assertThat(seller.get("id")).isEqualTo("abc");
     assertThat(seller.get("name")).isEqualTo("John Doe");
     Map<?, ?> offers = (Map<?, ?>) product.get("offers");
-    assertThat(offers.get("count")).isEqualTo(2);
+    assertThat(offers.get("offersCount")).isEqualTo(2);
     assertThat(offers.get("avgAmount")).isEqualTo(36.43);
   }
 
