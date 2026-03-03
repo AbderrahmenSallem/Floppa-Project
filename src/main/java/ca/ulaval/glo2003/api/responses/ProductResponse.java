@@ -1,10 +1,21 @@
 package ca.ulaval.glo2003.api.responses;
 
+import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.Product;
 
 import jakarta.json.bind.annotation.JsonbPropertyOrder;
 
-@JsonbPropertyOrder({"id", "createdAt", "title", "description", "suggestedPrice", "category"})
+import java.util.List;
+
+@JsonbPropertyOrder({
+  "id",
+  "createdAt",
+  "title",
+  "description",
+  "suggestedPrice",
+  "category",
+  "offers"
+})
 public class ProductResponse {
   public String id;
   public String createdAt;
@@ -12,6 +23,7 @@ public class ProductResponse {
   public String description;
   public double suggestedPrice;
   public String category;
+  public OfferResponse offers;
 
   public static ProductResponse from(Product product) {
     ProductResponse response = new ProductResponse();
@@ -21,6 +33,18 @@ public class ProductResponse {
     response.description = product.getDescription();
     response.suggestedPrice = product.getPrice();
     response.category = product.getCategory().toString();
+    return response;
+  }
+
+  public static ProductResponse from(Product product, List<Offer> offers) {
+    ProductResponse response = new ProductResponse();
+    response.id = product.getId();
+    response.createdAt = product.getCreatedAt().toString();
+    response.title = product.getTitle();
+    response.description = product.getDescription();
+    response.suggestedPrice = product.getPrice();
+    response.category = product.getCategory().toString();
+    response.offers = OfferResponse.from(offers);
     return response;
   }
 }
