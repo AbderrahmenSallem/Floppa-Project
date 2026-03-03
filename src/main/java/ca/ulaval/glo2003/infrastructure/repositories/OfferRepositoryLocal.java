@@ -25,8 +25,8 @@ public class OfferRepositoryLocal implements IOfferRepository {
   @Override
   public List<Offer> getOffersByProductId(String productId) {
     return offers.values().stream()
-            .flatMap(List::stream)
-            .filter(offer -> offer.getProductId().equals(productId))
-            .toList();
+        .flatMap(List::stream)
+        .filter(offer -> offer.getProductId().equals(productId))
+        .toList();
   }
 }

@@ -45,11 +45,13 @@ class OfferResponseTest {
     assertThat(response.items).hasSize(2);
     assertThat(response.items.get(0).username).isEqualTo("johnny123");
     assertThat(response.items.get(0).amount).isEqualTo(34.22);
-    assertThat(response.items.get(0).message).isEqualTo(
-        "Thank you for your product listing and I can pay and pick up this week for sure.");
+    assertThat(response.items.get(0).message)
+        .isEqualTo(
+            "Thank you for your product listing and I can pay and pick up this week for sure.");
     assertThat(response.items.get(1).username).isEqualTo("sammy456");
     assertThat(response.items.get(1).amount).isEqualTo(34.24);
-    assertThat(response.items.get(1).message).isEqualTo(
-        "I like your product and I can transfer the money today and pick up immediately.");
+    assertThat(response.items.get(1).message)
+        .isEqualTo(
+            "I like your product and I can transfer the money today and pick up immediately.");
   }
 }

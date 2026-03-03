@@ -99,7 +99,8 @@ public class OfferRepositoryLocalTest {
   }
 
   @Test
-  void givenOffersForDifferentProducts_whenGettingOffersByProductId_thenOnlyMatchingProductOffersAreReturned() {
+  void
+      givenOffersForDifferentProducts_whenGettingOffersByProductId_thenOnlyMatchingProductOffersAreReturned() {
     Offer matchingOffer =
         new Offer(
             "product-1",

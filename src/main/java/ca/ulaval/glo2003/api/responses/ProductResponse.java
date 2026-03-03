@@ -7,7 +7,15 @@ import jakarta.json.bind.annotation.JsonbPropertyOrder;
 
 import java.util.List;
 
-@JsonbPropertyOrder({"id", "createdAt", "title", "description", "suggestedPrice", "category", "offers"})
+@JsonbPropertyOrder({
+  "id",
+  "createdAt",
+  "title",
+  "description",
+  "suggestedPrice",
+  "category",
+  "offers"
+})
 public class ProductResponse {
   public String id;
   public String createdAt;

@@ -225,7 +225,8 @@ public class SellerIntegrationTest extends JerseyTest {
         new Seller(
             "Alice", "2000-06-12", "alice@mail.com", "1234567890", "Hi", sellerId, "2000-06-12");
     Product product =
-        new Product("Nice hairbrush", "Pink and all.", 34.21, ProductCategory.BEAUTY, productId, sellerId);
+        new Product(
+            "Nice hairbrush", "Pink and all.", 34.21, ProductCategory.BEAUTY, productId, sellerId);
     Offer offer1 =
         new Offer(
             productId,
@@ -241,7 +242,8 @@ public class SellerIntegrationTest extends JerseyTest {
 
     Mockito.when(sellerServiceMock.getSeller(sellerId)).thenReturn(fakeSeller);
     Mockito.when(sellerServiceMock.getProducts(sellerId)).thenReturn(List.of(product));
-    Mockito.when(sellerServiceMock.getOffersByProductId(productId)).thenReturn(List.of(offer1, offer2));
+    Mockito.when(sellerServiceMock.getOffersByProductId(productId))
+        .thenReturn(List.of(offer1, offer2));
 
     Response response = target("sellers").path(sellerId).request(MediaType.APPLICATION_JSON).get();
     String body = response.readEntity(String.class);
@@ -266,7 +268,8 @@ public class SellerIntegrationTest extends JerseyTest {
         new Seller(
             "Alice", "2000-06-12", "alice@mail.com", "1234567890", "Hi", sellerId, "2000-06-12");
     Product product =
-        new Product("Nice hairbrush", "Pink and all.", 34.21, ProductCategory.BEAUTY, productId, sellerId);
+        new Product(
+            "Nice hairbrush", "Pink and all.", 34.21, ProductCategory.BEAUTY, productId, sellerId);
 
     Mockito.when(sellerServiceMock.getSeller(sellerId)).thenReturn(fakeSeller);
     Mockito.when(sellerServiceMock.getProducts(sellerId)).thenReturn(List.of(product));

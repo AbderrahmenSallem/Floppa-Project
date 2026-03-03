@@ -61,5 +61,7 @@ public class SellerService implements ISellerService {
   }
 
   @Override
-  public List<Offer> getOffersByProductId(String productId) { return offerRepository.getOffersByProductId(productId); }
+  public List<Offer> getOffersByProductId(String productId) {
+    return offerRepository.getOffersByProductId(productId);
+  }
 }

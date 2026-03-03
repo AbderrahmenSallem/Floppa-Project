@@ -48,12 +48,12 @@ public class SellerResource {
     Seller seller = sellerService.getSeller(sellerId);
     SellerResponse response = SellerResponse.from(seller);
     response.products =
-            sellerService.getProducts(sellerId).stream()
-                    .map(product -> ProductResponse.from(
-                            product,
-                            sellerService.getOffersByProductId(product.getId())
-                    ))
-                    .toList();
+        sellerService.getProducts(sellerId).stream()
+            .map(
+                product ->
+                    ProductResponse.from(
+                        product, sellerService.getOffersByProductId(product.getId())))
+            .toList();
     return Response.ok(response).build();
   }
 }
