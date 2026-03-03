@@ -7,7 +7,6 @@ import ca.ulaval.glo2003.entities.Offer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-
 public class OfferRepositoryLocalTest {
 
   private OfferRepositoryLocal repository;
