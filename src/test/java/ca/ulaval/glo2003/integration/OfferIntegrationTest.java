@@ -1,0 +1,231 @@
+package ca.ulaval.glo2003.integration;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import ca.ulaval.glo2003.api.exceptionMappers.OfferExceptionMapper;
+import ca.ulaval.glo2003.api.exceptionMappers.ProductExceptionMapper;
+import ca.ulaval.glo2003.api.exceptionMappers.requests.RequestDeserializationExceptionMapper;
+import ca.ulaval.glo2003.api.exceptionMappers.requests.RequestValidationExceptionMapper;
+import ca.ulaval.glo2003.api.requests.CreateOfferRequest;
+import ca.ulaval.glo2003.api.resources.OfferResource;
+import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
+import ca.ulaval.glo2003.application.services.IOfferService;
+import ca.ulaval.glo2003.entities.Offer;
+import ca.ulaval.glo2003.entities.exceptions.offerExceptions.BuyerOfferOnProductAlreadyExistsException;
+import ca.ulaval.glo2003.entities.exceptions.offerExceptions.InvalidMessageLengthException;
+import ca.ulaval.glo2003.entities.exceptions.offerExceptions.InvalidOfferAmountException;
+import ca.ulaval.glo2003.entities.exceptions.productExceptions.ProductNotFoundException;
+
+import jakarta.ws.rs.client.Entity;
+import jakarta.ws.rs.core.Application;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+
+import org.glassfish.jersey.internal.inject.AbstractBinder;
+import org.glassfish.jersey.server.ResourceConfig;
+import org.glassfish.jersey.test.JerseyTest;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+
+public class OfferIntegrationTest extends JerseyTest {
+
+  private IOfferService offerServiceMock = Mockito.mock(IOfferService.class);
+
+  @Override
+  protected Application configure() {
+    return new ResourceConfig(OfferResource.class)
+        .register(
+            new AbstractBinder() {
+              @Override
+              protected void configure() {
+                bind(offerServiceMock).to(IOfferService.class);
+              }
+            })
+        .register(RequestValidationExceptionMapper.class)
+        .register(RequestDeserializationExceptionMapper.class)
+        .register(OfferExceptionMapper.class)
+        .register(ProductExceptionMapper.class);
+  }
+
+  @Test
+  void givenValidRequest_whenCreatingOffer_thenReturn201() {
+    // Arrange
+    CreateOfferRequest request = new CreateOfferRequest();
+    request.message =
+        "I can pay today and pick this product up immediately after your confirmation.";
+    request.amount = 150.0;
+
+    Offer fakeOffer =
+        new Offer(
+            "product-123",
+            "buyer-username",
+            "I can pay today and pick this product up immediately after your confirmation.",
+            150.0);
+
+    Mockito.when(offerServiceMock.createOffer(Mockito.any())).thenReturn(fakeOffer);
+
+    // Act
+    Response response =
+        target("products")
+            .path("product-123")
+            .path("offers")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Buyer-Username", "buyer-username")
+            .post(Entity.json(request));
+
+    // Assert
+    assertThat(response.getStatus()).isEqualTo(201);
+    Mockito.verify(offerServiceMock).createOffer(Mockito.any());
+  }
+
+  @Test
+  void givenMissingMessage_whenCreatingOffer_thenReturn400() {
+    CreateOfferRequest request = new CreateOfferRequest();
+    request.amount = 150.0;
+
+    Response response =
+        target("products")
+            .path("product-123")
+            .path("offers")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Buyer-Username", "buyer-username")
+            .post(Entity.json(request));
+
+    assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("MISSING_PARAMETER");
+  }
+
+  @Test
+  void givenEmptyMessage_whenCreatingOffer_thenReturn400() {
+    CreateOfferRequest request = new CreateOfferRequest();
+    request.message = "";
+    request.amount = 150.0;
+
+    Response response =
+        target("products")
+            .path("product-123")
+            .path("offers")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Buyer-Username", "buyer-username")
+            .post(Entity.json(request));
+
+    assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("INVALID_PARAMETER");
+  }
+
+  @Test
+  void givenMissingAmount_whenCreatingOffer_thenReturn400() {
+    CreateOfferRequest request = new CreateOfferRequest();
+    request.message =
+        "I can pay today and pick this product up immediately after your confirmation.";
+
+    Response response =
+        target("products")
+            .path("product-123")
+            .path("offers")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Buyer-Username", "buyer-username")
+            .post(Entity.json(request));
+
+    assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("MISSING_PARAMETER");
+  }
+
+  @Test
+  void givenInvalidAmount_whenCreatingOffer_thenReturn400() {
+    CreateOfferRequest request = new CreateOfferRequest();
+    request.message =
+        "I can pay today and pick this product up immediately after your confirmation.";
+    request.amount = 90.0;
+
+    Mockito.when(offerServiceMock.createOffer(Mockito.any()))
+        .thenThrow(
+            new InvalidOfferAmountException("Offer amount must be greater than product price"));
+
+    Response response =
+        target("products")
+            .path("product-123")
+            .path("offers")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Buyer-Username", "buyer-username")
+            .post(Entity.json(request));
+
+    assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("INVALID_PARAMETER");
+  }
+
+  @Test
+  void givenInvalidMessageLength_whenCreatingOffer_thenReturn400() {
+    CreateOfferRequest request = new CreateOfferRequest();
+    request.message = "short message";
+    request.amount = 150.0;
+
+    Mockito.when(offerServiceMock.createOffer(Mockito.any()))
+        .thenThrow(
+            new InvalidMessageLengthException("Message must be at least 50 characters long"));
+
+    Response response =
+        target("products")
+            .path("product-123")
+            .path("offers")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Buyer-Username", "buyer-username")
+            .post(Entity.json(request));
+
+    assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("INVALID_PARAMETER");
+  }
+
+  @Test
+  void givenAlreadyExistingOfferForBuyer_whenCreatingOffer_thenReturn409() {
+    CreateOfferRequest request = new CreateOfferRequest();
+    request.message =
+        "I can pay today and pick this product up immediately after your confirmation.";
+    request.amount = 150.0;
+
+    Mockito.when(offerServiceMock.createOffer(Mockito.any()))
+        .thenThrow(
+            new BuyerOfferOnProductAlreadyExistsException(
+                "Buyer already has an offer for this product"));
+
+    Response response =
+        target("products")
+            .path("product-123")
+            .path("offers")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Buyer-Username", "buyer-username")
+            .post(Entity.json(request));
+
+    assertThat(response.getStatus()).isEqualTo(409);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("ALREADY_EXISTS");
+  }
+
+  @Test
+  void givenNonExistingProduct_whenCreatingOffer_thenReturn404() {
+    CreateOfferRequest request = new CreateOfferRequest();
+    request.message =
+        "I can pay today and pick this product up immediately after your confirmation.";
+    request.amount = 150.0;
+
+    Mockito.when(offerServiceMock.createOffer(Mockito.any()))
+        .thenThrow(new ProductNotFoundException("Product not found"));
+
+    Response response =
+        target("products")
+            .path("unknown-product")
+            .path("offers")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Buyer-Username", "buyer-username")
+            .post(Entity.json(request));
+
+    assertThat(response.getStatus()).isEqualTo(404);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("NOT_FOUND");
+  }
+}

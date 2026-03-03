@@ -25,4 +25,9 @@ public class ProductRepositoryLocal implements IProductRepository {
         .filter(product -> product.getSellerId().equals(sellerId))
         .toList();
   }
+
+  @Override
+  public Product getProduct(String id) {
+    return products.get(id);
+  }
 }

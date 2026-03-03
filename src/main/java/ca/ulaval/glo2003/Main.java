@@ -1,5 +1,6 @@
 package ca.ulaval.glo2003;
 
+import ca.ulaval.glo2003.api.exceptionMappers.OfferExceptionMapper;
 import ca.ulaval.glo2003.api.exceptionMappers.ProductExceptionMapper;
 import ca.ulaval.glo2003.api.exceptionMappers.SellerExceptionMapper;
 import ca.ulaval.glo2003.api.exceptionMappers.requests.RequestDeserializationExceptionMapper;
@@ -22,7 +23,8 @@ public class Main {
             .register(RequestDeserializationExceptionMapper.class)
             .register(RequestValidationExceptionMapper.class)
             .register(ProductExceptionMapper.class)
-            .register(SellerExceptionMapper.class);
+            .register(SellerExceptionMapper.class)
+            .register(OfferExceptionMapper.class);
 
     GrizzlyHttpServerFactory.createHttpServer(URI.create(BASE_URI), rc);
   }
