@@ -21,4 +21,12 @@ public class OfferRepositoryLocal implements IOfferRepository {
 
     return offers.get(buyer).stream().anyMatch(offer -> offer.getProductId().equals(productId));
   }
+
+  @Override
+  public List<Offer> getOffersByProductId(String productId) {
+    return offers.values().stream()
+            .flatMap(List::stream)
+            .filter(offer -> offer.getProductId().equals(productId))
+            .toList();
+  }
 }

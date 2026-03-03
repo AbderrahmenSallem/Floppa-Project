@@ -1,11 +1,13 @@
 package ca.ulaval.glo2003.application.services;
 
 import ca.ulaval.glo2003.application.dtos.SellerDto;
+import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.Seller;
 import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.InvalidSellerAgeException;
 import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
 import ca.ulaval.glo2003.entities.factories.SellerFactory;
+import ca.ulaval.glo2003.infrastructure.repositories.IOfferRepository;
 import ca.ulaval.glo2003.infrastructure.repositories.IProductRepository;
 import ca.ulaval.glo2003.infrastructure.repositories.ISellerRepository;
 
@@ -20,6 +22,7 @@ public class SellerService implements ISellerService {
 
   @Inject private ISellerRepository repository;
   @Inject private IProductRepository productRepository;
+  @Inject private IOfferRepository offerRepository;
 
   @Override
   public Seller createSeller(SellerDto dto) {
@@ -56,4 +59,7 @@ public class SellerService implements ISellerService {
   public List<Product> getProducts(String sellerId) {
     return productRepository.getProducts(sellerId);
   }
+
+  @Override
+  public List<Offer> getOffersByProductId(String productId) { return offerRepository.getOffersByProductId(productId); }
 }
