@@ -43,31 +43,31 @@
 
 ## Métriques mesurées
 
-| Métrique                                   | Moyenne | Minimum | Maximum |
-|-------------------------------------------|---------|---------|---------|
-| Temps d'implémentation d'une issue         | heures |  heure|  heures|
-| Temps d'intégration d'une PR               | heure|  minutes |  heures |
-| Nombre de personnes par issue              | personnes   | personne      | personnes      |
-| Nombre de relecteurs par PR                | personnes     | personne      | personnes     |
-| Issues en cours simultanément              | issues      | issue      |   issues     |
-| PRs en relecture simultanément             | pull-request       |        |  pull-requests     |
+| Métrique | Moyenne | Minimum | Maximum |
+|---|---:|---:|---:|
+| Temps d’implémentation d’une issue | 171 h | 1 h | 504 h |
+| Temps d’intégration d’une PR | 171 h | 53 min | 504 h |
+| Nombre de personnes par issue | 1 personne | 1 personne | 1 personne |
+| Nombre de relecteurs par PR | 0,67 personne | 0 personne | 1 personne |
+| Issues en cours simultanément | 4 issues | 4 issues | 4 issues |
+| PRs en relecture simultanément | 1 pull-request | 1 pull-request | 1 pull-request |
 
+
+> Note : Les temps sont basés sur la durée écoulée de PR actuellement ouvertes (opened → maintenant). Les métriques “simultanément” proviennent du board filtré par assigné.
 ---
 
 ### Analyse et réflexions
-**Selon vous, est-ce que les issues/pull-requests prenaient trop de temps à être terminer? Ou pas assez? Quel serait le temps idéal (approximatif) pour chacun ?**
+Selon nous, certaines issues/PR prennent trop de temps à être terminées. Un temps idéal serait :
+- Issue : ~4 h pour une tâche standard, jusqu’à 7 heures pour une feature plus large.
+- PR : review + merge idéalement < 24 h (et < 4–6 h pour une petite PR) lorsque la CI est verte.
 
+Lien taille ↔ temps :
+Plus une issue/PR est grande (beaucoup de fichiers/lignes, plusieurs responsabilités), plus le temps augmente : implémentation plus longue, revue plus coûteuse, risques de conflits et aller-retours plus élevés. Des PR petites et ciblées se relisent et s’intègrent plus rapidement.
 
-**Quel est le lien entre la taille de ces issues/pull-requests et le temps que ça prenait à les terminer?**
-
-**Corrélation taille-temps :** 
-**Donnez au moins 3 trucs pour améliorer votre processus (tailles des issues/pr, communication, code-reviews, uniformisation, etc)**
-
-1/  
-
-2/ 
-
-3/ 
+Corrélation taille-temps — améliorations :
+1/ Découper les issues et limiter la taille des PR (ex. 1 endpoint = 1 PR, PR plus petites) pour accélérer la relecture et l’intégration.  
+2/ Assigner un relecteur dès l’ouverture et viser une première review en < 12–24 h (reviews obligatoires).  
+3/ Limiter le WIP : réduire le nombre d’issues “In progress” en parallèle afin d’éviter les PR qui stagnent et accélérer la finition.
 
 ## Architecture 
 ### Diagramme :
