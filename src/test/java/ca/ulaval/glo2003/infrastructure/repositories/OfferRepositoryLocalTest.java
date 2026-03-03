@@ -7,7 +7,6 @@ import ca.ulaval.glo2003.entities.Offer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
 
 public class OfferRepositoryLocalTest {
 
@@ -19,27 +18,79 @@ public class OfferRepositoryLocalTest {
   }
 
   @Test
-  void givenOffersForProduct_whenGettingOffersByProductId_thenReturnMatchingOffers() {
-    Offer offer1 = new Offer("product-1", "buyer-1", "message-1", 10.0);
-    Offer offer2 = new Offer("product-1", "buyer-2", "message-2", 20.0);
-    Offer offer3 = new Offer("product-2", "buyer-1", "message-3", 30.0);
+  void givenOffer_whenCreatingOffer_thenOfferExistsForBuyerAndProductReturnsTrue() {
+    // Arrange
+    String buyer = "buyer-1";
+    String productId = "product-1";
+    Offer offer =
+        new Offer(
+            productId,
+            buyer,
+            "I can pay this amount today and pick up the product right away in person.",
+            200.0);
 
-    repository.createOffer(offer1);
-    repository.createOffer(offer2);
-    repository.createOffer(offer3);
+    // Act
+    repository.createOffer(offer);
 
-    List<Offer> result = repository.getOffersForProductId("product-1");
-
-    assertThat(result).containsExactlyInAnyOrder(offer1, offer2);
+    // Assert
+    assertThat(repository.offerFromBuyerForPorductIdExists(buyer, productId)).isTrue();
   }
 
   @Test
-  void givenNoOffersForProduct_whenGettingOffersByProductId_thenReturnEmptyList() {
-    Offer offer1 = new Offer("product-1", "buyer-1", "message-1", 10.0);
-    repository.createOffer(offer1);
+  void givenNonExistingBuyer_whenCheckingOfferExists_thenReturnFalse() {
+    // Arrange
+    String unknownBuyer = "unknown-buyer";
 
-    List<Offer> result = repository.getOffersForProductId("product-2");
+    // Act
+    boolean result = repository.offerFromBuyerForPorductIdExists(unknownBuyer, "product-1");
 
-    assertThat(result).isEmpty();
+    // Assert
+    assertThat(result).isFalse();
+  }
+
+  @Test
+  void givenBuyerOfferForDifferentProduct_whenCheckingOfferExistsForProduct_thenReturnFalse() {
+    // Arrange
+    String buyer = "buyer-1";
+    Offer offer =
+        new Offer(
+            "product-1",
+            buyer,
+            "I can pay this amount today and pick up the product right away in person.",
+            200.0);
+
+    // Act
+    repository.createOffer(offer);
+    boolean result = repository.offerFromBuyerForPorductIdExists(buyer, "product-2");
+
+    // Assert
+    assertThat(result).isFalse();
+  }
+
+  @Test
+  void givenOffersFromDifferentBuyers_whenCheckingOfferExists_thenOnlyMatchingBuyerReturnsTrue() {
+    // Arrange
+    String productId = "product-1";
+    Offer buyerOneOffer =
+        new Offer(
+            productId,
+            "buyer-1",
+            "I can pay this amount today and pick up the product right away in person.",
+            200.0);
+    Offer buyerTwoOffer =
+        new Offer(
+            productId,
+            "buyer-2",
+            "I can pay this amount today and pick up the product right away in person.",
+            250.0);
+
+    // Act
+    repository.createOffer(buyerOneOffer);
+    repository.createOffer(buyerTwoOffer);
+
+    // Assert
+    assertThat(repository.offerFromBuyerForPorductIdExists("buyer-1", productId)).isTrue();
+    assertThat(repository.offerFromBuyerForPorductIdExists("buyer-2", productId)).isTrue();
+    assertThat(repository.offerFromBuyerForPorductIdExists("buyer-3", productId)).isFalse();
   }
 }
