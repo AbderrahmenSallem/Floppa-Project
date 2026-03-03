@@ -11,5 +11,7 @@ public interface IProductRepository {
 
   public List<Product> getProducts(String sellerId);
 
+  public List<Product> getProducts();
+
   public Product getProduct(String id);
 }

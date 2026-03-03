@@ -7,10 +7,15 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import ca.ulaval.glo2003.application.dtos.ProductDto;
+import ca.ulaval.glo2003.application.dtos.ProductFilterDto;
+import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
+import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductCategory;
+import ca.ulaval.glo2003.entities.Seller;
 import ca.ulaval.glo2003.entities.exceptions.productExceptions.InvalidProductPriceException;
 import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
+import ca.ulaval.glo2003.infrastructure.repositories.IOfferRepository;
 import ca.ulaval.glo2003.infrastructure.repositories.IProductRepository;
 import ca.ulaval.glo2003.infrastructure.repositories.ISellerRepository;
 
@@ -24,6 +29,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 public class ProductServiceTest {
   @Mock private IProductRepository repository;
   @Mock private ISellerRepository sellerRepository;
+  @Mock private IOfferRepository offerRepository;
 
   @InjectMocks private ProductService service;
 
@@ -183,5 +189,46 @@ public class ProductServiceTest {
     // Act & Assert
     assertThatThrownBy(() -> service.createProduct(dto, "seller-123"))
         .isInstanceOf(SellerNotFoundException.class);
+  }
+
+  @Test
+  void givenFilters_whenGettingProducts_thenReturnsMatchingProducts() {
+    Product product1 = new Product("sOmEtHiNg", "desc", 10.0, ProductCategory.BEAUTY, "p1", "s1");
+    Product product2 = new Product("Other", "desc", 25.0, ProductCategory.ELECTRONICS, "p2", "s1");
+
+    ProductFilterDto filter = new ProductFilterDto();
+    filter.title = "eth";
+    filter.minPrice = 10.0;
+    filter.maxPrice = 20.0;
+
+    when(repository.getProducts()).thenReturn(java.util.List.of(product1, product2));
+    when(sellerRepository.getSellerById("s1"))
+        .thenReturn(new Seller("Seller", null, null, null, null, "s1", null));
+    when(offerRepository.getOffersForProductId("p1")).thenReturn(java.util.List.of());
+
+    java.util.List<ProductSummaryDto> result = service.getProducts(filter);
+
+    assertThat(result).hasSize(1);
+    assertThat(result.get(0).id).isEqualTo("p1");
+  }
+
+  @Test
+  void givenOffers_whenGettingProducts_thenReturnsOfferStats() {
+    Product product = new Product("Title", "desc", 10.0, ProductCategory.BEAUTY, "p1", "s1");
+    ProductFilterDto filter = new ProductFilterDto();
+
+    Offer offer1 = new Offer("p1", "buyer1", "message-1", 20.0);
+    Offer offer2 = new Offer("p1", "buyer2", "message-2", 40.0);
+
+    when(repository.getProducts()).thenReturn(java.util.List.of(product));
+    when(sellerRepository.getSellerById("s1"))
+        .thenReturn(new Seller("Seller", null, null, null, null, "s1", null));
+    when(offerRepository.getOffersForProductId("p1")).thenReturn(java.util.List.of(offer1, offer2));
+
+    java.util.List<ProductSummaryDto> result = service.getProducts(filter);
+
+    assertThat(result).hasSize(1);
+    assertThat(result.get(0).offersCount).isEqualTo(2);
+    assertThat(result.get(0).avgOfferAmount).isEqualTo(30.0);
   }
 }

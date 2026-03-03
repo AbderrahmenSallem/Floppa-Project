@@ -27,6 +27,11 @@ public class ProductRepositoryLocal implements IProductRepository {
   }
 
   @Override
+  public List<Product> getProducts() {
+    return products.values().stream().toList();
+  }
+
+  @Override
   public Product getProduct(String id) {
     return products.get(id);
   }
