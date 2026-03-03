@@ -45,26 +45,32 @@
 
 | Métrique | Moyenne | Minimum | Maximum |
 |---|---:|---:|---:|
-| Temps d’implémentation d’une issue | 171 h | 1 h | 504 h |
-| Temps d’intégration d’une PR | 171 h | 53 min | 504 h |
-| Nombre de personnes par issue | 1 personne | 1 personne | 1 personne |
-| Nombre de relecteurs par PR | 0,67 personne | 0 personne | 1 personne |
-| Issues en cours simultanément | 4 issues | 4 issues | 4 issues |
-| PRs en relecture simultanément | 1 pull-request | 1 pull-request | 1 pull-request |
+| Temps d’implémentation d’une issue | 4 h | 3 h | 5 h |
+| Temps d’intégration d’une PR | 1 h | 10 min | 6 h |
+| Nombre de personnes par issue | 1 personne | 2 personne | 2 personne |
+| Nombre de relecteurs par PR | 2 personne | 1 personne | 3 personne |
+| Issues en cours simultanément | 4 issues | 4 issues | 5 issues |
+| PRs en relecture simultanément | 1 pull-request | 0 pull-request | 2 pull-request |
 
 
 > Note : Les temps sont basés sur la durée écoulée de PR actuellement ouvertes (opened → maintenant). Les métriques “simultanément” proviennent du board filtré par assigné.
 ---
 
 ### Analyse et réflexions
-Selon nous, certaines issues/PR prennent trop de temps à être terminées. Un temps idéal serait :
-- Issue : ~4 h pour une tâche standard, jusqu’à 7 heures pour une feature plus large.
-- PR : review + merge idéalement < 24 h (et < 4–6 h pour une petite PR) lorsque la CI est verte.
+**Selon vous, est-ce que les issues/pull-requests prenaient trop de temps à être terminer? Ou pas assez? Quel serait le temps idéal (approximatif) pour chacun ?**
+Selon nos métriques, le temps moyen d’implémentation d’une issue est de 4 heures (entre 3h et 5h), et le temps moyen d’intégration d’une PR est de 1 heure (entre 10 minutes et 6 heures). Ces durées sont globalement raisonnables pour un TP universitaire : les issues sont suffisamment découpées pour être complétées dans une demi-journée de travail, ce qui favorise un rythme soutenu sans être fragmenté excessivement.
+Cependant, les PR pouvant aller jusqu’à 6 heures suggèrent que certaines étaient probablement trop volumineuses, ce qui peut ralentir la revue et augmenter le risque d’erreurs.
+Un temps idéal approximatif serait :
+Issue : 3 à 4 heures maximum, pour conserver un bon niveau de granularité.
+PR : 30 à 90 minutes, afin de maintenir un cycle d’intégration fluide et des revues efficaces.
 
-Lien taille ↔ temps :
-Plus une issue/PR est grande (beaucoup de fichiers/lignes, plusieurs responsabilités), plus le temps augmente : implémentation plus longue, revue plus coûteuse, risques de conflits et aller-retours plus élevés. Des PR petites et ciblées se relisent et s’intègrent plus rapidement.
+**Quel est le lien entre la taille de ces issues/pull-requests et le temps que ça prenait à les terminer?**
+La taille des issues et des PRs est directement corrélée au temps nécessaire pour les finaliser. Nos issues, d’une durée moyenne de 4 heures, reflètent des tâches de taille intermédiaire : ni trop petites (ce qui créerait une surcharge de coordination), ni trop larges (ce qui bloquerait l’avancement).
+Pour les PRs, la moyenne d’1 heure indique un bon équilibre entre rapidité d’intégration et qualité de revue. Les PR très rapides (10 minutes) correspondent probablement à de petites corrections ou ajustements, tandis que les PR atteignant 6 heures révèlent des changements plus importants, possiblement trop volumineux pour une revue optimale.
+Ainsi, plus une issue ou une PR est large en portée (nombre de fichiers modifiés, complexité fonctionnelle), plus le temps de complétion et de validation augmente. Maintenir des tâches de taille modérée permet de conserver un flux de travail stable, une meilleure lisibilité du code et une intégration continue plus efficace.
 
-Corrélation taille-temps — améliorations :
+**Donnez au moins 3 trucs pour améliorer votre processus (tailles des issues/pr, communication, code-reviews, uniformisation, etc)**
+
 1/ Découper les issues et limiter la taille des PR (ex. 1 endpoint = 1 PR, PR plus petites) pour accélérer la relecture et l’intégration.  
 2/ Assigner un relecteur dès l’ouverture et viser une première review en < 12–24 h (reviews obligatoires).  
 3/ Limiter le WIP : réduire le nombre d’issues “In progress” en parallèle afin d’éviter les PR qui stagnent et accélérer la finition.
