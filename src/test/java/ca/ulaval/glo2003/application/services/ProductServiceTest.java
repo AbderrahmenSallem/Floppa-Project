@@ -240,7 +240,7 @@ public class ProductServiceTest {
     when(repository.getProduct("p1")).thenReturn(product);
     when(sellerRepository.getSellerById("s1"))
         .thenReturn(new Seller("Seller", null, null, null, null, "s1", null));
-    when(offerRepository.getOffersForProductId("p1")).thenReturn(java.util.List.of());
+    when(offerRepository.getOffersByProductId("p1")).thenReturn(java.util.List.of());
 
     ProductSummaryDto result = service.getProduct("p1");
 
