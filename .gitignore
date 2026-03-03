@@ -126,52 +126,22 @@ application-local.properties
 instructions.md
 
 # ============================================
-# Node.js (si utilisé pour frontend/build tools)
-# ============================================
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-package-lock.json
-yarn.lock
-.pnp/
-.pnp.js
-
-# ============================================
-# Python (si utilisé pour scripts)
-# ============================================
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-venv/
-env/
-ENV/
-
-# ============================================
 # Docker
 # ============================================
 .dockerignore
 docker-compose.override.yml
 
 # ============================================
-# Autres fichiers de build et outils
+# Gradle (si migration éventuelle)
 # ============================================
 .gradle/
-build/
 .gradletasknamecache
 .gradle-tasks
-*.orig
-*.rej
-*.patch
-*.diff
 
 # ============================================
 # Documentation générée
 # ============================================
 site/
-docs/_build/
 javadoc/
 
 # ============================================
@@ -181,5 +151,8 @@ javadoc/
 *.sav
 *.old
 *.orig
+*.rej
+*.patch
+*.diff
 *#
 .#*

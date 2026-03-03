@@ -1,4 +1,4 @@
-package ca.ulaval.glo2003.api.exceptionMappers.requests;
+package ca.ulaval.glo2003.api.exceptionmappers.requests;
 
 import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
 

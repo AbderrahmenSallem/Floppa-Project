@@ -2,9 +2,9 @@ package ca.ulaval.glo2003.integration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import ca.ulaval.glo2003.api.exceptionMappers.SellerExceptionMapper;
-import ca.ulaval.glo2003.api.exceptionMappers.requests.RequestDeserializationExceptionMapper;
-import ca.ulaval.glo2003.api.exceptionMappers.requests.RequestValidationExceptionMapper;
+import ca.ulaval.glo2003.api.exceptionmappers.SellerExceptionMapper;
+import ca.ulaval.glo2003.api.exceptionmappers.requests.RequestDeserializationExceptionMapper;
+import ca.ulaval.glo2003.api.exceptionmappers.requests.RequestValidationExceptionMapper;
 import ca.ulaval.glo2003.api.requests.CreateSellerRequest;
 import ca.ulaval.glo2003.api.resources.SellerResource;
 import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
