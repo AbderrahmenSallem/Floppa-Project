@@ -1,4 +1,4 @@
-package ca.ulaval.glo2003.api.exceptionMappers;
+package ca.ulaval.glo2003.api.exceptionmappers;
 
 import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
 import ca.ulaval.glo2003.entities.exceptions.offerExceptions.BuyerOfferOnProductAlreadyExistsException;
