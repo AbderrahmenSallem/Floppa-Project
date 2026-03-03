@@ -14,6 +14,7 @@ import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductCategory;
 import ca.ulaval.glo2003.entities.Seller;
 import ca.ulaval.glo2003.entities.exceptions.productExceptions.InvalidProductPriceException;
+import ca.ulaval.glo2003.entities.exceptions.productExceptions.ProductNotFoundException;
 import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
 import ca.ulaval.glo2003.infrastructure.repositories.IOfferRepository;
 import ca.ulaval.glo2003.infrastructure.repositories.IProductRepository;
@@ -230,5 +231,28 @@ public class ProductServiceTest {
     assertThat(result).hasSize(1);
     assertThat(result.get(0).offersCount).isEqualTo(2);
     assertThat(result.get(0).avgOfferAmount).isEqualTo(30.0);
+  }
+
+  @Test
+  void givenProductWithNoOffers_whenGettingProduct_thenAvgOfferAmountIsNull() {
+    Product product = new Product("Title", "desc", 10.0, ProductCategory.BEAUTY, "p1", "s1");
+
+    when(repository.getProduct("p1")).thenReturn(product);
+    when(sellerRepository.getSellerById("s1"))
+        .thenReturn(new Seller("Seller", null, null, null, null, "s1", null));
+    when(offerRepository.getOffersForProductId("p1")).thenReturn(java.util.List.of());
+
+    ProductSummaryDto result = service.getProduct("p1");
+
+    assertThat(result.offersCount).isEqualTo(0);
+    assertThat(result.avgOfferAmount).isNull();
+  }
+
+  @Test
+  void givenUnknownProduct_whenGettingProduct_thenThrowProductNotFoundException() {
+    when(repository.getProduct("missing")).thenReturn(null);
+
+    assertThatThrownBy(() -> service.getProduct("missing"))
+        .isInstanceOf(ProductNotFoundException.class);
   }
 }
