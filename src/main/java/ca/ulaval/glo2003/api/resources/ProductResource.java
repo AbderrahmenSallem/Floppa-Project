@@ -2,6 +2,7 @@ package ca.ulaval.glo2003.api.resources;
 
 import ca.ulaval.glo2003.api.mappers.ProductFilterMapper;
 import ca.ulaval.glo2003.api.requests.CreateProductRequest;
+import ca.ulaval.glo2003.api.responses.ProductWithDetailsResponse;
 import ca.ulaval.glo2003.api.responses.ProductsResponse;
 import ca.ulaval.glo2003.application.assemblers.ProductAssembler;
 import ca.ulaval.glo2003.application.dtos.ProductDto;
@@ -57,6 +58,15 @@ public class ProductResource {
         filterMapper.fromQueryParams(sellerId, title, category, minPrice, maxPrice);
     java.util.List<ProductSummaryDto> products = productService.getProducts(filter);
     ProductsResponse response = ProductsResponse.from(products);
+    return Response.ok(response).build();
+  }
+
+  @GET
+  @Path("/{productId}")
+  @Produces(MediaType.APPLICATION_JSON)
+  public Response getProduct(@PathParam("productId") String productId) {
+    ProductSummaryDto product = productService.getProduct(productId);
+    ProductWithDetailsResponse response = ProductWithDetailsResponse.from(product);
     return Response.ok(response).build();
   }
 }

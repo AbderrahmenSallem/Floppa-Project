@@ -11,4 +11,6 @@ public interface IProductService {
   public Product createProduct(ProductDto dto, String sellerId);
 
   public List<ProductSummaryDto> getProducts(ProductFilterDto filter);
+
+  public ProductSummaryDto getProduct(String productId);
 }

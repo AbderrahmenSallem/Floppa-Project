@@ -15,6 +15,7 @@ import ca.ulaval.glo2003.application.services.IProductService;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductCategory;
 import ca.ulaval.glo2003.entities.exceptions.productExceptions.InvalidProductPriceException;
+import ca.ulaval.glo2003.entities.exceptions.productExceptions.ProductNotFoundException;
 import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
 
 import jakarta.ws.rs.client.Entity;
@@ -329,7 +330,38 @@ public class ProductIntegrationTest extends JerseyTest {
     assertThat(seller.get("id")).isEqualTo("abc");
     assertThat(seller.get("name")).isEqualTo("John Doe");
     Map<?, ?> offers = (Map<?, ?>) product.get("offers");
-    assertThat(offers.get("offersCount")).isEqualTo(2);
+    assertThat(offers.get("count")).isEqualTo(2);
+    assertThat(offers.get("avgAmount")).isEqualTo(36.43);
+  }
+
+  @Test
+  void givenProduct_whenGettingProductById_thenReturnProductWithOffersAndSeller() throws Exception {
+    ProductSummaryDto dto = new ProductSummaryDto();
+    dto.id = "123";
+    dto.createdAt = "2020-06-30T23:54:23.382Z";
+    dto.title = "Nice hairbrush";
+    dto.description = "Pink and all.";
+    dto.suggestedPrice = 34.21;
+    dto.category = ProductCategory.BEAUTY;
+    dto.sellerId = "abc";
+    dto.sellerName = "John Doe";
+    dto.offersCount = 2;
+    dto.avgOfferAmount = 36.43;
+
+    Mockito.when(productServiceMock.getProduct("123")).thenReturn(dto);
+
+    Response response = target("products/123").request(MediaType.APPLICATION_JSON).get();
+
+    assertThat(response.getStatus()).isEqualTo(200);
+    String payload = response.readEntity(String.class);
+    Map<?, ?> body = objectMapper.readValue(payload, Map.class);
+    assertThat(body.get("id")).isEqualTo("123");
+    assertThat(body.get("category")).isEqualTo("beauty");
+    Map<?, ?> seller = (Map<?, ?>) body.get("seller");
+    assertThat(seller.get("id")).isEqualTo("abc");
+    assertThat(seller.get("name")).isEqualTo("John Doe");
+    Map<?, ?> offers = (Map<?, ?>) body.get("offers");
+    assertThat(offers.get("count")).isEqualTo(2);
     assertThat(offers.get("avgAmount")).isEqualTo(36.43);
   }
 
@@ -355,5 +387,17 @@ public class ProductIntegrationTest extends JerseyTest {
     assertThat(response.getStatus()).isEqualTo(400);
     ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
     assertThat(errorResponse.description()).isEqualTo("minPrice must be <= maxPrice");
+  }
+
+  @Test
+  void givenUnknownProduct_whenGettingProductById_thenReturn404() {
+    Mockito.when(productServiceMock.getProduct("missing"))
+        .thenThrow(new ProductNotFoundException("Product not found"));
+
+    Response response = target("products/missing").request(MediaType.APPLICATION_JSON).get();
+
+    assertThat(response.getStatus()).isEqualTo(404);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("NOT_FOUND");
   }
 }
