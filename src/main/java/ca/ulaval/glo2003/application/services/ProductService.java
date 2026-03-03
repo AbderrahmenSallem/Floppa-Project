@@ -8,6 +8,7 @@ import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.Seller;
 import ca.ulaval.glo2003.entities.exceptions.productExceptions.InvalidProductPriceException;
+import ca.ulaval.glo2003.entities.exceptions.productExceptions.ProductNotFoundException;
 import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
 import ca.ulaval.glo2003.infrastructure.repositories.IOfferRepository;
 import ca.ulaval.glo2003.infrastructure.repositories.IProductRepository;
@@ -44,6 +45,15 @@ public class ProductService implements IProductService {
         .filter(product -> matchesMaxPrice(product, filter))
         .map(this::createSummary)
         .toList();
+  }
+
+  @Override
+  public ProductSummaryDto getProduct(String productId) {
+    Product product = repository.getProduct(productId);
+    if (product == null) {
+      throw new ProductNotFoundException("Product not found");
+    }
+    return createSummary(product);
   }
 
   private void ensureValidProductCreationParams(ProductDto dto) {
