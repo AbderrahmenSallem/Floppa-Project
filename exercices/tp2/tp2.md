@@ -134,11 +134,13 @@ Notre diagramme d'architecture simplifié :
 
   - **Problème** : 
   - **Solution potentielle** :
-    
-## Déclaration d'utilisation de l'IA:
+  
+## Analyse de formatage : 
+Nous utilisons le plugin Spotless pour vérifier le formatage.
+Commande Maven : 
+```mvn spotless:check```  et ```mvn spotless:apply``` .
 
-**Outils d'IA utilisés :**
-## Utilisation de l’intelligence artificielle
+## Déclaration d'utilisation de l'IA:
 L’intelligence artificielle a été utilisée comme outil d’assistance pour proposer une implémentation la plus simple et claire possible, ainsi que pour reformuler certaines descriptions de classes et de fonctionnalités de manière plus concise. Le code suggéré a été relu, adapté et validé manuellement par l’équipe afin de s’assurer qu’il respecte les exigences du TP, l’architecture du projet et les bonnes pratiques de développement.
 
 
