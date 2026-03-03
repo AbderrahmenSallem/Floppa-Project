@@ -85,7 +85,7 @@ public class ProductService implements IProductService {
 
   private ProductSummaryDto createSummary(Product product) {
     Seller seller = sellerRepository.getSellerById(product.getSellerId());
-    List<Offer> offers = offerRepository.getOffersForProductId(product.getId());
+    List<Offer> offers = offerRepository.getOffersByProductId(product.getId());
 
     ProductSummaryDto summary = new ProductSummaryDto();
     summary.id = product.getId();

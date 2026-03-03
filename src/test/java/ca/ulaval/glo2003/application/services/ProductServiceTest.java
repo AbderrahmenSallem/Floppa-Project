@@ -204,7 +204,7 @@ public class ProductServiceTest {
     when(repository.getProducts()).thenReturn(java.util.List.of(product1, product2));
     when(sellerRepository.getSellerById("s1"))
         .thenReturn(new Seller("Seller", null, null, null, null, "s1", null));
-    when(offerRepository.getOffersForProductId("p1")).thenReturn(java.util.List.of());
+    when(offerRepository.getOffersByProductId("p1")).thenReturn(java.util.List.of());
 
     java.util.List<ProductSummaryDto> result = service.getProducts(filter);
 
@@ -223,7 +223,7 @@ public class ProductServiceTest {
     when(repository.getProducts()).thenReturn(java.util.List.of(product));
     when(sellerRepository.getSellerById("s1"))
         .thenReturn(new Seller("Seller", null, null, null, null, "s1", null));
-    when(offerRepository.getOffersForProductId("p1")).thenReturn(java.util.List.of(offer1, offer2));
+    when(offerRepository.getOffersByProductId("p1")).thenReturn(java.util.List.of(offer1, offer2));
 
     java.util.List<ProductSummaryDto> result = service.getProducts(filter);
 

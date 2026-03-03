@@ -9,5 +9,5 @@ public interface IOfferRepository {
 
   public boolean offerFromBuyerForPorductIdExists(String buyer, String productId);
 
-  public List<Offer> getOffersForProductId(String productId);
+  public List<Offer> getOffersByProductId(String productId);
 }
