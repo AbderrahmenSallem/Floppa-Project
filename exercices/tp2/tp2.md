@@ -3,21 +3,25 @@
 
 
 ## Github Project : Tableau Kanban 
-![GitHub_Project](./images/) 
+![GitHub_Project](./images/tp2-project.png) 
 
 ## Milestone
- ![Milestone](./images/) 
+Détails du milestone du TP1 incluant les issues associées et la date de fin
+
+ ![Milestone](./images/tp2-milestone-1.png) 
+  ![Milestone](./images/tp2-milestone-2.png) 
 
 ## Issues (3 exemples) :
 
- ### Issue # - 
-   ![Issue_1](./images/) 
+ ### Issue #26 - Docs — Rétrospective sur le processus :
+   ![Issue_1](./images/tp2-issue-1.png) 
  
- ### Issue # - 
-   ![Issue_2](./images/) 
+ ### Issue #25 - Chore — Mise en place de l’intégration continue (CI):
+
+   ![Issue_2](./images/tp2-issue-2.png) 
  
- ### Issue #26 - 
-   ![Issue_3](./images/) 
+ ### Issue #45 - Chore — Corrections suite au feedback du TP1 :
+   ![Issue_3](./images/tp2-issue-3.png)
 
 ## Pull Requests (3 exemples) :
 
@@ -37,7 +41,13 @@
 ## Arbre de commits
 
 **Screenshots**  
-![Arbre_Commits](../images/)
+Aperçu de l'arbre des commits : 
+
+![Commit](./images/tp2-arbre-commit-1.png)
+
+![Commit](./images/tp2-arbre-commit-2.png)
+
+![Commit](./images/tp2-arbre-commit-3.png)
 
 # Rétrospective sur le processus
 
