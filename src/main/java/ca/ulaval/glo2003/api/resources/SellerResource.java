@@ -5,7 +5,7 @@ import ca.ulaval.glo2003.api.responses.ProductResponse;
 import ca.ulaval.glo2003.api.responses.SellerResponse;
 import ca.ulaval.glo2003.application.assemblers.SellerAssembler;
 import ca.ulaval.glo2003.application.dtos.SellerDto;
-import ca.ulaval.glo2003.application.services.ISellerService;
+import ca.ulaval.glo2003.application.services.SellerServiceImpl;
 import ca.ulaval.glo2003.entities.Seller;
 
 import jakarta.inject.Inject;
@@ -21,10 +21,10 @@ import java.net.URI;
 @Path("sellers")
 public class SellerResource {
 
-  private ISellerService sellerService;
+  private SellerServiceImpl sellerService;
 
   @Inject
-  public SellerResource(ISellerService sellerService) {
+  public SellerResource(SellerServiceImpl sellerService) {
     this.sellerService = sellerService;
   }
 
@@ -48,7 +48,12 @@ public class SellerResource {
     Seller seller = sellerService.getSeller(sellerId);
     SellerResponse response = SellerResponse.from(seller);
     response.products =
-        sellerService.getProducts(sellerId).stream().map(ProductResponse::from).toList();
+        sellerService.getProducts(sellerId).stream()
+            .map(
+                product ->
+                    ProductResponse.from(
+                        product, sellerService.getOffersByProductId(product.getId())))
+            .toList();
     return Response.ok(response).build();
   }
 }

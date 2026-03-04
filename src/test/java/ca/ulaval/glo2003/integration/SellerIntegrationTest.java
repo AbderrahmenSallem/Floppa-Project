@@ -2,13 +2,16 @@ package ca.ulaval.glo2003.integration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import ca.ulaval.glo2003.api.exceptionMappers.SellerExceptionMapper;
-import ca.ulaval.glo2003.api.exceptionMappers.requests.RequestDeserializationExceptionMapper;
-import ca.ulaval.glo2003.api.exceptionMappers.requests.RequestValidationExceptionMapper;
+import ca.ulaval.glo2003.api.exceptionmappers.SellerExceptionMapper;
+import ca.ulaval.glo2003.api.exceptionmappers.requests.RequestDeserializationExceptionMapper;
+import ca.ulaval.glo2003.api.exceptionmappers.requests.RequestValidationExceptionMapper;
 import ca.ulaval.glo2003.api.requests.CreateSellerRequest;
 import ca.ulaval.glo2003.api.resources.SellerResource;
 import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
-import ca.ulaval.glo2003.application.services.ISellerService;
+import ca.ulaval.glo2003.application.services.SellerServiceImpl;
+import ca.ulaval.glo2003.entities.Offer;
+import ca.ulaval.glo2003.entities.Product;
+import ca.ulaval.glo2003.entities.ProductCategory;
 import ca.ulaval.glo2003.entities.Seller;
 import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
 
@@ -24,10 +27,11 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class SellerIntegrationTest extends JerseyTest {
 
-  private ISellerService sellerServiceMock = Mockito.mock(ISellerService.class);
+  private SellerServiceImpl sellerServiceMock = Mockito.mock(SellerServiceImpl.class);
 
   @Override
   protected Application configure() {
@@ -36,7 +40,7 @@ public class SellerIntegrationTest extends JerseyTest {
             new AbstractBinder() {
               @Override
               protected void configure() {
-                bind(sellerServiceMock).to(ISellerService.class);
+                bind(sellerServiceMock).to(SellerServiceImpl.class);
               }
             })
         .register(RequestValidationExceptionMapper.class)
@@ -46,7 +50,6 @@ public class SellerIntegrationTest extends JerseyTest {
 
   @Test
   void givenValidRequest_whenCreatingSeller_thenReturn201() {
-    // Arrange
     CreateSellerRequest request = new CreateSellerRequest();
     request.name = "Alice";
     request.birthdate = "2000-06-12";
@@ -66,11 +69,8 @@ public class SellerIntegrationTest extends JerseyTest {
 
     Mockito.when(sellerServiceMock.createSeller(Mockito.any())).thenReturn(fakeSeller);
 
-    // Act
     Response response =
         target("sellers").request(MediaType.APPLICATION_JSON).post(Entity.json(request));
-
-    // Assert
     assertThat(response.getStatus()).isEqualTo(201);
     assertThat(response.getHeaderString("Location")).isNotNull();
     Mockito.verify(sellerServiceMock).createSeller(Mockito.any());
@@ -78,7 +78,6 @@ public class SellerIntegrationTest extends JerseyTest {
 
   @Test
   void givenEmptyBirthdate_whenCreatingSeller_thenReturn201() {
-    // Arrange
     CreateSellerRequest request = new CreateSellerRequest();
     request.name = "Alice";
     request.birthdate = "";
@@ -98,11 +97,8 @@ public class SellerIntegrationTest extends JerseyTest {
 
     Mockito.when(sellerServiceMock.createSeller(Mockito.any())).thenReturn(fakeSeller);
 
-    // Act
     Response response =
         target("sellers").request(MediaType.APPLICATION_JSON).post(Entity.json(request));
-
-    // Assert
     assertThat(response.getStatus()).isEqualTo(201);
     assertThat(response.getHeaderString("Location")).isNotNull();
     Mockito.verify(sellerServiceMock).createSeller(Mockito.any());
@@ -207,7 +203,6 @@ public class SellerIntegrationTest extends JerseyTest {
 
   @Test
   void givenValidSellerId_whenGettingSeller_thenReturn200() {
-    // Arrange
     String sellerId = "123";
     Seller fakeSeller =
         new Seller(
@@ -216,26 +211,89 @@ public class SellerIntegrationTest extends JerseyTest {
     Mockito.when(sellerServiceMock.getSeller(sellerId)).thenReturn(fakeSeller);
     Mockito.when(sellerServiceMock.getProducts(sellerId)).thenReturn(new ArrayList<>());
 
-    // Act
     Response response = target("sellers").path(sellerId).request(MediaType.APPLICATION_JSON).get();
-
-    // Assert
     assertThat(response.getStatus()).isEqualTo(200);
     Mockito.verify(sellerServiceMock).getSeller(sellerId);
     Mockito.verify(sellerServiceMock).getProducts(sellerId);
   }
 
   @Test
+  void givenSellerProductsWithOffers_whenGettingSeller_thenOffersDetailsAreReturned() {
+    String sellerId = "123";
+    String productId = "product-1";
+    Seller fakeSeller =
+        new Seller(
+            "Alice", "2000-06-12", "alice@mail.com", "1234567890", "Hi", sellerId, "2000-06-12");
+    Product product =
+        new Product(
+            "Nice hairbrush", "Pink and all.", 34.21, ProductCategory.BEAUTY, productId, sellerId);
+    Offer offer1 =
+        new Offer(
+            productId,
+            "johnny123",
+            "Thank you for your listing and I can transfer today and pick up quickly if accepted.",
+            34.22);
+    Offer offer2 =
+        new Offer(
+            productId,
+            "sammy456",
+            "I like your item and can pay immediately with pickup at your preferred location.",
+            34.24);
+
+    Mockito.when(sellerServiceMock.getSeller(sellerId)).thenReturn(fakeSeller);
+    Mockito.when(sellerServiceMock.getProducts(sellerId)).thenReturn(List.of(product));
+    Mockito.when(sellerServiceMock.getOffersByProductId(productId))
+        .thenReturn(List.of(offer1, offer2));
+
+    Response response = target("sellers").path(sellerId).request(MediaType.APPLICATION_JSON).get();
+    String body = response.readEntity(String.class);
+
+    assertThat(response.getStatus()).isEqualTo(200);
+    assertThat(body).contains("\"offers\"");
+    assertThat(body).contains("\"count\":2");
+    assertThat(body).contains("\"avgAmount\":34.230000000000004");
+    assertThat(body).contains("\"minAmount\":34.22");
+    assertThat(body).contains("\"maxAmount\":34.24");
+    assertThat(body).contains("\"items\"");
+    assertThat(body).contains("\"username\":\"johnny123\"");
+    assertThat(body).contains("\"username\":\"sammy456\"");
+    Mockito.verify(sellerServiceMock).getOffersByProductId(productId);
+  }
+
+  @Test
+  void givenSellerProductWithoutOffers_whenGettingSeller_thenOfferStatsAreNullAndItemsIsEmpty() {
+    String sellerId = "123";
+    String productId = "product-1";
+    Seller fakeSeller =
+        new Seller(
+            "Alice", "2000-06-12", "alice@mail.com", "1234567890", "Hi", sellerId, "2000-06-12");
+    Product product =
+        new Product(
+            "Nice hairbrush", "Pink and all.", 34.21, ProductCategory.BEAUTY, productId, sellerId);
+
+    Mockito.when(sellerServiceMock.getSeller(sellerId)).thenReturn(fakeSeller);
+    Mockito.when(sellerServiceMock.getProducts(sellerId)).thenReturn(List.of(product));
+    Mockito.when(sellerServiceMock.getOffersByProductId(productId)).thenReturn(List.of());
+
+    Response response = target("sellers").path(sellerId).request(MediaType.APPLICATION_JSON).get();
+    String body = response.readEntity(String.class);
+
+    assertThat(response.getStatus()).isEqualTo(200);
+    assertThat(body).contains("\"offers\"");
+    assertThat(body).contains("\"count\":0");
+    assertThat(body).contains("\"avgAmount\":null");
+    assertThat(body).contains("\"minAmount\":null");
+    assertThat(body).contains("\"maxAmount\":null");
+    assertThat(body).contains("\"items\":[]");
+    Mockito.verify(sellerServiceMock).getOffersByProductId(productId);
+  }
+
+  @Test
   void givenNonExistingSeller_whenGettingSeller_thenReturn404() {
-    // Arrange
     String sellerId = "nonexistent";
     Mockito.when(sellerServiceMock.getSeller(sellerId))
         .thenThrow(new SellerNotFoundException("Seller not found"));
-
-    // Act
     Response response = target("sellers").path(sellerId).request(MediaType.APPLICATION_JSON).get();
-
-    // Assert
     assertThat(response.getStatus()).isEqualTo(404);
     Mockito.verify(sellerServiceMock).getSeller(sellerId);
     ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);

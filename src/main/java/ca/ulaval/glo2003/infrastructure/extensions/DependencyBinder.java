@@ -1,13 +1,6 @@
 package ca.ulaval.glo2003.infrastructure.extensions;
 
-import ca.ulaval.glo2003.application.services.IProductService;
-import ca.ulaval.glo2003.application.services.ISellerService;
-import ca.ulaval.glo2003.application.services.ProductService;
-import ca.ulaval.glo2003.application.services.SellerService;
-import ca.ulaval.glo2003.infrastructure.repositories.IProductRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.ISellerRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.ProductRepositoryLocal;
-import ca.ulaval.glo2003.infrastructure.repositories.SellerRepositoryLocal;
+import ca.ulaval.glo2003.infrastructure.repositories.*;
 
 import jakarta.inject.Singleton;
 
@@ -17,12 +10,8 @@ public class DependencyBinder extends AbstractBinder {
 
   @Override
   protected void configure() {
-    bind(SellerService.class).to(ISellerService.class);
-
-    bind(ProductService.class).to(IProductService.class);
-
-    bind(SellerRepositoryLocal.class).to(ISellerRepository.class).in(Singleton.class);
-
-    bind(ProductRepositoryLocal.class).to(IProductRepository.class).in(Singleton.class);
+    bind(SellerRepositoryLocal.class).to(SellerRepository.class).in(Singleton.class);
+    bind(ProductRepositoryLocal.class).to(ProductRepository.class).in(Singleton.class);
+    bind(OfferRepositoryLocal.class).to(OfferRepository.class).in(Singleton.class);
   }
 }

@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ProductRepositoryLocal implements IProductRepository {
+public class ProductRepositoryLocal implements ProductRepository {
   private final Map<String, Product> products = new HashMap<>();
 
   @Override
@@ -24,5 +24,15 @@ public class ProductRepositoryLocal implements IProductRepository {
     return products.values().stream()
         .filter(product -> product.getSellerId().equals(sellerId))
         .toList();
+  }
+
+  @Override
+  public List<Product> getProducts() {
+    return products.values().stream().toList();
+  }
+
+  @Override
+  public Product getProduct(String id) {
+    return products.get(id);
   }
 }
