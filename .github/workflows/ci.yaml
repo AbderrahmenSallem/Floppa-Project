@@ -5,10 +5,6 @@ on:
     branches:
       - main
       - develop
-      - feature/tp2-create-product-offer
-      - feature/tp2-get-filtered-products
-      - feature/tp2-get-product
-      - feature/tp2-get-seller-v2
   pull_request:
     branches:
       - main
