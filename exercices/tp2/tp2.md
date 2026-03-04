@@ -25,20 +25,26 @@ Détails du milestone du TP1 incluant les issues associées et la date de fin
 
 ## Pull Requests (3 exemples) :
 
-### PR # - 
-![PR 1](./images/tp2-pr-1.png)
+### PR 1#feat: implement seller v2 (GET /sellers/{sellerId}) with offer stats and tests #44 : 
+![PR 1](./images/tp-2-pullrequest-1.png)
+
+![PR 1](./images/tp-2-pullrequest-2.png)
+
+![PR 1](./images/tp-2-pullrequest-3.png.png)
 
 
-### PR # feat: implement seller v2 (GET /sellers/{sellerId}) with offer stats and tests
-#43
+### PR 2 feat: implement GET /products/{productId} endpoint #42:
+
  :
-![PR 2](./images/tp2-pr-2.png)
-![PR 2](./images/tp2-pr-2.1.png)
+![PR 2](./images/tp-2-pullrequest-1.png)
 
-### PR feat: add product filtering (GET /products) with offer stats #37
+![PR 2](./images/tp2-pullrequest.2.1.png)
 
-![PR 3](./images/tp2-pr-3.png)
+### PR : feat: implement offer creation (POST /products/{productId}/offers) with validations and tests #35
 
+![PR 3](./images/tp2-pullrequest-3.png)
+
+![PR 3](./images/tp2-pullrequest-3.2.png)
 
 
 ## Arbre de commits
