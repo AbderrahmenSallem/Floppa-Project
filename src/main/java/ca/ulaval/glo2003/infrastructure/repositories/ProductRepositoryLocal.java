@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ProductRepositoryLocal implements IProductRepository {
+public class ProductRepositoryLocal implements ProductRepository {
   private final Map<String, Product> products = new HashMap<>();
 
   @Override

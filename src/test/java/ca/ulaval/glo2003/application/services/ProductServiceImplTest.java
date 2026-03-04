@@ -16,9 +16,9 @@ import ca.ulaval.glo2003.entities.Seller;
 import ca.ulaval.glo2003.entities.exceptions.productExceptions.InvalidProductPriceException;
 import ca.ulaval.glo2003.entities.exceptions.productExceptions.ProductNotFoundException;
 import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
-import ca.ulaval.glo2003.infrastructure.repositories.IOfferRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.IProductRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.ISellerRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.OfferRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.ProductRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.SellerRepository;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,12 +27,12 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
-public class ProductServiceTest {
-  @Mock private IProductRepository repository;
-  @Mock private ISellerRepository sellerRepository;
-  @Mock private IOfferRepository offerRepository;
+public class ProductServiceImplTest {
+  @Mock private ProductRepository repository;
+  @Mock private SellerRepository sellerRepository;
+  @Mock private OfferRepository offerRepository;
 
-  @InjectMocks private ProductService service;
+  @InjectMocks private ProductServiceImpl service;
 
   @Test
   void givenValidProduct_whenCreatingProduct_thenRepositoryCreateIsCalled() {

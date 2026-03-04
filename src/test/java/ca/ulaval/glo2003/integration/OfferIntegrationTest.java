@@ -9,7 +9,7 @@ import ca.ulaval.glo2003.api.exceptionmappers.requests.RequestValidationExceptio
 import ca.ulaval.glo2003.api.requests.CreateOfferRequest;
 import ca.ulaval.glo2003.api.resources.OfferResource;
 import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
-import ca.ulaval.glo2003.application.services.IOfferService;
+import ca.ulaval.glo2003.application.services.OfferServiceImpl;
 import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.exceptions.offerExceptions.BuyerOfferOnProductAlreadyExistsException;
 import ca.ulaval.glo2003.entities.exceptions.offerExceptions.InvalidMessageLengthException;
@@ -29,7 +29,7 @@ import org.mockito.Mockito;
 
 public class OfferIntegrationTest extends JerseyTest {
 
-  private IOfferService offerServiceMock = Mockito.mock(IOfferService.class);
+  private OfferServiceImpl offerServiceMock = Mockito.mock(OfferServiceImpl.class);
 
   @Override
   protected Application configure() {
@@ -38,7 +38,7 @@ public class OfferIntegrationTest extends JerseyTest {
             new AbstractBinder() {
               @Override
               protected void configure() {
-                bind(offerServiceMock).to(IOfferService.class);
+                bind(offerServiceMock).to(OfferServiceImpl.class);
               }
             })
         .register(RequestValidationExceptionMapper.class)

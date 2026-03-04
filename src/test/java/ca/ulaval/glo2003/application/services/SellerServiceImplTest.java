@@ -11,9 +11,9 @@ import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.Seller;
 import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.InvalidSellerAgeException;
 import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
-import ca.ulaval.glo2003.infrastructure.repositories.IOfferRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.IProductRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.ISellerRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.OfferRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.ProductRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.SellerRepository;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,12 +27,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 @ExtendWith(MockitoExtension.class)
-public class SellerServiceTest {
-  @Mock private ISellerRepository repository;
-  @Mock private IProductRepository productRepository;
-  @Mock private IOfferRepository offerRepository;
+public class SellerServiceImplTest {
+  @Mock private SellerRepository repository;
+  @Mock private ProductRepository productRepository;
+  @Mock private OfferRepository offerRepository;
 
-  @InjectMocks private SellerService service;
+  @InjectMocks private SellerServiceImpl service;
 
   @Test
   void givenValidSeller_whenCreatingSeller_thenRepositoryCreateIsCalled() {

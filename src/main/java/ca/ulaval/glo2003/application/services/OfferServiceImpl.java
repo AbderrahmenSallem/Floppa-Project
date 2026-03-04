@@ -8,16 +8,16 @@ import ca.ulaval.glo2003.entities.exceptions.offerExceptions.BuyerOfferOnProduct
 import ca.ulaval.glo2003.entities.exceptions.offerExceptions.InvalidMessageLengthException;
 import ca.ulaval.glo2003.entities.exceptions.offerExceptions.InvalidOfferAmountException;
 import ca.ulaval.glo2003.entities.exceptions.productExceptions.ProductNotFoundException;
-import ca.ulaval.glo2003.infrastructure.repositories.IOfferRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.IProductRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.OfferRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.ProductRepository;
 
 import jakarta.inject.Inject;
 
-public class OfferService implements IOfferService {
+public class OfferServiceImpl {
   private static final double MIN_MESSAGE_LENGTH = 50;
 
-  @Inject private IOfferRepository repository;
-  @Inject private IProductRepository productRepository;
+  @Inject private OfferRepository repository;
+  @Inject private ProductRepository productRepository;
 
   public Offer createOffer(OfferDto dto) {
     ensureProductExists(dto.productId);

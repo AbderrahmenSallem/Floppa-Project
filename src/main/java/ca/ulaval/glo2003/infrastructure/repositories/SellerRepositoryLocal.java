@@ -4,7 +4,7 @@ import ca.ulaval.glo2003.entities.Seller;
 
 import java.util.HashMap;
 
-public class SellerRepositoryLocal implements ISellerRepository {
+public class SellerRepositoryLocal implements SellerRepository {
 
   private HashMap<String, Seller> sellers;
 

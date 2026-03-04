@@ -8,7 +8,7 @@ import ca.ulaval.glo2003.api.exceptionmappers.requests.RequestValidationExceptio
 import ca.ulaval.glo2003.api.requests.CreateSellerRequest;
 import ca.ulaval.glo2003.api.resources.SellerResource;
 import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
-import ca.ulaval.glo2003.application.services.ISellerService;
+import ca.ulaval.glo2003.application.services.SellerServiceImpl;
 import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductCategory;
@@ -31,7 +31,7 @@ import java.util.List;
 
 public class SellerIntegrationTest extends JerseyTest {
 
-  private ISellerService sellerServiceMock = Mockito.mock(ISellerService.class);
+  private SellerServiceImpl sellerServiceMock = Mockito.mock(SellerServiceImpl.class);
 
   @Override
   protected Application configure() {
@@ -40,7 +40,7 @@ public class SellerIntegrationTest extends JerseyTest {
             new AbstractBinder() {
               @Override
               protected void configure() {
-                bind(sellerServiceMock).to(ISellerService.class);
+                bind(sellerServiceMock).to(SellerServiceImpl.class);
               }
             })
         .register(RequestValidationExceptionMapper.class)

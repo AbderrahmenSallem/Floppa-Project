@@ -11,7 +11,7 @@ import ca.ulaval.glo2003.api.requests.CreateProductRequest;
 import ca.ulaval.glo2003.api.resources.ProductResource;
 import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
 import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
-import ca.ulaval.glo2003.application.services.IProductService;
+import ca.ulaval.glo2003.application.services.ProductServiceImpl;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductCategory;
 import ca.ulaval.glo2003.entities.exceptions.productExceptions.InvalidProductPriceException;
@@ -36,7 +36,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class ProductIntegrationTest extends JerseyTest {
 
-  private IProductService productServiceMock = Mockito.mock(IProductService.class);
+  private ProductServiceImpl productServiceMock = Mockito.mock(ProductServiceImpl.class);
   private final ObjectMapper objectMapper = new ObjectMapper();
 
   @Override
@@ -46,7 +46,7 @@ public class ProductIntegrationTest extends JerseyTest {
             new AbstractBinder() {
               @Override
               protected void configure() {
-                bind(productServiceMock).to(IProductService.class);
+                bind(productServiceMock).to(ProductServiceImpl.class);
               }
             })
         .register(RequestValidationExceptionMapper.class)

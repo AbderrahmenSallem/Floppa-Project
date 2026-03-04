@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class OfferRepositoryLocal implements IOfferRepository {
+public class OfferRepositoryLocal implements OfferRepository {
   private final Map<String, List<Offer>> offers = new HashMap<>();
 
   @Override

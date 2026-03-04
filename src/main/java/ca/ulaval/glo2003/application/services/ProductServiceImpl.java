@@ -10,23 +10,22 @@ import ca.ulaval.glo2003.entities.Seller;
 import ca.ulaval.glo2003.entities.exceptions.productExceptions.InvalidProductPriceException;
 import ca.ulaval.glo2003.entities.exceptions.productExceptions.ProductNotFoundException;
 import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
-import ca.ulaval.glo2003.infrastructure.repositories.IOfferRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.IProductRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.ISellerRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.OfferRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.ProductRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.SellerRepository;
 
 import jakarta.inject.Inject;
 
 import java.util.List;
 
-public class ProductService implements IProductService {
+public class ProductServiceImpl {
 
   private static final double MIN_PRODUCT_PRICE = 1;
 
-  @Inject private IProductRepository repository;
-  @Inject private ISellerRepository sellerRepository;
-  @Inject private IOfferRepository offerRepository;
+  @Inject private ProductRepository repository;
+  @Inject private SellerRepository sellerRepository;
+  @Inject private OfferRepository offerRepository;
 
-  @Override
   public Product createProduct(ProductDto dto, String sellerId) {
     ensureSellerExists(sellerId);
     ensureValidProductCreationParams(dto);
@@ -35,7 +34,6 @@ public class ProductService implements IProductService {
     return product;
   }
 
-  @Override
   public List<ProductSummaryDto> getProducts(ProductFilterDto filter) {
     return repository.getProducts().stream()
         .filter(product -> matchesSeller(product, filter))
@@ -47,7 +45,6 @@ public class ProductService implements IProductService {
         .toList();
   }
 
-  @Override
   public ProductSummaryDto getProduct(String productId) {
     Product product = repository.getProduct(productId);
     if (product == null) {

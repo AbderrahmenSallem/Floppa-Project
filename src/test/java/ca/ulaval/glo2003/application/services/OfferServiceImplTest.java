@@ -14,8 +14,8 @@ import ca.ulaval.glo2003.entities.exceptions.offerExceptions.BuyerOfferOnProduct
 import ca.ulaval.glo2003.entities.exceptions.offerExceptions.InvalidMessageLengthException;
 import ca.ulaval.glo2003.entities.exceptions.offerExceptions.InvalidOfferAmountException;
 import ca.ulaval.glo2003.entities.exceptions.productExceptions.ProductNotFoundException;
-import ca.ulaval.glo2003.infrastructure.repositories.IOfferRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.IProductRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.OfferRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.ProductRepository;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -24,12 +24,12 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
-public class OfferServiceTest {
+public class OfferServiceImplTest {
 
-  @Mock private IOfferRepository repository;
-  @Mock private IProductRepository productRepository;
+  @Mock private OfferRepository repository;
+  @Mock private ProductRepository productRepository;
 
-  @InjectMocks private OfferService service;
+  @InjectMocks private OfferServiceImpl service;
 
   @Test
   void givenValidOffer_whenCreatingOffer_thenRepositoryCreateIsCalled() {

@@ -3,7 +3,7 @@ package ca.ulaval.glo2003.api.resources;
 import ca.ulaval.glo2003.api.requests.CreateOfferRequest;
 import ca.ulaval.glo2003.application.assemblers.OfferAssembler;
 import ca.ulaval.glo2003.application.dtos.OfferDto;
-import ca.ulaval.glo2003.application.services.IOfferService;
+import ca.ulaval.glo2003.application.services.OfferServiceImpl;
 
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
@@ -19,10 +19,10 @@ import jakarta.ws.rs.core.UriInfo;
 @Path("products/{productId}/offers")
 public class OfferResource {
   private final String OFFER_HEADER_KEY = "X-Buyer-Username";
-  private IOfferService offerService;
+  private OfferServiceImpl offerService;
 
   @Inject
-  public OfferResource(IOfferService offerService) {
+  public OfferResource(OfferServiceImpl offerService) {
     this.offerService = offerService;
   }
 

@@ -7,24 +7,23 @@ import ca.ulaval.glo2003.entities.Seller;
 import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.InvalidSellerAgeException;
 import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
 import ca.ulaval.glo2003.entities.factories.SellerFactory;
-import ca.ulaval.glo2003.infrastructure.repositories.IOfferRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.IProductRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.ISellerRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.OfferRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.ProductRepository;
+import ca.ulaval.glo2003.infrastructure.repositories.SellerRepository;
 
 import jakarta.inject.Inject;
 
 import java.time.LocalDate;
 import java.util.List;
 
-public class SellerService implements ISellerService {
+public class SellerServiceImpl {
 
   private static final int MIN_SELLER_AGE = 18;
 
-  @Inject private ISellerRepository repository;
-  @Inject private IProductRepository productRepository;
-  @Inject private IOfferRepository offerRepository;
+  @Inject private SellerRepository repository;
+  @Inject private ProductRepository productRepository;
+  @Inject private OfferRepository offerRepository;
 
-  @Override
   public Seller createSeller(SellerDto dto) {
     ensureValidSeller(dto);
 
@@ -47,7 +46,6 @@ public class SellerService implements ISellerService {
     return repository.sellerExists(sellerId);
   }
 
-  @Override
   public Seller getSeller(String sellerId) {
     if (!repository.sellerExists(sellerId)) {
       throw new SellerNotFoundException("Seller with id " + sellerId + " not found");
@@ -55,12 +53,10 @@ public class SellerService implements ISellerService {
     return repository.getSellerById(sellerId);
   }
 
-  @Override
   public List<Product> getProducts(String sellerId) {
     return productRepository.getProducts(sellerId);
   }
 
-  @Override
   public List<Offer> getOffersByProductId(String productId) {
     return offerRepository.getOffersByProductId(productId);
   }

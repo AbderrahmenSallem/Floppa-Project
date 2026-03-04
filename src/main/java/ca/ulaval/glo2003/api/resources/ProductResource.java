@@ -8,7 +8,7 @@ import ca.ulaval.glo2003.application.assemblers.ProductAssembler;
 import ca.ulaval.glo2003.application.dtos.ProductDto;
 import ca.ulaval.glo2003.application.dtos.ProductFilterDto;
 import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
-import ca.ulaval.glo2003.application.services.IProductService;
+import ca.ulaval.glo2003.application.services.ProductServiceImpl;
 import ca.ulaval.glo2003.entities.Product;
 
 import jakarta.inject.Inject;
@@ -25,10 +25,10 @@ import java.net.URI;
 public class ProductResource {
   private final String SELLER_HEADER_KEY = "X-Seller-Id";
   private final ProductFilterMapper filterMapper = new ProductFilterMapper();
-  private IProductService productService;
+  private ProductServiceImpl productService;
 
   @Inject
-  public ProductResource(IProductService productService) {
+  public ProductResource(ProductServiceImpl productService) {
     this.productService = productService;
   }
 
