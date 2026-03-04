@@ -62,6 +62,7 @@ class ProductTest {
     Instant afterCreation = Instant.now();
 
     assertThat(newProduct.getCreatedAt()).isAtLeast(beforeCreation);
+    assertThat(newProduct.getCreatedAt()).isAtMost(afterCreation);
   }
 
   @Test

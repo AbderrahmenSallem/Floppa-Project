@@ -26,16 +26,19 @@ Détails du milestone du TP1 incluant les issues associées et la date de fin
 ## Pull Requests (3 exemples) :
 
 ### PR # - 
-![PR 1](./images/)
-![PR 1](./images/)
+![PR 1](./images/tp2-pr-1.png)
 
-### PR # -  :
-![PR 2](./images/)
-![PR 2](./images/)
 
-### PR #41 - arboressance de tous le projet.
-![PR 3](./images/)
-![PR 3](./images/)
+### PR # feat: implement seller v2 (GET /sellers/{sellerId}) with offer stats and tests
+#43
+ :
+![PR 2](./images/tp2-pr-2.png)
+![PR 2](./images/tp2-pr-2.1.png)
+
+### PR feat: add product filtering (GET /products) with offer stats #37
+
+![PR 3](./images/tp2-pr-3.png)
+
 
 
 ## Arbre de commits
@@ -88,62 +91,188 @@ Ainsi, plus une issue ou une PR est large en portée (nombre de fichiers modifi�
 ## Architecture 
 ### Diagramme :
 Notre diagramme d'architecture simplifié :
-![Architecture](./images/)
+![Architecture](./images/tp2-diagramme.png)
 ### Décscription des rôles de classes principales:
-####  :
- **Rôle:** 
- 
 
- **Responsabilités principales :** 
-   
-    
-####  :
-  **Rôle:** 
-   
-  
-  **Responsabilités principales :** 
-  
+### Couche API
 
-#### :
-  **Rôles :**
-  
-  
-  **Responsabilités principales :**
-  
+#### SellerResource
 
-####  :
- **Rôle:**  
- 
- **Responsabilités principales :**
+**Rôle :** Ressource REST pour la gestion des vendeurs.  
+**Responsabilités :**
+- **reçoit** les requêtes `POST /sellers` (`CreateSellerRequest`) et `GET /sellers/{sellerId}`.
+- **utilise** `SellerAssembler` pour convertir la requête en `SellerDto`.
+- **utilise** `SellerService` pour créer / trouver un vendeur et récupérer ses produits.
+- **retourne** un `SellerResponse` (et une liste de `ProductResponse` pour les produits du vendeur).
 
-####  :
-**Rôle de la classe :**  
+#### ProductResource
 
+**Rôle :** Ressource REST pour la gestion des produits.  
+**Responsabilités :**
+- **reçoit** `POST /products` (header `X-Seller-Id`, body `CreateProductRequest`).
+- **reçoit** `GET /products` (filtre) et `GET /products/{productId}` (détails d’un produit).
+- **utilise** `ProductAssembler` pour construire un `ProductDto`.
+- **utilise** `ProductService` pour créer un produit et filtrer / obtenir les produits.
+- **retourne** un `ProductsResponse` (liste filtrée) ou un `ProductWithDetailsResponse` (détail d’un produit).
 
- **Responsabilités principales :**
+#### OfferResource
 
+**Rôle :** Ressource REST pour la création d’offres sur un produit.  
+**Responsabilités :**
+- **reçoit** `POST /products/{productId}/offers` (`CreateOfferRequest`, header `X-Buyer-Username`).
+- **utilise** `OfferAssembler` pour construire un `OfferDto`.
+- **utilise** `OfferService` pour appliquer les règles métier (montant minimal, message ≥ 50 caractères, 1 offre par acheteur).
+- **retourne** un `OfferResponse` ou des erreurs via les exception mappers.
 
-#### Explication des choix d'architecture:
-##### Architecture Verticale
+#### Exception mappers (`ProductExceptionMapper`, `SellerExceptionMapper`, `OfferExceptionMapper`, mappers de requêtes)
 
-**Principes de Conception**
+**Rôle :** Adapter les exceptions métier au protocole HTTP.  
+**Responsabilités :**
+- **utilisent** les exceptions (`ProductNotFoundException`, `InvalidProductPriceException`, etc.).
+- **retournent** un `ApiErrorResponse` avec les bons codes HTTP (400, 404, 409, 500).
 
+---
 
-##### Relations suspectes : repérage des anomalies et pistes de résolution:
-###### Complexité accrue d’intégration
+### Couche Application
 
-  - **Problème** : 
-  - **Solution potentielle** :
-    
-###### Difficultés de test
+#### SellerService
 
-- **Problème** 
-- **Solution potentielle** :
-- 
-###### Surévaluation de la centralisation autour de 
+**Rôle :** Service métier pour la gestion des vendeurs et de leurs produits.  
+**Responsabilités :**
+- **crée** les entités `Seller` à partir de `SellerDto` (via `SellerFactory`).
+- **valide** l’âge minimal (18 ans) et les champs obligatoires.
+- **utilise** `ISellerRepository` pour **sauvegarder** et **trouver** les vendeurs.
+- **utilise** `IProductRepository` pour **trouver** les produits liés à un vendeur (`getProducts(sellerId)`).
 
-  - **Problème** : 
-  - **Solution potentielle** :
+#### ProductService
+
+**Rôle :** Service métier pour la gestion et le filtrage des produits.  
+**Responsabilités :**
+- **crée** les entités `Product` à partir de `ProductDto` (via `ProductAssembler` + `ProductFactory`).
+- **valide** le prix minimal (≥ 1).
+- **utilise** `ISellerRepository` pour **s’assurer** que le vendeur existe avant la création.
+- **utilise** `IProductRepository` pour **sauvegarder** (`createProduct`) et **trouver** les produits (`getProducts`, `getProduct`).
+- **calcule** les statistiques d’offres (nombre, moyenne) en **utilisant** `IOfferRepository` et retourne ces infos dans `ProductSummaryDto` (puis `ProductWithDetailsResponse`).
+
+#### OfferService
+
+**Rôle :** Service métier pour la création d’offres.  
+**Responsabilités :**
+- **valide** le message (longueur minimale) et le montant minimal (≥ prix suggéré du produit).
+- **utilise** `IProductRepository` pour **trouver** le produit associé.
+- **utilise** `IOfferRepository` pour vérifier s’il existe déjà une offre d’un même acheteur sur le produit et pour **sauvegarder** la nouvelle offre.
+- **crée** les entités `Offer` (via `OfferFactory`) à partir d’un `OfferDto`.
+
+#### Assemblers (`SellerAssembler`, `ProductAssembler`, `OfferAssembler`)
+
+**Rôle :** Mapper entre format API (requests) et DTOs d’application.  
+**Responsabilités :**
+- **se transforment en** (`maps to`) : `CreateSellerRequest` → `SellerDto`, `CreateProductRequest` + sellerId → `ProductDto`, `CreateOfferRequest` → `OfferDto`.
+- Centraliser le mapping pour que les Services ne dépendent pas directement des classes de requêtes.
+
+---
+
+### Couche Entities (Domaine)
+
+#### Seller
+
+**Rôle :** Représente un vendeur dans le domaine.  
+**Responsabilités :**
+- Contient les informations de base (nom, date de naissance, email, téléphone, bio, dates de création).
+- Sert de racine pour les produits d’un vendeur (relation **has products** dans le diagramme).
+
+#### Product
+
+**Rôle :** Représente un produit en vente.  
+**Responsabilités :**
+- Contient les champs métier (titre, description, prix, catégorie, vendeur, date de création).
+- **a** une `ProductCategory`.
+
+#### Offer
+
+**Rôle :** Représente une offre faite par un acheteur sur un produit.  
+**Responsabilités :**
+- Contient le montant, le message, l’acheteur et le produit ciblé.
+- Utilisée par `OfferService` et `ProductService` (statistiques d’offres).
+
+#### Factories (`SellerFactory`, `ProductFactory`, `OfferFactory`)
+
+**Rôle :** Centraliser la création des entités.  
+**Responsabilités :**
+- **créent** des entités en générant les identifiants (`IdGenerator`) et les dates de création.
+- **masquent** les détails de construction aux services.
+
+---
+
+### Couche Infrastructure
+
+#### ISellerRepository / SellerRepositoryLocal
+
+**Rôle :** Accès aux vendeurs (stockage en mémoire).  
+**Responsabilités :**
+- **implémente** l’interface de repository des vendeurs.
+- **sauvegarde** (`createSeller`) et **trouve** (`getSellerById`, `sellerExists`) les vendeurs dans une `Map`.
+
+#### IProductRepository / ProductRepositoryLocal
+
+**Rôle :** Accès aux produits (stockage en mémoire).  
+**Responsabilités :**
+- **implémente** l’interface de repository des produits.
+- **sauvegarde** les produits (`createProduct`).
+- **trouve** les produits par vendeur (`getProducts(sellerId)`) ou tous les produits (`getProducts()`).
+- **trouve** un produit par id (`getProduct(id)`).
+
+#### IOfferRepository / OfferRepositoryLocal
+
+**Rôle :** Accès aux offres (stockage en mémoire).  
+**Responsabilités :**
+- **implémente** l’interface de repository des offres.
+- **sauvegarde** les offres (`createOffer`).
+- **vérifie** l’existence d’une offre pour un acheteur / produit.
+- **trouve** les offres d’un produit (`getOffersByProductId`).
+
+---
+
+## Explication des choix d’architecture
+
+### Architecture en couches (verticale)
+
+L’architecture est organisée en 4 couches :
+
+- **API** : ressources REST, requests et responses (contrat HTTP).
+- **Application** : services, assemblers et DTOs (logique métier et orchestration).
+- **Entities** : modèle de domaine (`Seller`, `Product`, `Offer`, `ProductCategory`, factories).
+- **Infrastructure** : implémentations des repositories en mémoire et binder de dépendances.
+
+Les Resources **reçoivent** des requêtes HTTP, délèguent la logique aux Services de la couche Application, qui **utilisent** les Repositories pour **trouver / sauvegarder** les entités du domaine.
+
+### Relations suspectes et pistes de correction
+
+1. **Dépendances croisées Services ↔ Repositories de plusieurs agrégats**
+
+   - `SellerService` dépend de `IProductRepository` pour retourner les produits d’un vendeur.  
+   - `ProductService` dépend de `ISellerRepository` pour vérifier l’existence du vendeur.  
+   - `OfferService` dépend à la fois de `IProductRepository` et `IOfferRepository`.
+
+   **Risque :** agrégats fortement couplés, difficile à séparer (ex. microservices par domaine).  
+   **Piste :** introduire, à moyen terme, des services plus spécifiques (par exemple un service “Catalogue” qui orchestre produits + offres) ou des ports plus fins pour limiter ces dépendances.
+
+2. **Règles métier codées en dur dans les Services**
+
+   - Prix minimal du produit (1$), taille minimale des messages d’offre, âge minimal du vendeur.
+
+   **Risque :** si les règles changent souvent, beaucoup de modifications dans les services, tests plus difficiles.  
+   **Piste :** extraire ces règles dans des objets de configuration ou des validateurs dédiés injectés dans les services.
+
+3. **Préfixe `I` sur les interfaces**
+
+   - Les interfaces (`ISellerRepository`, `IProductRepository`, `IOfferRepository`, `ISellerService`, etc.) utilisent un préfixe de style .NET.
+
+   **Risque :** ce n’est pas idiomatique Java (mais le prof précise que ce n’est pas pénalisé).  
+   **Piste :** pour un futur TP, renommer les interfaces par rôle (`SellerRepository`, `ProductService`, etc.) et utiliser un suffixe (`Local`, `Impl`) pour les implémentations.
+
+En résumé, l’architecture respecte bien le découpage demandé (API / Application / Domaine / Infrastructure) et le diagramme met en avant les dépendances importantes (`uses`, `receives`, `returns`, `finds / saves`, `maps to`, `implements`). Les principaux risques identifiés concernent surtout le couplage entre services et repositories de plusieurs agrégats et la centralisation des règles métier dans les services, qui pourront être améliorés dans un TP futur.
+
   
 ## Analyse de formatage : 
 Nous utilisons le plugin Spotless pour vérifier le formatage.
