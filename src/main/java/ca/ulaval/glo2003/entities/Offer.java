@@ -8,6 +8,7 @@ public class Offer {
   private final String productId;
   private final String buyer;
   private final Instant createdAt;
+  private Boolean winner = false;
 
   public Offer(String productId, String buyer, String message, double amount) {
     this.productId = productId;
@@ -35,5 +36,13 @@ public class Offer {
 
   public Instant getCreatedAt() {
     return createdAt;
+  }
+
+  public Boolean getWinner() {
+    return winner;
+  }
+
+  public void setWinner(Boolean winner) {
+    this.winner = winner;
   }
 }

@@ -35,4 +35,14 @@ public class ProductRepositoryLocal implements ProductRepository {
   public Product getProduct(String id) {
     return products.get(id);
   }
+
+  @Override
+  public void sellProduct(String id) {
+    products.get(id).setSold(true);
+  }
+
+  @Override
+  public Boolean productAvailableForSale(String productId) {
+    return !products.get(productId).isSold();
+  }
 }

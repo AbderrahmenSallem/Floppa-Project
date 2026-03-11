@@ -10,4 +10,6 @@ public interface OfferRepository {
   boolean offerFromBuyerForPorductIdExists(String buyer, String productId);
 
   List<Offer> getOffersByProductId(String productId);
+
+  void acceptOfferForProduct(String buyer, String productId);
 }

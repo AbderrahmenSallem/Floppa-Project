@@ -1,5 +1,6 @@
 package ca.ulaval.glo2003.api.resources;
 
+import ca.ulaval.glo2003.api.requests.AcceptOfferRequest;
 import ca.ulaval.glo2003.api.requests.CreateOfferRequest;
 import ca.ulaval.glo2003.application.assemblers.OfferAssembler;
 import ca.ulaval.glo2003.application.dtos.OfferDto;
@@ -16,9 +17,10 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.UriInfo;
 
-@Path("products/{productId}/offers")
+@Path("products/{productId}")
 public class OfferResource {
   private final String OFFER_HEADER_KEY = "X-Buyer-Username";
+  private final String SELLER_HEADER_KEY = "X-Seller-Id";
   private OfferServiceImpl offerService;
 
   @Inject
@@ -27,6 +29,7 @@ public class OfferResource {
   }
 
   @POST
+  @Path("/offers")
   @Consumes(MediaType.APPLICATION_JSON)
   @Produces(MediaType.APPLICATION_JSON)
   public Response createOffer(
@@ -38,5 +41,18 @@ public class OfferResource {
         OfferAssembler.createProductDtoFromProductRequest(createOfferRequest, buyer, productId);
     offerService.createOffer(offerDto);
     return Response.status(Response.Status.CREATED).build();
+  }
+
+  @POST
+  @Path("/sell")
+  @Consumes(MediaType.APPLICATION_JSON)
+  @Produces(MediaType.APPLICATION_JSON)
+  public Response acceptOffer(
+      @PathParam("productId") String productId,
+      @HeaderParam(SELLER_HEADER_KEY) String seller,
+      @Valid AcceptOfferRequest acceptOfferRequest,
+      @Context UriInfo uriInfo) {
+    offerService.acceptOffer(seller, productId, acceptOfferRequest.username);
+    return Response.status(Response.Status.ACCEPTED).build();
   }
 }
