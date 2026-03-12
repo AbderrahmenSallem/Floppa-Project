@@ -21,7 +21,6 @@ public class ProductRepositoryLocalTest {
 
   @Test
   void givenProduct_whenCreatingProduct_thenProductExistsReturnsTrue() {
-    // Arrange
     Product product =
         new Product(
             "Phone",
@@ -31,28 +30,22 @@ public class ProductRepositoryLocalTest {
             "product-id-1",
             "seller-id-1");
 
-    // Act
     repository.createProduct(product);
 
-    // Assert
     assertThat(repository.productExists(product.getId())).isTrue();
   }
 
   @Test
   void givenNonExistingProductId_whenCheckingProductExists_thenReturnFalse() {
-    // Arrange
     String productId = "nonexistent-id";
 
-    // Act
     boolean result = repository.productExists(productId);
 
-    // Assert
     assertThat(result).isFalse();
   }
 
   @Test
   void givenProduct_whenCreatingProduct_thenProductCanBeRetrievedBySellerId() {
-    // Arrange
     String sellerId = "seller-id-1";
     Product product =
         new Product(
@@ -63,18 +56,15 @@ public class ProductRepositoryLocalTest {
             "product-id-2",
             sellerId);
 
-    // Act
     repository.createProduct(product);
     List<Product> result = repository.getProducts(sellerId);
 
-    // Assert
     assertThat(result).containsExactly(product);
   }
 
   @Test
   void
       givenMultipleProductsWithSameSellerId_whenGettingProducts_thenAllSellerProductsAreReturned() {
-    // Arrange
     String sellerId = "seller-id-1";
 
     Product product1 =
@@ -90,19 +80,16 @@ public class ProductRepositoryLocalTest {
             "product-id-2",
             sellerId);
 
-    // Act
     repository.createProduct(product1);
     repository.createProduct(product2);
     List<Product> result = repository.getProducts(sellerId);
 
-    // Assert
     assertThat(result).containsExactlyInAnyOrder(product1, product2);
   }
 
   @Test
   void
       givenProductsFromDifferentSellers_whenGettingProducts_thenOnlyRequestedSellerProductsAreReturned() {
-    // Arrange
     Product product1 =
         new Product(
             "Phone",
@@ -116,24 +103,19 @@ public class ProductRepositoryLocalTest {
         new Product(
             "Book", "Fantasy novel", 19.99, ProductCategory.FOOD, "product-id-2", "seller-id-2");
 
-    // Act
     repository.createProduct(product1);
     repository.createProduct(product2);
     List<Product> result = repository.getProducts("seller-id-1");
 
-    // Assert
     assertThat(result).containsExactly(product1);
   }
 
   @Test
   void givenNoProductsForSeller_whenGettingProducts_thenReturnEmptyList() {
-    // Arrange
     String sellerId = "seller-with-no-products";
 
-    // Act
     List<Product> result = repository.getProducts(sellerId);
 
-    // Assert
     assertThat(result).isEmpty();
   }
 
@@ -158,5 +140,41 @@ public class ProductRepositoryLocalTest {
     List<Product> result = repository.getProducts();
 
     assertThat(result).containsExactlyInAnyOrder(product1, product2);
+  }
+
+  @Test
+  void givenAvailableProduct_whenCheckingProductAvailableForSale_thenReturnTrue() {
+    Product product =
+        new Product(
+            "Phone",
+            "Smart phone",
+            299.99,
+            ProductCategory.ELECTRONICS,
+            "product-id-1",
+            "seller-id-1");
+
+    repository.createProduct(product);
+
+    Boolean result = repository.productAvailableForSale("product-id-1");
+
+    assertThat(result).isTrue();
+  }
+
+  @Test
+  void givenAvailableProduct_whenSellingProduct_thenProductBecomesUnavailableForSale() {
+    Product product =
+        new Product(
+            "Phone",
+            "Smart phone",
+            299.99,
+            ProductCategory.ELECTRONICS,
+            "product-id-1",
+            "seller-id-1");
+
+    repository.createProduct(product);
+
+    repository.sellProduct("product-id-1");
+
+    assertThat(repository.productAvailableForSale("product-id-1")).isFalse();
   }
 }

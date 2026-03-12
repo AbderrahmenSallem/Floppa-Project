@@ -53,6 +53,6 @@ public class OfferResource {
       @Valid AcceptOfferRequest acceptOfferRequest,
       @Context UriInfo uriInfo) {
     offerService.acceptOffer(seller, productId, acceptOfferRequest.username);
-    return Response.status(Response.Status.ACCEPTED).build();
+    return Response.ok().build();
   }
 }

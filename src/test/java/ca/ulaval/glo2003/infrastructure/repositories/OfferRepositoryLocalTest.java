@@ -133,4 +133,47 @@ public class OfferRepositoryLocalTest {
 
     assertThat(repository.getOffersByProductId("product-1")).isEmpty();
   }
+
+  @Test
+  void givenExistingOfferForBuyerAndProduct_whenAcceptingOffer_thenOfferWinnerIsTrue() {
+    String buyer = "buyer-1";
+    String productId = "product-1";
+    Offer offer =
+        new Offer(
+            productId,
+            buyer,
+            "I can pay this amount today and pick up the product right away in person.",
+            200.0);
+
+    repository.createOffer(offer);
+
+    repository.acceptOfferForProduct(buyer, productId);
+
+    assertThat(offer.getWinner()).isTrue();
+  }
+
+  @Test
+  void givenMultipleOffersForBuyer_whenAcceptingOneProduct_thenOnlyMatchingOfferBecomesWinner() {
+    String buyer = "buyer-1";
+    Offer selectedOffer =
+        new Offer(
+            "product-1",
+            buyer,
+            "I can pay this amount today and pick up the product right away in person.",
+            200.0);
+    Offer otherOffer =
+        new Offer(
+            "product-2",
+            buyer,
+            "I can pay this amount today and pick up the product right away in person.",
+            250.0);
+
+    repository.createOffer(selectedOffer);
+    repository.createOffer(otherOffer);
+
+    repository.acceptOfferForProduct(buyer, "product-1");
+
+    assertThat(selectedOffer.getWinner()).isTrue();
+    assertThat(otherOffer.getWinner()).isFalse();
+  }
 }

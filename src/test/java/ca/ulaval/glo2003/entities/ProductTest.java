@@ -73,4 +73,16 @@ class ProductTest {
 
     assertThat(newProduct.getCreatedAt()).isAtMost(afterCreation);
   }
+
+  @Test
+  void givenProduct_whenCreated_thenSoldIsFalseByDefault() {
+    assertThat(product.isSold()).isFalse();
+  }
+
+  @Test
+  void givenProduct_whenSettingSoldToTrue_thenSoldIsTrue() {
+    product.setSold(true);
+
+    assertThat(product.isSold()).isTrue();
+  }
 }
