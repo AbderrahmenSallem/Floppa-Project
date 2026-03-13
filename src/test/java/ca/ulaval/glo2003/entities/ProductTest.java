@@ -59,7 +59,10 @@ class ProductTest {
 
     Product newProduct = new Product(TITLE, DESCRIPTION, PRICE, CATEGORY, PRODUCT_ID, SELLER_ID);
 
+    Instant afterCreation = Instant.now();
+
     assertThat(newProduct.getCreatedAt()).isAtLeast(beforeCreation);
+    assertThat(newProduct.getCreatedAt()).isAtMost(afterCreation);
   }
 
   @Test
@@ -69,5 +72,17 @@ class ProductTest {
     Instant afterCreation = Instant.now();
 
     assertThat(newProduct.getCreatedAt()).isAtMost(afterCreation);
+  }
+
+  @Test
+  void givenProduct_whenCreated_thenSoldIsFalseByDefault() {
+    assertThat(product.isSold()).isFalse();
+  }
+
+  @Test
+  void givenProduct_whenSettingSoldToTrue_thenSoldIsTrue() {
+    product.setSold(true);
+
+    assertThat(product.isSold()).isTrue();
   }
 }

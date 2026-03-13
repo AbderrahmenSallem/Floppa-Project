@@ -14,4 +14,8 @@ public interface ProductRepository {
   List<Product> getProducts();
 
   Product getProduct(String id);
+
+  void sellProduct(String id);
+
+  Boolean productAvailableForSale(String productId);
 }

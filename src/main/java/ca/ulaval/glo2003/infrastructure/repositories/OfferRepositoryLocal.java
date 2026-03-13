@@ -29,4 +29,11 @@ public class OfferRepositoryLocal implements OfferRepository {
         .filter(offer -> offer.getProductId().equals(productId))
         .toList();
   }
+
+  @Override
+  public void acceptOfferForProduct(String buyer, String productId) {
+    offers.get(buyer).stream()
+        .filter(offer -> offer.getProductId().equals(productId))
+        .forEach(offer -> offer.setWinner(true));
+  }
 }

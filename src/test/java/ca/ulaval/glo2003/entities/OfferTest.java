@@ -59,4 +59,16 @@ class OfferTest {
 
     assertThat(newOffer.getCreatedAt()).isAtMost(afterCreation);
   }
+
+  @Test
+  void givenOffer_whenCreated_thenWinnerIsFalseByDefault() {
+    assertThat(offer.getWinner()).isFalse();
+  }
+
+  @Test
+  void givenOffer_whenSettingWinnerToTrue_thenWinnerIsTrue() {
+    offer.setWinner(true);
+
+    assertThat(offer.getWinner()).isTrue();
+  }
 }
