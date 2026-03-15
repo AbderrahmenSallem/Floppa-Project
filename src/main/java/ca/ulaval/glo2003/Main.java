@@ -14,9 +14,14 @@ import org.glassfish.jersey.server.ResourceConfig;
 import java.net.URI;
 
 public class Main {
-  public static final String BASE_URI = "http://0.0.0.0:8080/";
+
+  private static final String HOST = "0.0.0.0";
+  private static final int DEFAULT_PORT = 8080;
 
   public static void startServer() {
+    int port = getServerPort();
+    String baseUri = "http://" + HOST + ":" + port + "/";
+
     final ResourceConfig rc =
         new ResourceConfig()
             .packages("ca.ulaval.glo2003.api.resources")
@@ -28,11 +33,23 @@ public class Main {
             .register(SellerExceptionMapper.class)
             .register(OfferExceptionMapper.class);
 
-    GrizzlyHttpServerFactory.createHttpServer(URI.create(BASE_URI), rc);
+    GrizzlyHttpServerFactory.createHttpServer(URI.create(baseUri), rc);
+    System.out.printf("Jersey app started with endpoints available at %s%n", baseUri);
+  }
+
+  private static int getServerPort() {
+    String portEnv = System.getenv("PORT");
+    if (portEnv == null || portEnv.isBlank()) {
+      return DEFAULT_PORT;
+    }
+    try {
+      return Integer.parseInt(portEnv.trim());
+    } catch (NumberFormatException e) {
+      return DEFAULT_PORT;
+    }
   }
 
   public static void main(String[] args) {
     startServer();
-    System.out.printf("Jersey app started with endpoints available at %s%n", BASE_URI);
   }
 }
