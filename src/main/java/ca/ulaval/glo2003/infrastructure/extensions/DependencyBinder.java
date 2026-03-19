@@ -2,30 +2,29 @@ package ca.ulaval.glo2003.infrastructure.extensions;
 
 import ca.ulaval.glo2003.application.services.*;
 import ca.ulaval.glo2003.infrastructure.repositories.*;
-
 import ca.ulaval.glo2003.infrastructure.repositories.inmemory.*;
 import ca.ulaval.glo2003.infrastructure.repositories.mongodb.*;
 
+import jakarta.inject.Singleton;
+
+import org.glassfish.hk2.utilities.binding.AbstractBinder;
+
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
-
 import dev.morphia.Datastore;
 import dev.morphia.Morphia;
-
-import jakarta.inject.Singleton;
-import org.glassfish.hk2.utilities.binding.AbstractBinder;
 
 public class DependencyBinder extends AbstractBinder {
 
   @Override
   protected void configure() {
 
-    //services
+    // services
     bindAsContract(SellerServiceImpl.class).in(Singleton.class);
     bindAsContract(ProductServiceImpl.class).in(Singleton.class);
     bindAsContract(OfferServiceImpl.class).in(Singleton.class);
 
-    //repositories
+    // repositories
     String persistence = System.getProperty("persistence", "inmemory");
     System.out.println(persistence);
     if (persistence.equalsIgnoreCase("mongo")) {
@@ -42,14 +41,11 @@ public class DependencyBinder extends AbstractBinder {
       MongoClient client = MongoClients.create(mongoUrl);
       Datastore datastore = Morphia.createDatastore(client, mongoDb);
 
-      bind(new SellerRepositoryMongo(datastore))
-              .to(SellerRepository.class);
+      bind(new SellerRepositoryMongo(datastore)).to(SellerRepository.class);
 
-      bind(new ProductRepositoryMongo(datastore))
-              .to(ProductRepository.class);
+      bind(new ProductRepositoryMongo(datastore)).to(ProductRepository.class);
 
-      bind(new OfferRepositoryMongo(datastore))
-              .to(OfferRepository.class);
+      bind(new OfferRepositoryMongo(datastore)).to(OfferRepository.class);
 
     } else {
       bind(SellerRepositoryLocal.class).to(SellerRepository.class).in(Singleton.class);
