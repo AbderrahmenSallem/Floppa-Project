@@ -1,6 +1,7 @@
-package ca.ulaval.glo2003.infrastructure.repositories;
+package ca.ulaval.glo2003.infrastructure.repositories.inmemory;
 
 import ca.ulaval.glo2003.entities.Offer;
+import ca.ulaval.glo2003.infrastructure.repositories.OfferRepository;
 
 import java.util.ArrayList;
 import java.util.HashMap;

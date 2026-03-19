@@ -1,24 +1,60 @@
 package ca.ulaval.glo2003.infrastructure.extensions;
 
-import ca.ulaval.glo2003.application.services.OfferServiceImpl;
-import ca.ulaval.glo2003.application.services.ProductServiceImpl;
-import ca.ulaval.glo2003.application.services.SellerServiceImpl;
+import ca.ulaval.glo2003.application.services.*;
 import ca.ulaval.glo2003.infrastructure.repositories.*;
 
-import jakarta.inject.Singleton;
+import ca.ulaval.glo2003.infrastructure.repositories.inmemory.*;
+import ca.ulaval.glo2003.infrastructure.repositories.mongodb.*;
 
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoClients;
+
+import dev.morphia.Datastore;
+import dev.morphia.Morphia;
+
+import jakarta.inject.Singleton;
 import org.glassfish.hk2.utilities.binding.AbstractBinder;
 
 public class DependencyBinder extends AbstractBinder {
 
   @Override
   protected void configure() {
+
+    //services
     bindAsContract(SellerServiceImpl.class).in(Singleton.class);
     bindAsContract(ProductServiceImpl.class).in(Singleton.class);
     bindAsContract(OfferServiceImpl.class).in(Singleton.class);
 
-    bind(SellerRepositoryLocal.class).to(SellerRepository.class).in(Singleton.class);
-    bind(ProductRepositoryLocal.class).to(ProductRepository.class).in(Singleton.class);
-    bind(OfferRepositoryLocal.class).to(OfferRepository.class).in(Singleton.class);
+    //repositories
+    String persistence = System.getProperty("persistence", "inmemory");
+    System.out.println(persistence);
+    if (persistence.equalsIgnoreCase("mongo")) {
+
+      String mongoUrl = System.getenv("MONGO_CLUSTER_URL");
+      String mongoDb = System.getenv("MONGO_DATABASE");
+      System.out.println(mongoUrl);
+      System.out.println(mongoDb);
+
+      if (mongoUrl == null || mongoDb == null) {
+        throw new RuntimeException("Missing MongoDB environment variables");
+      }
+
+      MongoClient client = MongoClients.create(mongoUrl);
+      Datastore datastore = Morphia.createDatastore(client, mongoDb);
+
+      bind(new SellerRepositoryMongo(datastore))
+              .to(SellerRepository.class);
+
+      bind(new ProductRepositoryMongo(datastore))
+              .to(ProductRepository.class);
+
+      bind(new OfferRepositoryMongo(datastore))
+              .to(OfferRepository.class);
+
+    } else {
+      bind(SellerRepositoryLocal.class).to(SellerRepository.class).in(Singleton.class);
+      bind(ProductRepositoryLocal.class).to(ProductRepository.class).in(Singleton.class);
+      bind(OfferRepositoryLocal.class).to(OfferRepository.class).in(Singleton.class);
+    }
   }
 }
