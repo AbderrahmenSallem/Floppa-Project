@@ -1,4 +1,4 @@
-package ca.ulaval.glo2003.infrastructure.repositories;
+package ca.ulaval.glo2003.infrastructure.repositories.inmemory;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
