@@ -13,7 +13,7 @@ public class ProductEntity {
   private String title;
   private String description;
   private double price;
-  private String category; // store enum as String
+  private String category;
   private Instant createdAt;
   private String sellerId;
   private Boolean sold;
