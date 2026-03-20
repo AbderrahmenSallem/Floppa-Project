@@ -239,6 +239,8 @@ public class SellerIntegrationTest extends JerseyTest {
             "sammy456",
             "I like your item and can pay immediately with pickup at your preferred location.",
             34.24);
+    product.setSold(true);
+    offer2.setWinner(true);
 
     Mockito.when(sellerServiceMock.getSeller(sellerId)).thenReturn(fakeSeller);
     Mockito.when(sellerServiceMock.getProducts(sellerId)).thenReturn(List.of(product));
@@ -257,6 +259,7 @@ public class SellerIntegrationTest extends JerseyTest {
     assertThat(body).contains("\"items\"");
     assertThat(body).contains("\"username\":\"johnny123\"");
     assertThat(body).contains("\"username\":\"sammy456\"");
+    assertThat(body).contains("\"selectedOffer\":{\"username\":\"sammy456\",\"amount\":34.24}");
     Mockito.verify(sellerServiceMock).getOffersByProductId(productId);
   }
 
@@ -285,6 +288,7 @@ public class SellerIntegrationTest extends JerseyTest {
     assertThat(body).contains("\"minAmount\":null");
     assertThat(body).contains("\"maxAmount\":null");
     assertThat(body).contains("\"items\":[]");
+    assertThat(body).contains("\"selectedOffer\":null");
     Mockito.verify(sellerServiceMock).getOffersByProductId(productId);
   }
 
