@@ -6,6 +6,7 @@ import ca.ulaval.glo2003.api.exceptionmappers.SellerExceptionMapper;
 import ca.ulaval.glo2003.api.exceptionmappers.requests.InvalidQueryParameterExceptionMapper;
 import ca.ulaval.glo2003.api.exceptionmappers.requests.RequestDeserializationExceptionMapper;
 import ca.ulaval.glo2003.api.exceptionmappers.requests.RequestValidationExceptionMapper;
+import ca.ulaval.glo2003.config.ServerConfiguration;
 import ca.ulaval.glo2003.infrastructure.extensions.DependencyBinder;
 
 import org.glassfish.jersey.grizzly2.httpserver.GrizzlyHttpServerFactory;
@@ -14,9 +15,11 @@ import org.glassfish.jersey.server.ResourceConfig;
 import java.net.URI;
 
 public class Main {
-  public static final String BASE_URI = "http://0.0.0.0:8080/";
 
   public static void startServer() {
+    int port = ServerConfiguration.resolveListeningPort();
+    String baseUri = "http://" + ServerConfiguration.HOST + ":" + port + "/";
+
     final ResourceConfig rc =
         new ResourceConfig()
             .packages("ca.ulaval.glo2003.api.resources")
@@ -28,11 +31,11 @@ public class Main {
             .register(SellerExceptionMapper.class)
             .register(OfferExceptionMapper.class);
 
-    GrizzlyHttpServerFactory.createHttpServer(URI.create(BASE_URI), rc);
+    GrizzlyHttpServerFactory.createHttpServer(URI.create(baseUri), rc);
+    System.out.printf("Jersey app started with endpoints available at %s%n", baseUri);
   }
 
   public static void main(String[] args) {
     startServer();
-    System.out.printf("Jersey app started with endpoints available at %s%n", BASE_URI);
   }
 }
