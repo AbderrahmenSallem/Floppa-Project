@@ -207,4 +207,4 @@ m’intéresse.
 ## Déclaration d'utilisation de l'IA:
 
 **Outils d'IA utilisés :**
-
+L’intelligence artificielle a été employée à titre d’outil d’assistance dans le but de proposer une implémentation à la fois simple et claire, ainsi que de reformuler certaines descriptions de classes et de fonctionnalités de manière plus concise. Le code ainsi suggéré a fait l’objet d’une révision, d’une adaptation et d’une validation rigoureuses par l’équipe, afin d’en assurer la conformité aux exigences du travail pratique, à l’architecture du projet ainsi qu’aux bonnes pratiques de développement logiciel.
