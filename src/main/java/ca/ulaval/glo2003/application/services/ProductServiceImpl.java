@@ -106,6 +106,7 @@ public class ProductServiceImpl {
     summary.offersCount = offers.size();
     summary.avgOfferAmount =
         offers.isEmpty() ? null : offers.stream().mapToDouble(Offer::getAmount).average().orElse(0);
+    summary.sold = product.isSold();
     return summary;
   }
 }

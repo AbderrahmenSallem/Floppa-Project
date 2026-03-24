@@ -13,4 +13,5 @@ public class ProductSummaryDto {
   public String sellerName;
   public int offersCount;
   public Double avgOfferAmount;
+  public boolean sold;
 }

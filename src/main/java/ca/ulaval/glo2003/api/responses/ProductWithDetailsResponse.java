@@ -11,6 +11,7 @@ import jakarta.json.bind.annotation.JsonbPropertyOrder;
   "description",
   "suggestedPrice",
   "category",
+  "saleStatus",
   "seller",
   "offers"
 })
@@ -21,6 +22,7 @@ public class ProductWithDetailsResponse {
   public String description;
   public double suggestedPrice;
   public String category;
+  public String saleStatus;
   public SellerSummaryResponse seller;
   public OfferStatsResponse offers;
 
@@ -32,6 +34,7 @@ public class ProductWithDetailsResponse {
     response.description = dto.description;
     response.suggestedPrice = dto.suggestedPrice;
     response.category = dto.category == null ? null : dto.category.name().toLowerCase();
+    response.saleStatus = dto.sold ? "sold" : "ongoing";
     response.seller = SellerSummaryResponse.from(dto);
     response.offers = OfferStatsResponse.from(dto);
     return response;

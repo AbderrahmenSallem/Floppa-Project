@@ -216,6 +216,7 @@ public class ProductServiceImplTest {
   @Test
   void givenOffers_whenGettingProducts_thenReturnsOfferStats() {
     Product product = new Product("Title", "desc", 10.0, ProductCategory.BEAUTY, "p1", "s1");
+    product.setSold(true);
     ProductFilterDto filter = new ProductFilterDto();
 
     Offer offer1 = new Offer("p1", "buyer1", "message-1", 20.0);
@@ -231,6 +232,7 @@ public class ProductServiceImplTest {
     assertThat(result).hasSize(1);
     assertThat(result.get(0).offersCount).isEqualTo(2);
     assertThat(result.get(0).avgOfferAmount).isEqualTo(30.0);
+    assertThat(result.get(0).sold).isTrue();
   }
 
   @Test

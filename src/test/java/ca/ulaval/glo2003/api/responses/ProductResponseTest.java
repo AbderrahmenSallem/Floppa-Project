@@ -28,6 +28,7 @@ class ProductResponseTest {
     ProductResponse response = ProductResponse.from(product, List.of(offer));
 
     assertThat(response.selectedOffer).isNull();
+    assertThat(response.saleStatus).isEqualTo("ongoing");
   }
 
   @Test
@@ -56,5 +57,6 @@ class ProductResponseTest {
     assertThat(response.selectedOffer).isNotNull();
     assertThat(response.selectedOffer.username).isEqualTo("sammy456");
     assertThat(response.selectedOffer.amount).isEqualTo(54.24);
+    assertThat(response.saleStatus).isEqualTo("sold");
   }
 }

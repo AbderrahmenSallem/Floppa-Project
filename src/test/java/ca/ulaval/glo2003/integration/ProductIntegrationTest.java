@@ -313,6 +313,7 @@ public class ProductIntegrationTest extends JerseyTest {
     dto.sellerName = "John Doe";
     dto.offersCount = 2;
     dto.avgOfferAmount = 36.43;
+    dto.sold = false;
 
     Mockito.when(productServiceMock.getProducts(Mockito.any())).thenReturn(List.of(dto));
 
@@ -332,6 +333,7 @@ public class ProductIntegrationTest extends JerseyTest {
     Map<?, ?> offers = (Map<?, ?>) product.get("offers");
     assertThat(offers.get("count")).isEqualTo(2);
     assertThat(offers.get("avgAmount")).isEqualTo(36.43);
+    assertThat(product.get("saleStatus")).isEqualTo("ongoing");
   }
 
   @Test
@@ -347,6 +349,7 @@ public class ProductIntegrationTest extends JerseyTest {
     dto.sellerName = "John Doe";
     dto.offersCount = 2;
     dto.avgOfferAmount = 36.43;
+    dto.sold = true;
 
     Mockito.when(productServiceMock.getProduct("123")).thenReturn(dto);
 
@@ -363,6 +366,7 @@ public class ProductIntegrationTest extends JerseyTest {
     Map<?, ?> offers = (Map<?, ?>) body.get("offers");
     assertThat(offers.get("count")).isEqualTo(2);
     assertThat(offers.get("avgAmount")).isEqualTo(36.43);
+    assertThat(body.get("saleStatus")).isEqualTo("sold");
   }
 
   @Test
