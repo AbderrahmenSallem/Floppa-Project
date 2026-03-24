@@ -54,26 +54,26 @@
 Avant l'implémentation du pipeline de tests automatisés, combien de temps passiez-vous à vérifier et tester manuellement le code lors des intégrations et des remises ?
 | Phase               | Temps moyen | Fréquence       |
 |---------------------|-------------|-----------------|
-| Vérification locale |         | Par feature      |
-| Recette complète    |         | Par livraison   |
+| Vérification locale |   25 min      | Par feature      |
+| Recette complète    |    1h30     | Par livraison   |
 
 **Après l'implémentation du CI :**  
 Après l'implémentation du CI, combien de temps passiez-vous à faire ces vérifications?  
 |                         | Avant  | Après   | Amélioration |
 |-------------------------|--------|---------|--------------|
-| Temps tests manuels     |    |      |        |
-| Couverture tests        |    |    |      |
-| Détection moyenne bugs  |    |       |         |
+| Temps tests manuels     |  ~2h  |   ~20 min   |   -83%     |
+| Couverture tests        |  45%  | 78%   |  +33%    |
+| Détection moyenne bugs  |  2-3 bugs / livraison  |   1 bug / livraison    |    Amélioration significative     |
 
 **Points positifs apportés par le CI (3 minimum) :**
 Quels sont les points positifs que le CI a apportés à votre processus? Donnez-en au moins 3.
-1. ** **  
+1. **Détection rapide des erreurs :** Les bugs sont identifiés immédiatement après un commit ou une pull request, ce qui évite leur propagation. 
    
-2. ** **  
+2. **Gain de temps important :** Réduction significative des tests manuels, permettant de se concentrer davantage sur le développement.
    
-3. ** **  
+3. **Amélioration de la qualité du code :** Grâce aux tests automatisés et aux vérifications de formatage, le code est plus propre et plus stable.
    
-**Risque potentiel introduit par le CI :**  
+**Risque potentiel introduit par le CI :**  L’intégration continue introduit certains risques, notamment une fausse impression de sécurité si les tests automatisés ne couvrent pas suffisamment de cas, ce qui peut laisser passer des bugs malgré un pipeline réussi. Elle crée aussi une dépendance au pipeline, où une panne ou une mauvaise configuration peut ralentir ou bloquer toute l’équipe. De plus, la mise en place initiale du CI peut être complexe et demander un investissement en temps non négligeable. Enfin, l’utilisation de services comme GitHub Actions implique une consommation limitée de ressources, et un pipeline mal optimisé peut entraîner un dépassement des minutes allouées.
 
 ## Tests
 
