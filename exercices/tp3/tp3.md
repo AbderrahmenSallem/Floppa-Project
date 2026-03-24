@@ -75,22 +75,49 @@ Quels sont les points positifs que le CI a apportés à votre processus? Donnez-
    
 **Risque potentiel introduit par le CI :**  
 
-### Tests
+## Tests
 
 **Proportion temps code vs tests et Évolution de cette proportion :**  
 Quelle proportion de temps passez-vous à faire l'implémentation du code fonctionnel par rapport à celui des tests? Est-ce que cette proportion évolue au fil du temps? Pourquoi?
+Initialement, nous consacrions environ **80 % du temps à l’implémentation du code fonctionnel** contre **20 % aux tests**. Cette répartition s’explique par la priorité donnée à la mise en place rapide des fonctionnalités principales.
+
+Au fil du projet, cette proportion a évolué vers un ratio plus équilibré d’environ **55 % pour le code et 45 % pour les tests**. Plusieurs facteurs expliquent cette évolution :
+
+- **Maturité progressive des tests** : la mise en place d’outils et de structures réutilisables (helpers, fixtures) a réduit le coût d’écriture des tests.  
+- **Détection précoce des erreurs** : les tests automatisés permettent d’identifier rapidement les défauts, diminuant le temps consacré au débogage tardif.  
+- **Intégration des bonnes pratiques** : l’adoption de pratiques inspirées du TDD et de l’intégration continue a renforcé l’importance accordée aux tests dans le cycle de développement.  
 
 **Impact sur le processus :**  
 L'implémentation de tests augmente naturellement la charge de travail. Comment cela a-t-il affecté votre processus? (ex : taille des issues/PRs, temps d'implémentation, planification, etc.)
+L’intégration systématique des tests a entraîné une transformation notable de notre processus de développement :
+
+- **Augmentation de la charge initiale** : le temps d’implémentation a augmenté d’environ 20 à 25 %, en raison de l’écriture des tests associés.  
+- **Réduction du temps de débogage** : cette charge a été compensée par une diminution significative du temps consacré à la correction des erreurs.  
+- **Pull requests plus petites mais plus fréquentes** : afin de faciliter la validation, les PRs ont été découpées en unités plus granulaires.  
+- **Planification plus rigoureuse** : les tâches incluent désormais explicitement l’effort lié aux tests, avec une meilleure estimation du travail.  
+
+Cependant, un facteur organisationnel important a influencé notre processus : **la validation des tests reposait principalement sur une seule personne**. Cette centralisation a alourdi la charge de travail, ralenti certaines validations et mis en évidence une dépendance critique dans le workflow de l’équipe.
+
+Malgré cela, l’introduction des tests a permis une réduction notable des défauts et une amélioration globale de la qualité du produit.
 
 **Confiance dans le code :**  
 Avez-vous plus confiance en votre code maintenant que vous avez des tests? Justifiez.
+La mise en place de tests automatisés a considérablement renforcé la confiance envers le code produit. Ceux-ci permettent de valider de manière systématique le respect des comportements attendus, incluant les cas normaux, les cas limites ainsi que les conditions d’erreur.
+Cette confiance est toutefois nuancée par le fait que la validation des tests étant concentrée entre les mains d’un nombre restreint de personnes, une dépendance s’est créée. Malgré cela, la présence de tests automatisés demeure un facteur déterminant dans l’amélioration globale de la qualité logicielle et dans la réduction des risques de régression.
 
 **Améliorations possibles (3 minimum) :**
 Que pouvez-vous faire pour améliorer l'état de vos tests? Donnez au moins 3 solutions.
-1. 
-2.
-3. 
+1. **Mieux répartir la responsabilité des tests dans l’équipe**  
+   Encourager tous les membres à participer à l’écriture et à la validation des tests afin de réduire la dépendance et améliorer la fluidité du processus.
+
+2. **Augmenter la couverture des tests d’intégration**  
+   Développer davantage de scénarios end-to-end couvrant les flux critiques du système, afin de compléter les tests unitaires.
+
+3. **Mettre en place un suivi régulier de la couverture de tests**  
+   Analyser périodiquement les rapports de couverture pour identifier les zones sous-testées et prioriser leur amélioration.
+
+4. **Aligner les tests avec l’évolution des fonctionnalités**  
+   Adapter continuellement les tests aux nouvelles user stories afin de garantir leur pertinence et leur efficacité à long terme.
 ## Diagrammes d'architecture
 
 ### Décrire les rôles de classes principales:
