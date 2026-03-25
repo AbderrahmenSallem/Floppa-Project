@@ -169,7 +169,6 @@ En tant qu’acheteur, je veux pouvoir ajouter un produit à mes favoris afin de
 
 -Si un produit favori est vendu, il demeure visible dans la liste avec son état actuel
 
--L’ajout ou le retrait d’un favori ne modifie pas le comportement actuel des routes existantes
 ---
 
 ## Story 2 – Consulter ses ventes
@@ -186,8 +185,6 @@ En tant que vendeur, je veux consulter la liste de mes produits vendus afin de g
 -Si aucun produit n’a été vendu, une liste vide est retournée
 
 -Les produits non vendus n’apparaissent pas dans cette liste
-
--Cette fonctionnalité ne modifie pas le comportement actuel des routes existantes
 
 ---
 
@@ -206,8 +203,6 @@ En tant que vendeur, je veux être averti lorsqu’un acheteur fait une offre su
 
 -Si aucune notification n’est disponible, une liste vide est retournée
 
--La création d’une offre conserve son fonctionnement actuel
-
 ---
 
 ## Story 4 – Rechercher un produit
@@ -225,8 +220,6 @@ m’intéresse.
 -Seuls les produits correspondant aux mots-clés saisis sont retournés
 
 -Si aucun produit ne correspond à la recherche, une liste vide est retournée
-
--Cette fonctionnalité ne modifie pas le comportement actuel des routes existantes
 
 ---
 
