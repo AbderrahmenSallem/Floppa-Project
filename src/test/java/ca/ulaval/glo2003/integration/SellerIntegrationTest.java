@@ -260,6 +260,7 @@ public class SellerIntegrationTest extends JerseyTest {
     assertThat(body).contains("\"username\":\"johnny123\"");
     assertThat(body).contains("\"username\":\"sammy456\"");
     assertThat(body).contains("\"selectedOffer\":{\"username\":\"sammy456\",\"amount\":34.24}");
+    assertThat(body).contains("\"saleStatus\":\"sold\"");
     Mockito.verify(sellerServiceMock).getOffersByProductId(productId);
   }
 
@@ -289,6 +290,7 @@ public class SellerIntegrationTest extends JerseyTest {
     assertThat(body).contains("\"maxAmount\":null");
     assertThat(body).contains("\"items\":[]");
     assertThat(body).contains("\"selectedOffer\":null");
+    assertThat(body).contains("\"saleStatus\":\"ongoing\"");
     Mockito.verify(sellerServiceMock).getOffersByProductId(productId);
   }
 

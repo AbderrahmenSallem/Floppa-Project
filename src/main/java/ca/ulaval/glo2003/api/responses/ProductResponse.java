@@ -16,6 +16,7 @@ import java.util.List;
   "description",
   "suggestedPrice",
   "category",
+  "saleStatus",
   "selectedOffer",
   "offers"
 })
@@ -26,6 +27,7 @@ public class ProductResponse {
   public String description;
   public double suggestedPrice;
   public String category;
+  public String saleStatus;
   public SelectedOfferResponse selectedOffer;
   public OfferResponse offers;
 
@@ -37,6 +39,7 @@ public class ProductResponse {
     response.description = product.getDescription();
     response.suggestedPrice = product.getPrice();
     response.category = product.getCategory().toString();
+    response.saleStatus = saleStatusFrom(product.isSold());
     return response;
   }
 
@@ -48,6 +51,7 @@ public class ProductResponse {
     response.description = product.getDescription();
     response.suggestedPrice = product.getPrice();
     response.category = product.getCategory().toString();
+    response.saleStatus = saleStatusFrom(product.isSold());
     if (!product.isSold()) {
       response.selectedOffer = null;
     } else {
@@ -57,5 +61,9 @@ public class ProductResponse {
     }
     response.offers = OfferResponse.from(offers);
     return response;
+  }
+
+  private static String saleStatusFrom(boolean sold) {
+    return sold ? "sold" : "ongoing";
   }
 }
