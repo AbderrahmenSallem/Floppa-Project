@@ -1,4 +1,4 @@
-package ca.ulaval.glo2003.application.assemblers;
+package ca.ulaval.glo2003.api.assemblers;
 
 import ca.ulaval.glo2003.api.requests.CreateOfferRequest;
 import ca.ulaval.glo2003.application.dtos.OfferDto;

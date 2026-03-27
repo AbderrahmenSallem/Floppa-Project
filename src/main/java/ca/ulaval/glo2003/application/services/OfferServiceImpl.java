@@ -1,6 +1,6 @@
 package ca.ulaval.glo2003.application.services;
 
-import ca.ulaval.glo2003.application.assemblers.OfferAssembler;
+import ca.ulaval.glo2003.api.assemblers.OfferAssembler;
 import ca.ulaval.glo2003.application.dtos.OfferDto;
 import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.Product;
@@ -28,7 +28,7 @@ public class OfferServiceImpl {
     ensureProductExists(dto.productId);
     ensureProductNotSold(dto.productId);
     ensureValidOfferCreationParams(dto);
-    ensureBuyerDoesntHaveOfferOnProduct(dto);
+    ensureBuyerDoesNotHaveOfferOnProduct(dto);
     Offer offer = OfferAssembler.createOfferFromOfferDto(dto);
     repository.createOffer(offer);
     return offer;
@@ -44,7 +44,7 @@ public class OfferServiceImpl {
     }
   }
 
-  private void ensureBuyerDoesntHaveOfferOnProduct(OfferDto dto) {
+  private void ensureBuyerDoesNotHaveOfferOnProduct(OfferDto dto) {
     if (repository.offerFromBuyerForPorductIdExists(dto.buyer, dto.productId)) {
       throw new BuyerOfferOnProductAlreadyExistsException(
           "Buyer " + dto.buyer + " already has an offer on product " + dto.productId);

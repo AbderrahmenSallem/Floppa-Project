@@ -3,7 +3,7 @@ package ca.ulaval.glo2003.api.resources;
 import ca.ulaval.glo2003.api.requests.CreateSellerRequest;
 import ca.ulaval.glo2003.api.responses.ProductResponse;
 import ca.ulaval.glo2003.api.responses.SellerResponse;
-import ca.ulaval.glo2003.application.assemblers.SellerAssembler;
+import ca.ulaval.glo2003.api.assemblers.SellerAssembler;
 import ca.ulaval.glo2003.application.dtos.SellerDto;
 import ca.ulaval.glo2003.application.services.SellerServiceImpl;
 import ca.ulaval.glo2003.entities.Seller;

@@ -1,6 +1,6 @@
 package ca.ulaval.glo2003.application.services;
 
-import ca.ulaval.glo2003.application.assemblers.ProductAssembler;
+import ca.ulaval.glo2003.api.assemblers.ProductAssembler;
 import ca.ulaval.glo2003.application.dtos.ProductDto;
 import ca.ulaval.glo2003.application.dtos.ProductFilterDto;
 import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;

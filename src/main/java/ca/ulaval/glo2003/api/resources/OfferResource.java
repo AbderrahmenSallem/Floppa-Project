@@ -2,7 +2,7 @@ package ca.ulaval.glo2003.api.resources;
 
 import ca.ulaval.glo2003.api.requests.AcceptOfferRequest;
 import ca.ulaval.glo2003.api.requests.CreateOfferRequest;
-import ca.ulaval.glo2003.application.assemblers.OfferAssembler;
+import ca.ulaval.glo2003.api.assemblers.OfferAssembler;
 import ca.ulaval.glo2003.application.dtos.OfferDto;
 import ca.ulaval.glo2003.application.services.OfferServiceImpl;
 
