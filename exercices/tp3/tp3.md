@@ -51,7 +51,11 @@
 
 **Convention utilisée** :\
 `feat:`, `fix:`, `docs:`, `style:`, `refactor:`
-![Arbre de commits](./images/tp3-commit-tree.png)
+![Arbre de commits](./images/tp3-commit-tree-1.png)
+![Arbre de commits](./images/tp3-commit-tree-2.png)
+![Arbre de commits](./images/tp3-commit-tree-3.png)
+![Arbre de commits](./images/tp3-commit-tree-4.png)
+![Arbre de commits](./images/tp3-commit-tree-5.png)
 
 ## Rétrospective - Intégration continue et tests
 
@@ -141,11 +145,7 @@ Que pouvez-vous faire pour améliorer l'état de vos tests? Donnez au moins 3 so
 
 ### Diagramme révisé (TP3):
 
-![Diagramme d’architecture TP3](./images/tp3-commit-tree-1.png)
-![Diagramme d’architecture TP3](./images/tp3-commit-tree-2.png)
-![Diagramme d’architecture TP3](./images/tp3-commit-tree-3.png)
-![Diagramme d’architecture TP3](./images/tp3-commit-tree-4.png)
-![Diagramme d’architecture TP3](./images/tp3-commit-tree-5.png)
+![Diagramme d’architecture TP3](./images/.png)
 
 **Outils utilisés :**
 
