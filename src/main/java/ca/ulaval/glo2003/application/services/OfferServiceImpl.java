@@ -4,13 +4,13 @@ import ca.ulaval.glo2003.api.assemblers.OfferAssembler;
 import ca.ulaval.glo2003.application.dtos.OfferDto;
 import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.Product;
-import ca.ulaval.glo2003.entities.exceptions.offerExceptions.BuyerOfferOnProductAlreadyExistsException;
-import ca.ulaval.glo2003.entities.exceptions.offerExceptions.InvalidMessageLengthException;
-import ca.ulaval.glo2003.entities.exceptions.offerExceptions.InvalidOfferAmountException;
-import ca.ulaval.glo2003.entities.exceptions.offerExceptions.NoOfferOnProductByBuyerException;
-import ca.ulaval.glo2003.entities.exceptions.productExceptions.ProductAlreadySoldException;
-import ca.ulaval.glo2003.entities.exceptions.productExceptions.ProductNotFoundException;
-import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
+import ca.ulaval.glo2003.entities.exceptions.offerexceptions.BuyerOfferOnProductAlreadyExistsException;
+import ca.ulaval.glo2003.entities.exceptions.offerexceptions.InvalidMessageLengthException;
+import ca.ulaval.glo2003.entities.exceptions.offerexceptions.InvalidOfferAmountException;
+import ca.ulaval.glo2003.entities.exceptions.offerexceptions.NoOfferOnProductByBuyerException;
+import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductAlreadySoldException;
+import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotFoundException;
+import ca.ulaval.glo2003.entities.exceptions.sellerexceptions.SellerNotFoundException;
 import ca.ulaval.glo2003.infrastructure.repositories.OfferRepository;
 import ca.ulaval.glo2003.infrastructure.repositories.ProductRepository;
 import ca.ulaval.glo2003.infrastructure.repositories.SellerRepository;
@@ -28,7 +28,7 @@ public class OfferServiceImpl {
     ensureProductExists(dto.productId);
     ensureProductNotSold(dto.productId);
     ensureValidOfferCreationParams(dto);
-    ensureBuyerDoesNotHaveOfferOnProduct(dto);
+    ensureBuyerDoesntHaveOfferOnProduct(dto);
     Offer offer = OfferAssembler.createOfferFromOfferDto(dto);
     repository.createOffer(offer);
     return offer;
@@ -44,7 +44,7 @@ public class OfferServiceImpl {
     }
   }
 
-  private void ensureBuyerDoesNotHaveOfferOnProduct(OfferDto dto) {
+  private void ensureBuyerDoesntHaveOfferOnProduct(OfferDto dto) {
     if (repository.offerFromBuyerForPorductIdExists(dto.buyer, dto.productId)) {
       throw new BuyerOfferOnProductAlreadyExistsException(
           "Buyer " + dto.buyer + " already has an offer on product " + dto.productId);

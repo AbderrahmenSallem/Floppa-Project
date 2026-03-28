@@ -1,8 +1,8 @@
 package ca.ulaval.glo2003.api.resources;
 
+import ca.ulaval.glo2003.api.assemblers.OfferAssembler;
 import ca.ulaval.glo2003.api.requests.AcceptOfferRequest;
 import ca.ulaval.glo2003.api.requests.CreateOfferRequest;
-import ca.ulaval.glo2003.api.assemblers.OfferAssembler;
 import ca.ulaval.glo2003.application.dtos.OfferDto;
 import ca.ulaval.glo2003.application.services.OfferServiceImpl;
 
@@ -38,7 +38,7 @@ public class OfferResource {
       @Valid CreateOfferRequest createOfferRequest,
       @Context UriInfo uriInfo) {
     OfferDto offerDto =
-        OfferAssembler.createProductDtoFromProductRequest(createOfferRequest, buyer, productId);
+        OfferAssembler.createOfferDtoFromOfferRequest(createOfferRequest, buyer, productId);
     offerService.createOffer(offerDto);
     return Response.status(Response.Status.CREATED).build();
   }

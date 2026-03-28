@@ -6,7 +6,7 @@ import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.factories.OfferFactory;
 
 public class OfferAssembler {
-  public static OfferDto createProductDtoFromProductRequest(
+  public static OfferDto createOfferDtoFromOfferRequest(
       CreateOfferRequest offerRequest, String buyer, String productId) {
     OfferDto offerDtoFromRequest = new OfferDto();
     offerDtoFromRequest.message = offerRequest.message;
@@ -14,6 +14,11 @@ public class OfferAssembler {
     offerDtoFromRequest.productId = productId;
     offerDtoFromRequest.buyer = buyer;
     return offerDtoFromRequest;
+  }
+
+  public static OfferDto createProductDtoFromProductRequest(
+      CreateOfferRequest offerRequest, String buyer, String productId) {
+    return createOfferDtoFromOfferRequest(offerRequest, buyer, productId);
   }
 
   public static Offer createOfferFromOfferDto(OfferDto offerDto) {

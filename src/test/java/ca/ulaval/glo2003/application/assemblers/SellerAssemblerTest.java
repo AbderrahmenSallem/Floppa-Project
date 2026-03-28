@@ -2,6 +2,7 @@ package ca.ulaval.glo2003.application.assemblers;
 
 import static com.google.common.truth.Truth.assertThat;
 
+import ca.ulaval.glo2003.api.assemblers.SellerAssembler;
 import ca.ulaval.glo2003.api.requests.CreateSellerRequest;
 import ca.ulaval.glo2003.application.dtos.SellerDto;
 

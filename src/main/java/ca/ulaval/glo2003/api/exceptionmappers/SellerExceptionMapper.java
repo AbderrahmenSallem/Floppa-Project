@@ -1,9 +1,9 @@
 package ca.ulaval.glo2003.api.exceptionmappers;
 
 import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
-import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.InvalidSellerAgeException;
-import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerException;
-import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
+import ca.ulaval.glo2003.entities.exceptions.sellerexceptions.InvalidSellerAgeException;
+import ca.ulaval.glo2003.entities.exceptions.sellerexceptions.SellerException;
+import ca.ulaval.glo2003.entities.exceptions.sellerexceptions.SellerNotFoundException;
 
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;

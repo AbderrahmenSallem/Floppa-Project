@@ -18,6 +18,11 @@ class ProductRepositoryMongoTest {
   private Datastore datastore;
   private ProductRepositoryMongo repository;
 
+  @SuppressWarnings("unchecked")
+  private Query<ProductEntity> mockQuery() {
+    return mock(Query.class);
+  }
+
   @BeforeEach
   void setUp() {
     datastore = mock(Datastore.class);
@@ -35,7 +40,7 @@ class ProductRepositoryMongoTest {
 
   @Test
   void givenExistingProductInDatastore_whenCheckingProductExists_thenReturnsTrue() {
-    Query<ProductEntity> query = mock(Query.class);
+    Query<ProductEntity> query = mockQuery();
 
     when(datastore.find(ProductEntity.class)).thenReturn(query);
     when(query.filter(any())).thenReturn(query);
@@ -46,7 +51,7 @@ class ProductRepositoryMongoTest {
 
   @Test
   void givenProductInDatastore_whenGettingProduct_thenReturnsMappedProduct() {
-    Query<ProductEntity> query = mock(Query.class);
+    Query<ProductEntity> query = mockQuery();
 
     ProductEntity entity = new ProductEntity("id", "t", "d", 10.0, "FOOD", null, "seller", false);
 
@@ -61,7 +66,7 @@ class ProductRepositoryMongoTest {
 
   @Test
   void givenSoldProductInDatastore_whenCheckingProductAvailableForSale_thenReturnsFalse() {
-    Query<ProductEntity> query = mock(Query.class);
+    Query<ProductEntity> query = mockQuery();
 
     ProductEntity entity = new ProductEntity("id", "t", "d", 10.0, "BOOK", null, "seller", true);
 
