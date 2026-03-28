@@ -4,6 +4,7 @@ import ca.ulaval.glo2003.api.assemblers.ProductAssembler;
 import ca.ulaval.glo2003.application.dtos.ProductDto;
 import ca.ulaval.glo2003.application.dtos.ProductFilterDto;
 import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
+import ca.ulaval.glo2003.application.validators.ProductValidator;
 import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.Seller;
@@ -11,7 +12,6 @@ import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotFoundEx
 import ca.ulaval.glo2003.infrastructure.repositories.OfferRepository;
 import ca.ulaval.glo2003.infrastructure.repositories.ProductRepository;
 import ca.ulaval.glo2003.infrastructure.repositories.SellerRepository;
-import ca.ulaval.glo2003.application.validators.ProductValidator;
 
 import jakarta.inject.Inject;
 

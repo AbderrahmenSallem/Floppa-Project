@@ -38,8 +38,7 @@ public class OfferValidator {
     ensureBuyerHasOfferOnProduct(buyer, productId, offerRepo);
   }
 
-  private static void ensureValidOfferCreationParams(
-      OfferDto dto, ProductRepository productRepo) {
+  private static void ensureValidOfferCreationParams(OfferDto dto, ProductRepository productRepo) {
     Product product = productRepo.getProduct(dto.productId);
     if (dto.amount <= product.getPrice()) {
       throw new InvalidOfferAmountException("Offer amount must be greater than the product price");

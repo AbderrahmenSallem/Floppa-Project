@@ -2,11 +2,11 @@ package ca.ulaval.glo2003.application.services;
 
 import ca.ulaval.glo2003.api.assemblers.OfferAssembler;
 import ca.ulaval.glo2003.application.dtos.OfferDto;
+import ca.ulaval.glo2003.application.validators.OfferValidator;
 import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.infrastructure.repositories.OfferRepository;
 import ca.ulaval.glo2003.infrastructure.repositories.ProductRepository;
 import ca.ulaval.glo2003.infrastructure.repositories.SellerRepository;
-import ca.ulaval.glo2003.application.validators.OfferValidator;
 
 import jakarta.inject.Inject;
 
