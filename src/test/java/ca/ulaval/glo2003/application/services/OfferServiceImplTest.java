@@ -3,10 +3,12 @@ package ca.ulaval.glo2003.application.services;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 import ca.ulaval.glo2003.application.dtos.OfferDto;
+import ca.ulaval.glo2003.application.validators.OfferValidator;
+import ca.ulaval.glo2003.application.validators.ProductValidator;
+import ca.ulaval.glo2003.application.validators.SellerValidator;
 import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductCategory;
@@ -33,17 +35,15 @@ public class OfferServiceImplTest {
   @Mock private OfferRepository repository;
   @Mock private ProductRepository productRepository;
   @Mock private SellerRepository sellerRepository;
+  @Mock private ProductValidator productValidator;
+  @Mock private OfferValidator offerValidator;
+  @Mock private SellerValidator sellerValidator;
 
   @InjectMocks private OfferServiceImpl service;
 
   @Test
   void givenValidOffer_whenCreatingOffer_thenRepositoryCreateIsCalled() {
     OfferDto dto = validOfferDto();
-
-    when(productRepository.productExists(dto.productId)).thenReturn(true);
-    when(productRepository.productAvailableForSale(dto.productId)).thenReturn(true);
-    when(productRepository.getProduct(dto.productId)).thenReturn(existingProduct());
-    when(repository.offerFromBuyerForPorductIdExists(dto.buyer, dto.productId)).thenReturn(false);
 
     service.createOffer(dto);
 
@@ -54,11 +54,6 @@ public class OfferServiceImplTest {
   void givenValidOffer_whenCreatingOffer_thenProductIdIsSet() {
     OfferDto dto = validOfferDto();
 
-    when(productRepository.productExists(dto.productId)).thenReturn(true);
-    when(productRepository.productAvailableForSale(dto.productId)).thenReturn(true);
-    when(productRepository.getProduct(dto.productId)).thenReturn(existingProduct());
-    when(repository.offerFromBuyerForPorductIdExists(dto.buyer, dto.productId)).thenReturn(false);
-
     Offer result = service.createOffer(dto);
 
     assertThat(result.getProductId()).isEqualTo(dto.productId);
@@ -67,11 +62,6 @@ public class OfferServiceImplTest {
   @Test
   void givenValidOffer_whenCreatingOffer_thenBuyerIsSet() {
     OfferDto dto = validOfferDto();
-
-    when(productRepository.productExists(dto.productId)).thenReturn(true);
-    when(productRepository.productAvailableForSale(dto.productId)).thenReturn(true);
-    when(productRepository.getProduct(dto.productId)).thenReturn(existingProduct());
-    when(repository.offerFromBuyerForPorductIdExists(dto.buyer, dto.productId)).thenReturn(false);
 
     Offer result = service.createOffer(dto);
 
@@ -82,11 +72,6 @@ public class OfferServiceImplTest {
   void givenValidOffer_whenCreatingOffer_thenMessageIsSet() {
     OfferDto dto = validOfferDto();
 
-    when(productRepository.productExists(dto.productId)).thenReturn(true);
-    when(productRepository.productAvailableForSale(dto.productId)).thenReturn(true);
-    when(productRepository.getProduct(dto.productId)).thenReturn(existingProduct());
-    when(repository.offerFromBuyerForPorductIdExists(dto.buyer, dto.productId)).thenReturn(false);
-
     Offer result = service.createOffer(dto);
 
     assertThat(result.getMessage()).isEqualTo(dto.message);
@@ -95,11 +80,6 @@ public class OfferServiceImplTest {
   @Test
   void givenValidOffer_whenCreatingOffer_thenAmountIsSet() {
     OfferDto dto = validOfferDto();
-
-    when(productRepository.productExists(dto.productId)).thenReturn(true);
-    when(productRepository.productAvailableForSale(dto.productId)).thenReturn(true);
-    when(productRepository.getProduct(dto.productId)).thenReturn(existingProduct());
-    when(repository.offerFromBuyerForPorductIdExists(dto.buyer, dto.productId)).thenReturn(false);
 
     Offer result = service.createOffer(dto);
 
@@ -110,11 +90,6 @@ public class OfferServiceImplTest {
   void givenValidOffer_whenCreatingOffer_thenCreatedAtIsSet() {
     OfferDto dto = validOfferDto();
 
-    when(productRepository.productExists(dto.productId)).thenReturn(true);
-    when(productRepository.productAvailableForSale(dto.productId)).thenReturn(true);
-    when(productRepository.getProduct(dto.productId)).thenReturn(existingProduct());
-    when(repository.offerFromBuyerForPorductIdExists(dto.buyer, dto.productId)).thenReturn(false);
-
     Offer result = service.createOffer(dto);
 
     assertThat(result.getCreatedAt()).isNotNull();
@@ -124,7 +99,9 @@ public class OfferServiceImplTest {
   void givenNonExistingProduct_whenCreatingOffer_thenThrowProductNotFoundException() {
     OfferDto dto = validOfferDto();
 
-    when(productRepository.productExists(dto.productId)).thenReturn(false);
+    doThrow(new ProductNotFoundException(""))
+        .when(productValidator)
+        .ensureProductExists(dto.productId);
 
     assertThatThrownBy(() -> service.createOffer(dto)).isInstanceOf(ProductNotFoundException.class);
   }
@@ -135,9 +112,7 @@ public class OfferServiceImplTest {
     OfferDto dto = validOfferDto();
     dto.amount = 100.0;
 
-    when(productRepository.productExists(dto.productId)).thenReturn(true);
-    when(productRepository.productAvailableForSale(dto.productId)).thenReturn(true);
-    when(productRepository.getProduct(dto.productId)).thenReturn(existingProduct());
+    doThrow(new InvalidOfferAmountException("")).when(offerValidator).ensureValidOfferParams(dto);
 
     assertThatThrownBy(() -> service.createOffer(dto))
         .isInstanceOf(InvalidOfferAmountException.class);
@@ -149,9 +124,7 @@ public class OfferServiceImplTest {
     OfferDto dto = validOfferDto();
     dto.message = "too short";
 
-    when(productRepository.productExists(dto.productId)).thenReturn(true);
-    when(productRepository.productAvailableForSale(dto.productId)).thenReturn(true);
-    when(productRepository.getProduct(dto.productId)).thenReturn(existingProduct());
+    doThrow(new InvalidMessageLengthException("")).when(offerValidator).ensureValidOfferParams(dto);
 
     assertThatThrownBy(() -> service.createOffer(dto))
         .isInstanceOf(InvalidMessageLengthException.class);
@@ -161,10 +134,9 @@ public class OfferServiceImplTest {
   void givenBuyerAlreadyHasOfferOnProduct_whenCreatingOffer_thenThrowAlreadyExistsException() {
     OfferDto dto = validOfferDto();
 
-    when(productRepository.productExists(dto.productId)).thenReturn(true);
-    when(productRepository.productAvailableForSale(dto.productId)).thenReturn(true);
-    when(productRepository.getProduct(dto.productId)).thenReturn(existingProduct());
-    when(repository.offerFromBuyerForPorductIdExists(dto.buyer, dto.productId)).thenReturn(true);
+    doThrow(new BuyerOfferOnProductAlreadyExistsException(""))
+        .when(offerValidator)
+        .ensureBuyerHasNoOfferOnProduct(dto);
 
     assertThatThrownBy(() -> service.createOffer(dto))
         .isInstanceOf(BuyerOfferOnProductAlreadyExistsException.class);
@@ -174,8 +146,9 @@ public class OfferServiceImplTest {
   void givenSoldProduct_whenCreatingOffer_thenThrowProductAlreadySoldException() {
     OfferDto dto = validOfferDto();
 
-    when(productRepository.productExists(dto.productId)).thenReturn(true);
-    when(productRepository.productAvailableForSale(dto.productId)).thenReturn(false);
+    doThrow(new ProductAlreadySoldException(""))
+        .when(productValidator)
+        .ensureProductNotSold(dto.productId);
 
     assertThatThrownBy(() -> service.createOffer(dto))
         .isInstanceOf(ProductAlreadySoldException.class);
@@ -186,11 +159,6 @@ public class OfferServiceImplTest {
     String sellerId = "seller-123";
     String productId = "product-123";
     String buyer = "buyer-123";
-
-    when(productRepository.productExists(productId)).thenReturn(true);
-    when(sellerRepository.sellerExists(sellerId)).thenReturn(true);
-    when(productRepository.productAvailableForSale(productId)).thenReturn(true);
-    when(repository.offerFromBuyerForPorductIdExists(buyer, productId)).thenReturn(true);
 
     service.acceptOffer(sellerId, productId, buyer);
 
@@ -204,7 +172,7 @@ public class OfferServiceImplTest {
     String productId = "missing-product";
     String buyer = "buyer-123";
 
-    when(productRepository.productExists(productId)).thenReturn(false);
+    doThrow(new ProductNotFoundException("")).when(productValidator).ensureProductExists(any());
 
     assertThatThrownBy(() -> service.acceptOffer(sellerId, productId, buyer))
         .isInstanceOf(ProductNotFoundException.class);
@@ -216,8 +184,7 @@ public class OfferServiceImplTest {
     String productId = "product-123";
     String buyer = "buyer-123";
 
-    when(productRepository.productExists(productId)).thenReturn(true);
-    when(sellerRepository.sellerExists(sellerId)).thenReturn(false);
+    doThrow(new SellerNotFoundException("")).when(sellerValidator).ensureSellerExists(sellerId);
 
     assertThatThrownBy(() -> service.acceptOffer(sellerId, productId, buyer))
         .isInstanceOf(SellerNotFoundException.class);
@@ -229,9 +196,7 @@ public class OfferServiceImplTest {
     String productId = "product-123";
     String buyer = "buyer-123";
 
-    when(productRepository.productExists(productId)).thenReturn(true);
-    when(sellerRepository.sellerExists(sellerId)).thenReturn(true);
-    when(productRepository.productAvailableForSale(productId)).thenReturn(false);
+    doThrow(new ProductAlreadySoldException("")).when(productValidator).ensureProductNotSold(any());
 
     assertThatThrownBy(() -> service.acceptOffer(sellerId, productId, buyer))
         .isInstanceOf(ProductAlreadySoldException.class);
@@ -243,10 +208,9 @@ public class OfferServiceImplTest {
     String productId = "product-123";
     String buyer = "buyer-123";
 
-    when(productRepository.productExists(productId)).thenReturn(true);
-    when(sellerRepository.sellerExists(sellerId)).thenReturn(true);
-    when(productRepository.productAvailableForSale(productId)).thenReturn(true);
-    when(repository.offerFromBuyerForPorductIdExists(buyer, productId)).thenReturn(false);
+    doThrow(new NoOfferOnProductByBuyerException(""))
+        .when(offerValidator)
+        .ensureBuyerHasOfferOnProduct(any(), any());
 
     assertThatThrownBy(() -> service.acceptOffer(sellerId, productId, buyer))
         .isInstanceOf(NoOfferOnProductByBuyerException.class);

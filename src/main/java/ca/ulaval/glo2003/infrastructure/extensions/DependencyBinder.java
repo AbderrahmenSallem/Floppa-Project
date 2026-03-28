@@ -1,6 +1,9 @@
 package ca.ulaval.glo2003.infrastructure.extensions;
 
 import ca.ulaval.glo2003.application.services.*;
+import ca.ulaval.glo2003.application.validators.OfferValidator;
+import ca.ulaval.glo2003.application.validators.ProductValidator;
+import ca.ulaval.glo2003.application.validators.SellerValidator;
 import ca.ulaval.glo2003.infrastructure.repositories.*;
 import ca.ulaval.glo2003.infrastructure.repositories.inmemory.*;
 import ca.ulaval.glo2003.infrastructure.repositories.mongodb.*;
@@ -18,6 +21,11 @@ public class DependencyBinder extends AbstractBinder {
 
   @Override
   protected void configure() {
+
+    // validators
+    bindAsContract(SellerValidator.class).in(Singleton.class);
+    bindAsContract(ProductValidator.class).in(Singleton.class);
+    bindAsContract(OfferValidator.class).in(Singleton.class);
 
     // services
     bindAsContract(SellerServiceImpl.class).in(Singleton.class);
