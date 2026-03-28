@@ -16,11 +16,6 @@ public class OfferAssembler {
     return offerDtoFromRequest;
   }
 
-  public static OfferDto createProductDtoFromProductRequest(
-      CreateOfferRequest offerRequest, String buyer, String productId) {
-    return createOfferDtoFromOfferRequest(offerRequest, buyer, productId);
-  }
-
   public static Offer createOfferFromOfferDto(OfferDto offerDto) {
     return OfferFactory.createOffer(
         offerDto.productId, offerDto.buyer, offerDto.message, offerDto.amount);
