@@ -19,6 +19,7 @@ import ca.ulaval.glo2003.entities.exceptions.offerexceptions.InvalidOfferAmountE
 import ca.ulaval.glo2003.entities.exceptions.offerexceptions.NoOfferOnProductByBuyerException;
 import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductAlreadySoldException;
 import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotFoundException;
+import ca.ulaval.glo2003.entities.exceptions.sellerexceptions.InvalidSellerAgeException;
 import ca.ulaval.glo2003.entities.exceptions.sellerexceptions.SellerNotFoundException;
 
 import jakarta.ws.rs.client.Entity;
@@ -393,5 +394,27 @@ public class OfferIntegrationTest extends JerseyTest {
     assertThat(response.getStatus()).isEqualTo(409);
     ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
     assertThat(errorResponse.error()).isEqualTo("NOT_PERMITTED");
+  }
+
+  @Test
+  void givenInvalidSellerAge_whenAcceptingOffer_thenReturn400() {
+    AcceptOfferRequest request = new AcceptOfferRequest();
+    request.username = "buyer-username";
+
+    Mockito.doThrow(new InvalidSellerAgeException("Seller must be 18 or older"))
+        .when(offerServiceMock)
+        .acceptOffer(Mockito.anyString(), Mockito.anyString(), Mockito.anyString());
+
+    Response response =
+        target("products")
+            .path("product-123")
+            .path("sell")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Seller-Id", "seller-123")
+            .post(Entity.json(request));
+
+    assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("INVALID_PARAMETER");
   }
 }
