@@ -9,9 +9,10 @@ import ca.ulaval.glo2003.api.exceptionmappers.requests.RequestDeserializationExc
 import ca.ulaval.glo2003.api.exceptionmappers.requests.RequestValidationExceptionMapper;
 import ca.ulaval.glo2003.api.requests.AcceptOfferRequest;
 import ca.ulaval.glo2003.api.requests.CreateOfferRequest;
-import ca.ulaval.glo2003.api.resources.OfferResource;
+import ca.ulaval.glo2003.api.resources.ProductResource;
 import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
 import ca.ulaval.glo2003.application.services.OfferServiceImpl;
+import ca.ulaval.glo2003.application.services.ProductServiceImpl;
 import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.exceptions.offerexceptions.BuyerOfferOnProductAlreadyExistsException;
 import ca.ulaval.glo2003.entities.exceptions.offerexceptions.InvalidMessageLengthException;
@@ -35,15 +36,17 @@ import org.mockito.Mockito;
 
 public class OfferIntegrationTest extends JerseyTest {
 
+  private ProductServiceImpl productServiceMock = Mockito.mock(ProductServiceImpl.class);
   private OfferServiceImpl offerServiceMock = Mockito.mock(OfferServiceImpl.class);
 
   @Override
   protected Application configure() {
-    return new ResourceConfig(OfferResource.class)
+    return new ResourceConfig(ProductResource.class)
         .register(
             new AbstractBinder() {
               @Override
               protected void configure() {
+                bind(productServiceMock).to(ProductServiceImpl.class);
                 bind(offerServiceMock).to(OfferServiceImpl.class);
               }
             })

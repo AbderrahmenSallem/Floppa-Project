@@ -11,6 +11,7 @@ import ca.ulaval.glo2003.api.requests.CreateProductRequest;
 import ca.ulaval.glo2003.api.resources.ProductResource;
 import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
 import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
+import ca.ulaval.glo2003.application.services.OfferServiceImpl;
 import ca.ulaval.glo2003.application.services.ProductServiceImpl;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductCategory;
@@ -37,6 +38,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 public class ProductIntegrationTest extends JerseyTest {
 
   private ProductServiceImpl productServiceMock = Mockito.mock(ProductServiceImpl.class);
+  private OfferServiceImpl offerServiceMock = Mockito.mock(OfferServiceImpl.class);
   private final ObjectMapper objectMapper = new ObjectMapper();
 
   @Override
@@ -47,6 +49,7 @@ public class ProductIntegrationTest extends JerseyTest {
               @Override
               protected void configure() {
                 bind(productServiceMock).to(ProductServiceImpl.class);
+                bind(offerServiceMock).to(OfferServiceImpl.class);
               }
             })
         .register(RequestValidationExceptionMapper.class)

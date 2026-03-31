@@ -1,13 +1,18 @@
 package ca.ulaval.glo2003.api.resources;
 
+import ca.ulaval.glo2003.api.assemblers.OfferAssembler;
 import ca.ulaval.glo2003.api.assemblers.ProductAssembler;
 import ca.ulaval.glo2003.api.mappers.ProductFilterMapper;
+import ca.ulaval.glo2003.api.requests.AcceptOfferRequest;
+import ca.ulaval.glo2003.api.requests.CreateOfferRequest;
 import ca.ulaval.glo2003.api.requests.CreateProductRequest;
 import ca.ulaval.glo2003.api.responses.ProductWithDetailsResponse;
 import ca.ulaval.glo2003.api.responses.ProductsResponse;
+import ca.ulaval.glo2003.application.dtos.OfferDto;
 import ca.ulaval.glo2003.application.dtos.ProductDto;
 import ca.ulaval.glo2003.application.dtos.ProductFilterDto;
 import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
+import ca.ulaval.glo2003.application.services.OfferServiceImpl;
 import ca.ulaval.glo2003.application.services.ProductServiceImpl;
 import ca.ulaval.glo2003.entities.Product;
 
@@ -27,9 +32,13 @@ public class ProductResource {
   private final ProductFilterMapper filterMapper = new ProductFilterMapper();
   private ProductServiceImpl productService;
 
+  private final String OFFER_HEADER_KEY = "X-Buyer-Username";
+  private OfferServiceImpl offerService;
+
   @Inject
-  public ProductResource(ProductServiceImpl productService) {
+  public ProductResource(ProductServiceImpl productService, OfferServiceImpl offerService) {
     this.productService = productService;
+    this.offerService = offerService;
   }
 
   @POST
@@ -68,5 +77,33 @@ public class ProductResource {
     ProductSummaryDto product = productService.getProduct(productId);
     ProductWithDetailsResponse response = ProductWithDetailsResponse.from(product);
     return Response.ok(response).build();
+  }
+
+  @POST
+  @Path("{productId}/offers")
+  @Consumes(MediaType.APPLICATION_JSON)
+  @Produces(MediaType.APPLICATION_JSON)
+  public Response createOffer(
+      @PathParam("productId") String productId,
+      @HeaderParam(OFFER_HEADER_KEY) String buyer,
+      @Valid CreateOfferRequest createOfferRequest,
+      @Context UriInfo uriInfo) {
+    OfferDto offerDto =
+        OfferAssembler.createOfferDtoFromCreateOfferRequest(createOfferRequest, buyer, productId);
+    offerService.createOffer(offerDto);
+    return Response.status(Response.Status.CREATED).build();
+  }
+
+  @POST
+  @Path("{productId}/sell")
+  @Consumes(MediaType.APPLICATION_JSON)
+  @Produces(MediaType.APPLICATION_JSON)
+  public Response acceptOffer(
+      @PathParam("productId") String productId,
+      @HeaderParam(SELLER_HEADER_KEY) String seller,
+      @Valid AcceptOfferRequest acceptOfferRequest,
+      @Context UriInfo uriInfo) {
+    offerService.acceptOffer(seller, productId, acceptOfferRequest.username);
+    return Response.ok().build();
   }
 }
