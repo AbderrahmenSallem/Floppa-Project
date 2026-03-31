@@ -14,9 +14,9 @@ import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
 import ca.ulaval.glo2003.application.services.ProductServiceImpl;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductCategory;
-import ca.ulaval.glo2003.entities.exceptions.productExceptions.InvalidProductPriceException;
-import ca.ulaval.glo2003.entities.exceptions.productExceptions.ProductNotFoundException;
-import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
+import ca.ulaval.glo2003.entities.exceptions.productexceptions.InvalidProductPriceException;
+import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotFoundException;
+import ca.ulaval.glo2003.entities.exceptions.sellerexceptions.SellerNotFoundException;
 
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.Application;

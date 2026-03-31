@@ -20,6 +20,7 @@ import dev.morphia.Morphia;
 public class DependencyBinder extends AbstractBinder {
 
   @Override
+  @SuppressWarnings("removal")
   protected void configure() {
 
     // validators

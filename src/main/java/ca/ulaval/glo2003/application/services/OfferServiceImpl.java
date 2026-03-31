@@ -1,6 +1,6 @@
 package ca.ulaval.glo2003.application.services;
 
-import ca.ulaval.glo2003.application.assemblers.OfferAssembler;
+import ca.ulaval.glo2003.api.assemblers.OfferAssembler;
 import ca.ulaval.glo2003.application.dtos.OfferDto;
 import ca.ulaval.glo2003.application.validators.OfferValidator;
 import ca.ulaval.glo2003.application.validators.ProductValidator;
@@ -12,7 +12,6 @@ import ca.ulaval.glo2003.infrastructure.repositories.ProductRepository;
 import jakarta.inject.Inject;
 
 public class OfferServiceImpl {
-  private static final double MIN_MESSAGE_LENGTH = 50;
 
   @Inject private OfferRepository repository;
   @Inject private ProductRepository productRepository;

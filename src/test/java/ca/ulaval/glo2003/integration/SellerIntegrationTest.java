@@ -13,7 +13,7 @@ import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductCategory;
 import ca.ulaval.glo2003.entities.Seller;
-import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
+import ca.ulaval.glo2003.entities.exceptions.sellerexceptions.SellerNotFoundException;
 
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.Application;

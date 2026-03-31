@@ -1,0 +1,33 @@
+{
+  "version": "0.2",
+  "language": "en,fr",
+  "words": [
+    "assertj",
+    "codehaus",
+    "databind",
+    "diffplug",
+    "fasterxml",
+    "fichiers",
+    "floppa",
+    "formatage",
+    "glassfish",
+    "inmemory",
+    "jackson",
+    "jakarta",
+    "jacoco",
+    "jupiter",
+    "mockito",
+    "mongodb",
+    "nettoyage",
+    "ordre",
+    "regles",
+    "règles",
+    "selon",
+    "ulaval",
+    "cibles",
+    "ciblés"
+  ],
+  "ignorePaths": [
+    "target"
+  ]
+}

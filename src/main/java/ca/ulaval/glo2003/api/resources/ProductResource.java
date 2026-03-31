@@ -1,10 +1,10 @@
 package ca.ulaval.glo2003.api.resources;
 
+import ca.ulaval.glo2003.api.assemblers.ProductAssembler;
 import ca.ulaval.glo2003.api.mappers.ProductFilterMapper;
 import ca.ulaval.glo2003.api.requests.CreateProductRequest;
 import ca.ulaval.glo2003.api.responses.ProductWithDetailsResponse;
 import ca.ulaval.glo2003.api.responses.ProductsResponse;
-import ca.ulaval.glo2003.application.assemblers.ProductAssembler;
 import ca.ulaval.glo2003.application.dtos.ProductDto;
 import ca.ulaval.glo2003.application.dtos.ProductFilterDto;
 import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;

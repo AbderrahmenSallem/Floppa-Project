@@ -1,7 +1,7 @@
 package ca.ulaval.glo2003.api.exceptionmappers;
 
 import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
-import ca.ulaval.glo2003.entities.exceptions.offerExceptions.*;
+import ca.ulaval.glo2003.entities.exceptions.offerexceptions.*;
 
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;

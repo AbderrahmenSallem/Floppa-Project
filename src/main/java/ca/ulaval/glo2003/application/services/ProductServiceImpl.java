@@ -1,6 +1,6 @@
 package ca.ulaval.glo2003.application.services;
 
-import ca.ulaval.glo2003.application.assemblers.ProductAssembler;
+import ca.ulaval.glo2003.api.assemblers.ProductAssembler;
 import ca.ulaval.glo2003.application.dtos.ProductDto;
 import ca.ulaval.glo2003.application.dtos.ProductFilterDto;
 import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
@@ -54,9 +54,10 @@ public class ProductServiceImpl {
   }
 
   private boolean matchesSeller(Product product, ProductFilterDto filter) {
-    return filter.sellerId == null || filter.sellerId.isBlank()
-        ? true
-        : product.getSellerId().equals(filter.sellerId);
+    if (filter.sellerId == null || filter.sellerId.isBlank()) {
+      return true;
+    }
+    return product.getSellerId().equals(filter.sellerId);
   }
 
   private boolean matchesTitle(Product product, ProductFilterDto filter) {
@@ -67,15 +68,24 @@ public class ProductServiceImpl {
   }
 
   private boolean matchesCategory(Product product, ProductFilterDto filter) {
-    return filter.category == null ? true : product.getCategory().equals(filter.category);
+    if (filter.category == null) {
+      return true;
+    }
+    return product.getCategory().equals(filter.category);
   }
 
   private boolean matchesMinPrice(Product product, ProductFilterDto filter) {
-    return filter.minPrice == null ? true : product.getPrice() >= filter.minPrice;
+    if (filter.minPrice == null) {
+      return true;
+    }
+    return product.getPrice() >= filter.minPrice;
   }
 
   private boolean matchesMaxPrice(Product product, ProductFilterDto filter) {
-    return filter.maxPrice == null ? true : product.getPrice() <= filter.maxPrice;
+    if (filter.maxPrice == null) {
+      return true;
+    }
+    return product.getPrice() <= filter.maxPrice;
   }
 
   private ProductSummaryDto createSummary(Product product) {

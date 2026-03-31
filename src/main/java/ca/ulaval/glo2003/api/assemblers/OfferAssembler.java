@@ -1,4 +1,4 @@
-package ca.ulaval.glo2003.application.assemblers;
+package ca.ulaval.glo2003.api.assemblers;
 
 import ca.ulaval.glo2003.api.requests.CreateOfferRequest;
 import ca.ulaval.glo2003.application.dtos.OfferDto;
@@ -6,7 +6,7 @@ import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.factories.OfferFactory;
 
 public class OfferAssembler {
-  public static OfferDto createProductDtoFromProductRequest(
+  public static OfferDto createOfferDtoFromOfferRequest(
       CreateOfferRequest offerRequest, String buyer, String productId) {
     OfferDto offerDtoFromRequest = new OfferDto();
     offerDtoFromRequest.message = offerRequest.message;
