@@ -65,9 +65,6 @@ public class ProductResource {
   @Path("{productId}")
   @Produces(MediaType.APPLICATION_JSON)
   public Response getProduct(@PathParam("productId") String productId) {
-
-    System.out.println(">>> getProduct called with id: " + productId);
-
     ProductSummaryDto product = productService.getProduct(productId);
     ProductWithDetailsResponse response = ProductWithDetailsResponse.from(product);
     return Response.ok(response).build();
