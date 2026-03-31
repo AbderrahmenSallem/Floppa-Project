@@ -17,7 +17,6 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.UriInfo;
 
-@Path("products/{productId}")
 public class OfferResource {
   private final String OFFER_HEADER_KEY = "X-Buyer-Username";
   private final String SELLER_HEADER_KEY = "X-Seller-Id";
@@ -29,7 +28,7 @@ public class OfferResource {
   }
 
   @POST
-  @Path("/offers")
+  @Path("products/{productId}/offers")
   @Consumes(MediaType.APPLICATION_JSON)
   @Produces(MediaType.APPLICATION_JSON)
   public Response createOffer(
@@ -44,7 +43,7 @@ public class OfferResource {
   }
 
   @POST
-  @Path("/sell")
+  @Path("products/{productId}/sell")
   @Consumes(MediaType.APPLICATION_JSON)
   @Produces(MediaType.APPLICATION_JSON)
   public Response acceptOffer(
