@@ -197,21 +197,21 @@ En tant qu’acheteur, je veux pouvoir ajouter un produit à mes favoris afin de
 
 ***
 
-## Story 2 – Consulter ses ventes
+## Story 2 – Historique des offres reçues par produit
 
-### Titre : Voir les produits que j’ai vendus
+### Titre : Suivre l’historique des offres sur un produit
 
-En tant que vendeur, je veux consulter la liste de mes produits vendus afin de garder un aperçu de mes ventes.
+En tant que vendeur, je veux consulter l’historique des offres reçues sur un de mes produits afin d’analyser l’intérêt des acheteurs.
 
 **Critères d’acceptation :**
 
--Le vendeur peut consulter la liste de ses produits vendus
+-Le vendeur peut obtenir la liste des offres d’un produit lui appartenant
 
--Chaque produit de la liste affiche au minimum son titre, le nom de l’acheteur retenu et le montant final
+-Chaque offre affiche au minimum l’acheteur, le montant, la date et le message
 
--Si aucun produit n’a été vendu, une liste vide est retournée
+-Les offres sont triées par date décroissante
 
--Les produits non vendus n’apparaissent pas dans cette liste
+-S’il n’y a aucune offre, une liste vide est retournée
 
 ***
 
@@ -233,22 +233,21 @@ En tant que vendeur, je veux être averti lorsqu’un acheteur fait une offre su
 
 ***
 
-## Story 4 – Rechercher un produit
+## Story 4 – Recherche par catégorie et plage de prix sauvegardée
 
-### Titre : Chercher un produit avec des mots-clés
+### Titre : Sauvegarder un filtre de recherche
 
-En tant qu’acheteur, je veux rechercher un produit avec des mots-clés afin de trouver plus rapidement ce qui
-m’intéresse.
+En tant qu’acheteur, je veux sauvegarder un filtre (catégorie + prix) pour le réutiliser rapidement plus tard.
 
 **Critères d'acceptation :**
 
--L’acheteur peut saisir un ou plusieurs mots-clés pour effectuer une recherche
+-L’acheteur peut créer un filtre sauvegardé avec catégorie et plage de prix
 
--La recherche prend en compte au minimum le titre et la description du produit
+-L’acheteur peut lister ses filtres sauvegardés
 
--Seuls les produits correspondant aux mots-clés saisis sont retournés
+-L’acheteur peut supprimer un filtre sauvegardé
 
--Si aucun produit ne correspond à la recherche, une liste vide est retournée
+-Si aucun filtre n’existe, une liste vide est retournée 
 
 ***
 
