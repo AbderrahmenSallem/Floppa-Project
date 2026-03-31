@@ -38,7 +38,7 @@ public class OfferResource {
       @Valid CreateOfferRequest createOfferRequest,
       @Context UriInfo uriInfo) {
     OfferDto offerDto =
-        OfferAssembler.createOfferDtoFromOfferRequest(createOfferRequest, buyer, productId);
+        OfferAssembler.createOfferDtoFromCreateOfferRequest(createOfferRequest, buyer, productId);
     offerService.createOffer(offerDto);
     return Response.status(Response.Status.CREATED).build();
   }

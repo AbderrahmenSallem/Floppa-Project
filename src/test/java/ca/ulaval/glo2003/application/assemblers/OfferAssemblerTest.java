@@ -23,7 +23,7 @@ class OfferAssemblerTest {
     request.message = MESSAGE;
     request.amount = AMOUNT;
 
-    OfferDto dto = OfferAssembler.createOfferDtoFromOfferRequest(request, BUYER, PRODUCT_ID);
+    OfferDto dto = OfferAssembler.createOfferDtoFromCreateOfferRequest(request, BUYER, PRODUCT_ID);
 
     assertThat(dto).isNotNull();
   }
@@ -34,7 +34,7 @@ class OfferAssemblerTest {
     request.message = MESSAGE;
     request.amount = AMOUNT;
 
-    OfferDto dto = OfferAssembler.createOfferDtoFromOfferRequest(request, BUYER, PRODUCT_ID);
+    OfferDto dto = OfferAssembler.createOfferDtoFromCreateOfferRequest(request, BUYER, PRODUCT_ID);
 
     assertThat(dto.message).isEqualTo(MESSAGE);
   }
@@ -45,7 +45,7 @@ class OfferAssemblerTest {
     request.message = MESSAGE;
     request.amount = AMOUNT;
 
-    OfferDto dto = OfferAssembler.createOfferDtoFromOfferRequest(request, BUYER, PRODUCT_ID);
+    OfferDto dto = OfferAssembler.createOfferDtoFromCreateOfferRequest(request, BUYER, PRODUCT_ID);
 
     assertThat(dto.amount).isEqualTo(AMOUNT);
   }
@@ -56,7 +56,7 @@ class OfferAssemblerTest {
     request.message = MESSAGE;
     request.amount = AMOUNT;
 
-    OfferDto dto = OfferAssembler.createOfferDtoFromOfferRequest(request, BUYER, PRODUCT_ID);
+    OfferDto dto = OfferAssembler.createOfferDtoFromCreateOfferRequest(request, BUYER, PRODUCT_ID);
 
     assertThat(dto.productId).isEqualTo(PRODUCT_ID);
   }
@@ -67,7 +67,7 @@ class OfferAssemblerTest {
     request.message = MESSAGE;
     request.amount = AMOUNT;
 
-    OfferDto dto = OfferAssembler.createOfferDtoFromOfferRequest(request, BUYER, PRODUCT_ID);
+    OfferDto dto = OfferAssembler.createOfferDtoFromCreateOfferRequest(request, BUYER, PRODUCT_ID);
 
     assertThat(dto.buyer).isEqualTo(BUYER);
   }

@@ -6,8 +6,6 @@ public final class ServerConfiguration {
   public static final String HOST = "0.0.0.0";
   private static final int DEFAULT_PORT = 8080;
 
-  private ServerConfiguration() {}
-
   /**
    * Reads {@code PORT} from the environment; falls back to 8080 if unset, blank, or not a valid
    * integer.
@@ -25,4 +23,6 @@ public final class ServerConfiguration {
       return DEFAULT_PORT;
     }
   }
+
+  private ServerConfiguration() {}
 }
