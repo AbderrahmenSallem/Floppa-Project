@@ -5,9 +5,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
 
 import ca.ulaval.glo2003.application.dtos.ProductDto;
-import ca.ulaval.glo2003.entities.exceptions.productExceptions.InvalidProductPriceException;
-import ca.ulaval.glo2003.entities.exceptions.productExceptions.ProductAlreadySoldException;
-import ca.ulaval.glo2003.entities.exceptions.productExceptions.ProductNotFoundException;
+import ca.ulaval.glo2003.entities.exceptions.productexceptions.InvalidProductPriceException;
+import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductAlreadySoldException;
+import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotFoundException;
 import ca.ulaval.glo2003.infrastructure.repositories.ProductRepository;
 
 import org.junit.jupiter.api.BeforeEach;

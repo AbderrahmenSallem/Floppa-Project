@@ -9,7 +9,7 @@ import ca.ulaval.glo2003.application.validators.SellerValidator;
 import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.Seller;
-import ca.ulaval.glo2003.entities.exceptions.productExceptions.ProductNotFoundException;
+import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotFoundException;
 import ca.ulaval.glo2003.infrastructure.repositories.OfferRepository;
 import ca.ulaval.glo2003.infrastructure.repositories.ProductRepository;
 import ca.ulaval.glo2003.infrastructure.repositories.SellerRepository;

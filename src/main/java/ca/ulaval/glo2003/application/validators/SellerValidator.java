@@ -1,8 +1,8 @@
 package ca.ulaval.glo2003.application.validators;
 
 import ca.ulaval.glo2003.application.dtos.SellerDto;
-import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.InvalidSellerAgeException;
-import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
+import ca.ulaval.glo2003.entities.exceptions.sellerexceptions.InvalidSellerAgeException;
+import ca.ulaval.glo2003.entities.exceptions.sellerexceptions.SellerNotFoundException;
 import ca.ulaval.glo2003.infrastructure.repositories.SellerRepository;
 
 import jakarta.inject.Inject;
