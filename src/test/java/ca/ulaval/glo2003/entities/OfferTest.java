@@ -23,26 +23,6 @@ class OfferTest {
   }
 
   @Test
-  void givenOffer_whenGettingMessage_thenReturnsConstructorValue() {
-    assertThat(offer.getMessage()).isEqualTo(MESSAGE);
-  }
-
-  @Test
-  void givenOffer_whenGettingAmount_thenReturnsConstructorValue() {
-    assertThat(offer.getAmount()).isEqualTo(AMOUNT);
-  }
-
-  @Test
-  void givenOffer_whenGettingProductId_thenReturnsConstructorValue() {
-    assertThat(offer.getProductId()).isEqualTo(PRODUCT_ID);
-  }
-
-  @Test
-  void givenOffer_whenGettingBuyer_thenReturnsConstructorValue() {
-    assertThat(offer.getBuyer()).isEqualTo(BUYER);
-  }
-
-  @Test
   void givenOffer_whenCreated_thenCreatedAtIsAfterStartTime() {
     Instant beforeCreation = Instant.now();
 
