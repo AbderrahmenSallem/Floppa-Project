@@ -20,9 +20,11 @@ public class SellerServiceImpl {
   @Inject private SellerRepository repository;
   @Inject private ProductRepository productRepository;
   @Inject private OfferRepository offerRepository;
+  @Inject private SellerValidator sellerValidator;
 
   public Seller createSeller(SellerDto dto) {
-    SellerValidator.validateCreate(dto);
+    sellerValidator.ensureValidAge(dto);
+
     Seller seller =
         new SellerFactory().create(dto.name, dto.birthdate, dto.email, dto.phoneNumber, dto.bio);
     repository.createSeller(seller);

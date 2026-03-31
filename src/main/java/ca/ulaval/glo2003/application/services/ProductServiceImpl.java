@@ -5,6 +5,7 @@ import ca.ulaval.glo2003.application.dtos.ProductDto;
 import ca.ulaval.glo2003.application.dtos.ProductFilterDto;
 import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
 import ca.ulaval.glo2003.application.validators.ProductValidator;
+import ca.ulaval.glo2003.application.validators.SellerValidator;
 import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.Seller;
@@ -22,9 +23,12 @@ public class ProductServiceImpl {
   @Inject private ProductRepository repository;
   @Inject private SellerRepository sellerRepository;
   @Inject private OfferRepository offerRepository;
+  @Inject private SellerValidator sellerValidator;
+  @Inject private ProductValidator productValidator;
 
   public Product createProduct(ProductDto dto, String sellerId) {
-    ProductValidator.validateCreate(dto, sellerId, sellerRepository);
+    sellerValidator.ensureSellerExists(sellerId);
+    productValidator.ensureValidPrice(dto);
     Product product = ProductAssembler.createProductFromProductDto(dto);
     repository.createProduct(product);
     return product;

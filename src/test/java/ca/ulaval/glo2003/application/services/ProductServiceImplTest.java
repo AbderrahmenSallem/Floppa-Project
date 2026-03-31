@@ -3,12 +3,13 @@ package ca.ulaval.glo2003.application.services;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 import ca.ulaval.glo2003.application.dtos.ProductDto;
 import ca.ulaval.glo2003.application.dtos.ProductFilterDto;
 import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
+import ca.ulaval.glo2003.application.validators.ProductValidator;
+import ca.ulaval.glo2003.application.validators.SellerValidator;
 import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductCategory;
@@ -31,6 +32,8 @@ public class ProductServiceImplTest {
   @Mock private ProductRepository repository;
   @Mock private SellerRepository sellerRepository;
   @Mock private OfferRepository offerRepository;
+  @Mock private SellerValidator sellerValidator;
+  @Mock private ProductValidator productValidator;
 
   @InjectMocks private ProductServiceImpl service;
 
@@ -42,8 +45,6 @@ public class ProductServiceImplTest {
     dto.description = "New phone";
     dto.price = 299.99;
     dto.category = ProductCategory.ELECTRONICS;
-
-    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
 
     // Act
     service.createProduct(dto, "seller-123");
@@ -61,8 +62,6 @@ public class ProductServiceImplTest {
     dto.price = 299.99;
     dto.category = ProductCategory.ELECTRONICS;
 
-    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
-
     // Act
     Product result = service.createProduct(dto, "seller-123");
 
@@ -78,8 +77,6 @@ public class ProductServiceImplTest {
     dto.description = "New phone";
     dto.price = 299.99;
     dto.category = ProductCategory.ELECTRONICS;
-
-    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
 
     // Act
     Product result = service.createProduct(dto, "seller-123");
@@ -97,8 +94,6 @@ public class ProductServiceImplTest {
     dto.price = 299.99;
     dto.category = ProductCategory.ELECTRONICS;
 
-    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
-
     // Act
     Product result = service.createProduct(dto, "seller-123");
 
@@ -114,8 +109,6 @@ public class ProductServiceImplTest {
     dto.description = "New phone";
     dto.price = 299.99;
     dto.category = ProductCategory.ELECTRONICS;
-
-    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
 
     // Act
     Product result = service.createProduct(dto, "seller-123");
@@ -133,8 +126,6 @@ public class ProductServiceImplTest {
     dto.price = 299.99;
     dto.category = ProductCategory.ELECTRONICS;
 
-    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
-
     // Act
     Product result = service.createProduct(dto, "seller-123");
 
@@ -150,8 +141,6 @@ public class ProductServiceImplTest {
     dto.description = "New phone";
     dto.price = 299.99;
     dto.category = ProductCategory.ELECTRONICS;
-
-    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
 
     // Act
     Product result = service.createProduct(dto, "seller-123");
@@ -169,7 +158,7 @@ public class ProductServiceImplTest {
     dto.price = 0.5;
     dto.category = ProductCategory.ELECTRONICS;
 
-    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
+    doThrow(new InvalidProductPriceException("")).when(productValidator).ensureValidPrice(dto);
 
     // Act & Assert
     assertThatThrownBy(() -> service.createProduct(dto, "seller-123"))
@@ -185,7 +174,7 @@ public class ProductServiceImplTest {
     dto.price = 299.99;
     dto.category = ProductCategory.ELECTRONICS;
 
-    when(sellerRepository.sellerExists("seller-123")).thenReturn(false);
+    doThrow(new SellerNotFoundException("")).when(sellerValidator).ensureSellerExists("seller-123");
 
     // Act & Assert
     assertThatThrownBy(() -> service.createProduct(dto, "seller-123"))

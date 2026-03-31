@@ -3,9 +3,11 @@ package ca.ulaval.glo2003.application.services;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
 
 import ca.ulaval.glo2003.application.dtos.SellerDto;
+import ca.ulaval.glo2003.application.validators.SellerValidator;
 import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.Seller;
@@ -31,6 +33,7 @@ public class SellerServiceImplTest {
   @Mock private SellerRepository repository;
   @Mock private ProductRepository productRepository;
   @Mock private OfferRepository offerRepository;
+  @Mock private SellerValidator sellerValidator;
 
   @InjectMocks private SellerServiceImpl service;
 
@@ -146,6 +149,8 @@ public class SellerServiceImplTest {
     dto.bio = "Yippee";
     dto.email = "supercoolemail@yahoo.com";
     dto.phoneNumber = "1234567890";
+
+    doThrow(new InvalidSellerAgeException("")).when(sellerValidator).ensureValidAge(dto);
 
     assertThatThrownBy(() -> service.createSeller(dto))
         .isInstanceOf(InvalidSellerAgeException.class);
