@@ -3,22 +3,23 @@ package ca.ulaval.glo2003.application.services;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 import ca.ulaval.glo2003.application.dtos.ProductDto;
 import ca.ulaval.glo2003.application.dtos.ProductFilterDto;
 import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
+import ca.ulaval.glo2003.application.validators.ProductValidator;
+import ca.ulaval.glo2003.application.validators.SellerValidator;
 import ca.ulaval.glo2003.entities.Offer;
+import ca.ulaval.glo2003.entities.OfferRepository;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductCategory;
+import ca.ulaval.glo2003.entities.ProductRepository;
 import ca.ulaval.glo2003.entities.Seller;
-import ca.ulaval.glo2003.entities.exceptions.productExceptions.InvalidProductPriceException;
-import ca.ulaval.glo2003.entities.exceptions.productExceptions.ProductNotFoundException;
-import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
-import ca.ulaval.glo2003.infrastructure.repositories.OfferRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.ProductRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.SellerRepository;
+import ca.ulaval.glo2003.entities.SellerRepository;
+import ca.ulaval.glo2003.entities.exceptions.productexceptions.InvalidProductPriceException;
+import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotFoundException;
+import ca.ulaval.glo2003.entities.exceptions.sellerexceptions.SellerNotFoundException;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -31,6 +32,8 @@ public class ProductServiceImplTest {
   @Mock private ProductRepository repository;
   @Mock private SellerRepository sellerRepository;
   @Mock private OfferRepository offerRepository;
+  @Mock private SellerValidator sellerValidator;
+  @Mock private ProductValidator productValidator;
 
   @InjectMocks private ProductServiceImpl service;
 
@@ -42,8 +45,6 @@ public class ProductServiceImplTest {
     dto.description = "New phone";
     dto.price = 299.99;
     dto.category = ProductCategory.ELECTRONICS;
-
-    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
 
     // Act
     service.createProduct(dto, "seller-123");
@@ -61,8 +62,6 @@ public class ProductServiceImplTest {
     dto.price = 299.99;
     dto.category = ProductCategory.ELECTRONICS;
 
-    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
-
     // Act
     Product result = service.createProduct(dto, "seller-123");
 
@@ -78,8 +77,6 @@ public class ProductServiceImplTest {
     dto.description = "New phone";
     dto.price = 299.99;
     dto.category = ProductCategory.ELECTRONICS;
-
-    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
 
     // Act
     Product result = service.createProduct(dto, "seller-123");
@@ -97,8 +94,6 @@ public class ProductServiceImplTest {
     dto.price = 299.99;
     dto.category = ProductCategory.ELECTRONICS;
 
-    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
-
     // Act
     Product result = service.createProduct(dto, "seller-123");
 
@@ -114,8 +109,6 @@ public class ProductServiceImplTest {
     dto.description = "New phone";
     dto.price = 299.99;
     dto.category = ProductCategory.ELECTRONICS;
-
-    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
 
     // Act
     Product result = service.createProduct(dto, "seller-123");
@@ -133,8 +126,6 @@ public class ProductServiceImplTest {
     dto.price = 299.99;
     dto.category = ProductCategory.ELECTRONICS;
 
-    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
-
     // Act
     Product result = service.createProduct(dto, "seller-123");
 
@@ -150,8 +141,6 @@ public class ProductServiceImplTest {
     dto.description = "New phone";
     dto.price = 299.99;
     dto.category = ProductCategory.ELECTRONICS;
-
-    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
 
     // Act
     Product result = service.createProduct(dto, "seller-123");
@@ -169,7 +158,7 @@ public class ProductServiceImplTest {
     dto.price = 0.5;
     dto.category = ProductCategory.ELECTRONICS;
 
-    when(sellerRepository.sellerExists("seller-123")).thenReturn(true);
+    doThrow(new InvalidProductPriceException("")).when(productValidator).ensureValidPrice(dto);
 
     // Act & Assert
     assertThatThrownBy(() -> service.createProduct(dto, "seller-123"))
@@ -185,7 +174,7 @@ public class ProductServiceImplTest {
     dto.price = 299.99;
     dto.category = ProductCategory.ELECTRONICS;
 
-    when(sellerRepository.sellerExists("seller-123")).thenReturn(false);
+    doThrow(new SellerNotFoundException("")).when(sellerValidator).ensureSellerExists("seller-123");
 
     // Act & Assert
     assertThatThrownBy(() -> service.createProduct(dto, "seller-123"))
@@ -216,6 +205,7 @@ public class ProductServiceImplTest {
   @Test
   void givenOffers_whenGettingProducts_thenReturnsOfferStats() {
     Product product = new Product("Title", "desc", 10.0, ProductCategory.BEAUTY, "p1", "s1");
+    product.setSold(true);
     ProductFilterDto filter = new ProductFilterDto();
 
     Offer offer1 = new Offer("p1", "buyer1", "message-1", 20.0);
@@ -231,6 +221,7 @@ public class ProductServiceImplTest {
     assertThat(result).hasSize(1);
     assertThat(result.get(0).offersCount).isEqualTo(2);
     assertThat(result.get(0).avgOfferAmount).isEqualTo(30.0);
+    assertThat(result.get(0).sold).isTrue();
   }
 
   @Test

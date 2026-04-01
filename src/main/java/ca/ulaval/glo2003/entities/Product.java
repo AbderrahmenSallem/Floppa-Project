@@ -11,6 +11,7 @@ public class Product {
   private final String id;
   private final Instant createdAt;
   private final String sellerId;
+  private Boolean sold = false;
 
   public Product(
       String title,
@@ -54,5 +55,13 @@ public class Product {
 
   public String getSellerId() {
     return sellerId;
+  }
+
+  public Boolean isSold() {
+    return sold;
+  }
+
+  public void setSold(Boolean sold) {
+    this.sold = sold;
   }
 }

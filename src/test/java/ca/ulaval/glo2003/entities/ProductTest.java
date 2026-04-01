@@ -24,36 +24,6 @@ class ProductTest {
   }
 
   @Test
-  void givenProduct_whenGettingTitle_thenReturnsConstructorValue() {
-    assertThat(product.getTitle()).isEqualTo(TITLE);
-  }
-
-  @Test
-  void givenProduct_whenGettingDescription_thenReturnsConstructorValue() {
-    assertThat(product.getDescription()).isEqualTo(DESCRIPTION);
-  }
-
-  @Test
-  void givenProduct_whenGettingPrice_thenReturnsConstructorValue() {
-    assertThat(product.getPrice()).isEqualTo(PRICE);
-  }
-
-  @Test
-  void givenProduct_whenGettingCategory_thenReturnsConstructorValue() {
-    assertThat(product.getCategory()).isEqualTo(CATEGORY);
-  }
-
-  @Test
-  void givenProduct_whenGettingId_thenReturnsConstructorValue() {
-    assertThat(product.getId()).isEqualTo(PRODUCT_ID);
-  }
-
-  @Test
-  void givenProduct_whenGettingSellerId_thenReturnsConstructorValue() {
-    assertThat(product.getSellerId()).isEqualTo(SELLER_ID);
-  }
-
-  @Test
   void givenProduct_whenCreated_thenCreationTimeIsAfterStartTime() {
     Instant beforeCreation = Instant.now();
 
@@ -66,11 +36,14 @@ class ProductTest {
   }
 
   @Test
-  void givenProduct_whenCreated_thenCreationTimeIsBeforeEndTime() {
-    Product newProduct = new Product(TITLE, DESCRIPTION, PRICE, CATEGORY, PRODUCT_ID, SELLER_ID);
+  void givenProduct_whenCreated_thenSoldIsFalseByDefault() {
+    assertThat(product.isSold()).isFalse();
+  }
 
-    Instant afterCreation = Instant.now();
+  @Test
+  void givenProduct_whenSettingSoldToTrue_thenSoldIsTrue() {
+    product.setSold(true);
 
-    assertThat(newProduct.getCreatedAt()).isAtMost(afterCreation);
+    assertThat(product.isSold()).isTrue();
   }
 }

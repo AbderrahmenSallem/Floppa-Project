@@ -1,9 +1,9 @@
 package ca.ulaval.glo2003.api.resources;
 
+import ca.ulaval.glo2003.api.assemblers.SellerAssembler;
+import ca.ulaval.glo2003.api.assemblers.SellerResponseAssembler;
 import ca.ulaval.glo2003.api.requests.CreateSellerRequest;
-import ca.ulaval.glo2003.api.responses.ProductResponse;
 import ca.ulaval.glo2003.api.responses.SellerResponse;
-import ca.ulaval.glo2003.application.assemblers.SellerAssembler;
 import ca.ulaval.glo2003.application.dtos.SellerDto;
 import ca.ulaval.glo2003.application.services.SellerServiceImpl;
 import ca.ulaval.glo2003.entities.Seller;
@@ -45,15 +45,7 @@ public class SellerResource {
   @Path("{sellerId}")
   @Produces(MediaType.APPLICATION_JSON)
   public Response getSeller(@PathParam("sellerId") String sellerId) {
-    Seller seller = sellerService.getSeller(sellerId);
-    SellerResponse response = SellerResponse.from(seller);
-    response.products =
-        sellerService.getProducts(sellerId).stream()
-            .map(
-                product ->
-                    ProductResponse.from(
-                        product, sellerService.getOffersByProductId(product.getId())))
-            .toList();
+    SellerResponse response = new SellerResponseAssembler(sellerService).assemble(sellerId);
     return Response.ok(response).build();
   }
 }

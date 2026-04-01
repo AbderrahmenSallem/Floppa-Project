@@ -3,10 +3,12 @@ package ca.ulaval.glo2003.api.responses;
 import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.Product;
 
+import jakarta.json.bind.annotation.JsonbNillable;
 import jakarta.json.bind.annotation.JsonbPropertyOrder;
 
 import java.util.List;
 
+@JsonbNillable
 @JsonbPropertyOrder({
   "id",
   "createdAt",
@@ -14,6 +16,8 @@ import java.util.List;
   "description",
   "suggestedPrice",
   "category",
+  "saleStatus",
+  "selectedOffer",
   "offers"
 })
 public class ProductResponse {
@@ -23,6 +27,8 @@ public class ProductResponse {
   public String description;
   public double suggestedPrice;
   public String category;
+  public String saleStatus;
+  public SelectedOfferResponse selectedOffer;
   public OfferResponse offers;
 
   public static ProductResponse from(Product product) {
@@ -33,6 +39,7 @@ public class ProductResponse {
     response.description = product.getDescription();
     response.suggestedPrice = product.getPrice();
     response.category = product.getCategory().toString();
+    response.saleStatus = saleStatusFrom(product.isSold());
     return response;
   }
 
@@ -44,7 +51,19 @@ public class ProductResponse {
     response.description = product.getDescription();
     response.suggestedPrice = product.getPrice();
     response.category = product.getCategory().toString();
+    response.saleStatus = saleStatusFrom(product.isSold());
+    if (!product.isSold()) {
+      response.selectedOffer = null;
+    } else {
+      Offer winningOffer = offers.stream().filter(Offer::getWinner).findFirst().orElse(null);
+      response.selectedOffer =
+          winningOffer == null ? null : SelectedOfferResponse.from(winningOffer);
+    }
     response.offers = OfferResponse.from(offers);
     return response;
+  }
+
+  private static String saleStatusFrom(boolean sold) {
+    return sold ? "sold" : "ongoing";
   }
 }

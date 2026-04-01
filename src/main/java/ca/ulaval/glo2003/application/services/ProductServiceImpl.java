@@ -1,18 +1,18 @@
 package ca.ulaval.glo2003.application.services;
 
-import ca.ulaval.glo2003.application.assemblers.ProductAssembler;
+import ca.ulaval.glo2003.api.assemblers.ProductAssembler;
 import ca.ulaval.glo2003.application.dtos.ProductDto;
 import ca.ulaval.glo2003.application.dtos.ProductFilterDto;
 import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
+import ca.ulaval.glo2003.application.validators.ProductValidator;
+import ca.ulaval.glo2003.application.validators.SellerValidator;
 import ca.ulaval.glo2003.entities.Offer;
+import ca.ulaval.glo2003.entities.OfferRepository;
 import ca.ulaval.glo2003.entities.Product;
+import ca.ulaval.glo2003.entities.ProductRepository;
 import ca.ulaval.glo2003.entities.Seller;
-import ca.ulaval.glo2003.entities.exceptions.productExceptions.InvalidProductPriceException;
-import ca.ulaval.glo2003.entities.exceptions.productExceptions.ProductNotFoundException;
-import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
-import ca.ulaval.glo2003.infrastructure.repositories.OfferRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.ProductRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.SellerRepository;
+import ca.ulaval.glo2003.entities.SellerRepository;
+import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotFoundException;
 
 import jakarta.inject.Inject;
 
@@ -20,15 +20,15 @@ import java.util.List;
 
 public class ProductServiceImpl {
 
-  private static final double MIN_PRODUCT_PRICE = 1;
-
   @Inject private ProductRepository repository;
   @Inject private SellerRepository sellerRepository;
   @Inject private OfferRepository offerRepository;
+  @Inject private SellerValidator sellerValidator;
+  @Inject private ProductValidator productValidator;
 
   public Product createProduct(ProductDto dto, String sellerId) {
-    ensureSellerExists(sellerId);
-    ensureValidProductCreationParams(dto);
+    sellerValidator.ensureSellerExists(sellerId);
+    productValidator.ensureValidPrice(dto);
     Product product = ProductAssembler.createProductFromProductDto(dto);
     repository.createProduct(product);
     return product;
@@ -53,22 +53,11 @@ public class ProductServiceImpl {
     return createSummary(product);
   }
 
-  private void ensureValidProductCreationParams(ProductDto dto) {
-    if (dto.price < MIN_PRODUCT_PRICE) {
-      throw new InvalidProductPriceException("Price must be at least " + MIN_PRODUCT_PRICE);
-    }
-  }
-
-  private void ensureSellerExists(String sellerId) {
-    if (!sellerRepository.sellerExists(sellerId)) {
-      throw new SellerNotFoundException("Seller not found");
-    }
-  }
-
   private boolean matchesSeller(Product product, ProductFilterDto filter) {
-    return filter.sellerId == null || filter.sellerId.isBlank()
-        ? true
-        : product.getSellerId().equals(filter.sellerId);
+    if (filter.sellerId == null || filter.sellerId.isBlank()) {
+      return true;
+    }
+    return product.getSellerId().equals(filter.sellerId);
   }
 
   private boolean matchesTitle(Product product, ProductFilterDto filter) {
@@ -79,15 +68,24 @@ public class ProductServiceImpl {
   }
 
   private boolean matchesCategory(Product product, ProductFilterDto filter) {
-    return filter.category == null ? true : product.getCategory().equals(filter.category);
+    if (filter.category == null) {
+      return true;
+    }
+    return product.getCategory().equals(filter.category);
   }
 
   private boolean matchesMinPrice(Product product, ProductFilterDto filter) {
-    return filter.minPrice == null ? true : product.getPrice() >= filter.minPrice;
+    if (filter.minPrice == null) {
+      return true;
+    }
+    return product.getPrice() >= filter.minPrice;
   }
 
   private boolean matchesMaxPrice(Product product, ProductFilterDto filter) {
-    return filter.maxPrice == null ? true : product.getPrice() <= filter.maxPrice;
+    if (filter.maxPrice == null) {
+      return true;
+    }
+    return product.getPrice() <= filter.maxPrice;
   }
 
   private ProductSummaryDto createSummary(Product product) {
@@ -106,6 +104,7 @@ public class ProductServiceImpl {
     summary.offersCount = offers.size();
     summary.avgOfferAmount =
         offers.isEmpty() ? null : offers.stream().mapToDouble(Offer::getAmount).average().orElse(0);
+    summary.sold = product.isSold();
     return summary;
   }
 }

@@ -1,10 +1,7 @@
 package ca.ulaval.glo2003.api.exceptionmappers;
 
 import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
-import ca.ulaval.glo2003.entities.exceptions.offerExceptions.BuyerOfferOnProductAlreadyExistsException;
-import ca.ulaval.glo2003.entities.exceptions.offerExceptions.InvalidMessageLengthException;
-import ca.ulaval.glo2003.entities.exceptions.offerExceptions.InvalidOfferAmountException;
-import ca.ulaval.glo2003.entities.exceptions.offerExceptions.OfferException;
+import ca.ulaval.glo2003.entities.exceptions.offerexceptions.*;
 
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;
@@ -27,6 +24,9 @@ public class OfferExceptionMapper implements ExceptionMapper<OfferException> {
     } else if (ex instanceof BuyerOfferOnProductAlreadyExistsException) {
       errorType = "ALREADY_EXISTS";
       status = Response.Status.CONFLICT;
+    } else if (ex instanceof NoOfferOnProductByBuyerException) {
+      errorType = "NOT_FOUND";
+      status = Response.Status.NOT_FOUND;
     } else {
       errorType = "OFFER_ERROR";
       status = Response.Status.INTERNAL_SERVER_ERROR;

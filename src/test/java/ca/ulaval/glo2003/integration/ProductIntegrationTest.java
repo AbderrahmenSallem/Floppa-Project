@@ -11,12 +11,13 @@ import ca.ulaval.glo2003.api.requests.CreateProductRequest;
 import ca.ulaval.glo2003.api.resources.ProductResource;
 import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
 import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
+import ca.ulaval.glo2003.application.services.OfferServiceImpl;
 import ca.ulaval.glo2003.application.services.ProductServiceImpl;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductCategory;
-import ca.ulaval.glo2003.entities.exceptions.productExceptions.InvalidProductPriceException;
-import ca.ulaval.glo2003.entities.exceptions.productExceptions.ProductNotFoundException;
-import ca.ulaval.glo2003.entities.exceptions.sellerExceptions.SellerNotFoundException;
+import ca.ulaval.glo2003.entities.exceptions.productexceptions.InvalidProductPriceException;
+import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotFoundException;
+import ca.ulaval.glo2003.entities.exceptions.sellerexceptions.SellerNotFoundException;
 
 import jakarta.ws.rs.client.Entity;
 import jakarta.ws.rs.core.Application;
@@ -37,6 +38,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 public class ProductIntegrationTest extends JerseyTest {
 
   private ProductServiceImpl productServiceMock = Mockito.mock(ProductServiceImpl.class);
+  private OfferServiceImpl offerServiceMock = Mockito.mock(OfferServiceImpl.class);
   private final ObjectMapper objectMapper = new ObjectMapper();
 
   @Override
@@ -47,6 +49,7 @@ public class ProductIntegrationTest extends JerseyTest {
               @Override
               protected void configure() {
                 bind(productServiceMock).to(ProductServiceImpl.class);
+                bind(offerServiceMock).to(OfferServiceImpl.class);
               }
             })
         .register(RequestValidationExceptionMapper.class)
@@ -313,6 +316,7 @@ public class ProductIntegrationTest extends JerseyTest {
     dto.sellerName = "John Doe";
     dto.offersCount = 2;
     dto.avgOfferAmount = 36.43;
+    dto.sold = false;
 
     Mockito.when(productServiceMock.getProducts(Mockito.any())).thenReturn(List.of(dto));
 
@@ -332,6 +336,7 @@ public class ProductIntegrationTest extends JerseyTest {
     Map<?, ?> offers = (Map<?, ?>) product.get("offers");
     assertThat(offers.get("count")).isEqualTo(2);
     assertThat(offers.get("avgAmount")).isEqualTo(36.43);
+    assertThat(product.get("saleStatus")).isEqualTo("ongoing");
   }
 
   @Test
@@ -347,6 +352,7 @@ public class ProductIntegrationTest extends JerseyTest {
     dto.sellerName = "John Doe";
     dto.offersCount = 2;
     dto.avgOfferAmount = 36.43;
+    dto.sold = true;
 
     Mockito.when(productServiceMock.getProduct("123")).thenReturn(dto);
 
@@ -363,6 +369,7 @@ public class ProductIntegrationTest extends JerseyTest {
     Map<?, ?> offers = (Map<?, ?>) body.get("offers");
     assertThat(offers.get("count")).isEqualTo(2);
     assertThat(offers.get("avgAmount")).isEqualTo(36.43);
+    assertThat(body.get("saleStatus")).isEqualTo("sold");
   }
 
   @Test
