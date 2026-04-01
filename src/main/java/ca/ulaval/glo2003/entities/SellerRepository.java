@@ -1,6 +1,4 @@
-package ca.ulaval.glo2003.infrastructure.repositories;
-
-import ca.ulaval.glo2003.entities.Seller;
+package ca.ulaval.glo2003.entities;
 
 public interface SellerRepository {
   void createSeller(Seller seller);

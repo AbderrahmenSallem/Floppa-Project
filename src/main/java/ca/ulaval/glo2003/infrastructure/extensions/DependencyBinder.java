@@ -4,7 +4,9 @@ import ca.ulaval.glo2003.application.services.*;
 import ca.ulaval.glo2003.application.validators.OfferValidator;
 import ca.ulaval.glo2003.application.validators.ProductValidator;
 import ca.ulaval.glo2003.application.validators.SellerValidator;
-import ca.ulaval.glo2003.infrastructure.repositories.*;
+import ca.ulaval.glo2003.entities.OfferRepository;
+import ca.ulaval.glo2003.entities.ProductRepository;
+import ca.ulaval.glo2003.entities.SellerRepository;
 import ca.ulaval.glo2003.infrastructure.repositories.inmemory.*;
 import ca.ulaval.glo2003.infrastructure.repositories.mongodb.*;
 

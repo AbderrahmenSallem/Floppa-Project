@@ -1,7 +1,7 @@
 package ca.ulaval.glo2003.infrastructure.repositories.inmemory;
 
 import ca.ulaval.glo2003.entities.Seller;
-import ca.ulaval.glo2003.infrastructure.repositories.SellerRepository;
+import ca.ulaval.glo2003.entities.SellerRepository;
 
 import java.util.HashMap;
 

@@ -2,7 +2,7 @@ package ca.ulaval.glo2003.infrastructure.repositories.mongodb;
 
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductCategory;
-import ca.ulaval.glo2003.infrastructure.repositories.ProductRepository;
+import ca.ulaval.glo2003.entities.ProductRepository;
 import ca.ulaval.glo2003.infrastructure.repositories.mongodb.entities.ProductEntity;
 
 import java.util.List;

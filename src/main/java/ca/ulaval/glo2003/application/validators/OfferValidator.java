@@ -6,8 +6,8 @@ import ca.ulaval.glo2003.entities.exceptions.offerexceptions.BuyerOfferOnProduct
 import ca.ulaval.glo2003.entities.exceptions.offerexceptions.InvalidMessageLengthException;
 import ca.ulaval.glo2003.entities.exceptions.offerexceptions.InvalidOfferAmountException;
 import ca.ulaval.glo2003.entities.exceptions.offerexceptions.NoOfferOnProductByBuyerException;
-import ca.ulaval.glo2003.infrastructure.repositories.OfferRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.ProductRepository;
+import ca.ulaval.glo2003.entities.OfferRepository;
+import ca.ulaval.glo2003.entities.ProductRepository;
 
 import jakarta.inject.Inject;
 

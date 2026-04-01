@@ -4,7 +4,7 @@ import ca.ulaval.glo2003.application.dtos.ProductDto;
 import ca.ulaval.glo2003.entities.exceptions.productexceptions.InvalidProductPriceException;
 import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductAlreadySoldException;
 import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotFoundException;
-import ca.ulaval.glo2003.infrastructure.repositories.ProductRepository;
+import ca.ulaval.glo2003.entities.ProductRepository;
 
 import jakarta.inject.Inject;
 

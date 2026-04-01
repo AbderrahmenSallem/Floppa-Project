@@ -7,9 +7,9 @@ import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.Seller;
 import ca.ulaval.glo2003.entities.exceptions.sellerexceptions.SellerNotFoundException;
 import ca.ulaval.glo2003.entities.factories.SellerFactory;
-import ca.ulaval.glo2003.infrastructure.repositories.OfferRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.ProductRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.SellerRepository;
+import ca.ulaval.glo2003.entities.OfferRepository;
+import ca.ulaval.glo2003.entities.ProductRepository;
+import ca.ulaval.glo2003.entities.SellerRepository;
 
 import jakarta.inject.Inject;
 

@@ -6,8 +6,8 @@ import ca.ulaval.glo2003.application.validators.OfferValidator;
 import ca.ulaval.glo2003.application.validators.ProductValidator;
 import ca.ulaval.glo2003.application.validators.SellerValidator;
 import ca.ulaval.glo2003.entities.Offer;
-import ca.ulaval.glo2003.infrastructure.repositories.OfferRepository;
-import ca.ulaval.glo2003.infrastructure.repositories.ProductRepository;
+import ca.ulaval.glo2003.entities.OfferRepository;
+import ca.ulaval.glo2003.entities.ProductRepository;
 
 import jakarta.inject.Inject;
 

@@ -1,6 +1,4 @@
-package ca.ulaval.glo2003.infrastructure.repositories;
-
-import ca.ulaval.glo2003.entities.Product;
+package ca.ulaval.glo2003.entities;
 
 import java.util.List;
 
