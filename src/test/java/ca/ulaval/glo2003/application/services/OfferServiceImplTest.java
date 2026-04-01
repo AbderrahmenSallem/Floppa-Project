@@ -10,8 +10,11 @@ import ca.ulaval.glo2003.application.validators.OfferValidator;
 import ca.ulaval.glo2003.application.validators.ProductValidator;
 import ca.ulaval.glo2003.application.validators.SellerValidator;
 import ca.ulaval.glo2003.entities.Offer;
+import ca.ulaval.glo2003.entities.OfferRepository;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductCategory;
+import ca.ulaval.glo2003.entities.ProductRepository;
+import ca.ulaval.glo2003.entities.SellerRepository;
 import ca.ulaval.glo2003.entities.exceptions.offerexceptions.BuyerOfferOnProductAlreadyExistsException;
 import ca.ulaval.glo2003.entities.exceptions.offerexceptions.InvalidMessageLengthException;
 import ca.ulaval.glo2003.entities.exceptions.offerexceptions.InvalidOfferAmountException;
@@ -19,9 +22,6 @@ import ca.ulaval.glo2003.entities.exceptions.offerexceptions.NoOfferOnProductByB
 import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductAlreadySoldException;
 import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotFoundException;
 import ca.ulaval.glo2003.entities.exceptions.sellerexceptions.SellerNotFoundException;
-import ca.ulaval.glo2003.entities.OfferRepository;
-import ca.ulaval.glo2003.entities.ProductRepository;
-import ca.ulaval.glo2003.entities.SellerRepository;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

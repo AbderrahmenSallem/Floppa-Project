@@ -7,12 +7,12 @@ import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
 import ca.ulaval.glo2003.application.validators.ProductValidator;
 import ca.ulaval.glo2003.application.validators.SellerValidator;
 import ca.ulaval.glo2003.entities.Offer;
-import ca.ulaval.glo2003.entities.Product;
-import ca.ulaval.glo2003.entities.Seller;
-import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotFoundException;
 import ca.ulaval.glo2003.entities.OfferRepository;
+import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductRepository;
+import ca.ulaval.glo2003.entities.Seller;
 import ca.ulaval.glo2003.entities.SellerRepository;
+import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotFoundException;
 
 import jakarta.inject.Inject;
 

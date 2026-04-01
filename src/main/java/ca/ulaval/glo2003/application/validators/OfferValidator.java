@@ -1,13 +1,13 @@
 package ca.ulaval.glo2003.application.validators;
 
 import ca.ulaval.glo2003.application.dtos.OfferDto;
+import ca.ulaval.glo2003.entities.OfferRepository;
 import ca.ulaval.glo2003.entities.Product;
+import ca.ulaval.glo2003.entities.ProductRepository;
 import ca.ulaval.glo2003.entities.exceptions.offerexceptions.BuyerOfferOnProductAlreadyExistsException;
 import ca.ulaval.glo2003.entities.exceptions.offerexceptions.InvalidMessageLengthException;
 import ca.ulaval.glo2003.entities.exceptions.offerexceptions.InvalidOfferAmountException;
 import ca.ulaval.glo2003.entities.exceptions.offerexceptions.NoOfferOnProductByBuyerException;
-import ca.ulaval.glo2003.entities.OfferRepository;
-import ca.ulaval.glo2003.entities.ProductRepository;
 
 import jakarta.inject.Inject;
 
