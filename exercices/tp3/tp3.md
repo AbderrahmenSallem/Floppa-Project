@@ -31,15 +31,11 @@
 
 ### PR 1: feat: add MongoDB persistence with Morphia #61
 
-![PR 1 - Overview](./images/tp3-pr-1-1.png)
-![PR 1 - Overview](./images/tp3-pr-1-2.png)
-![PR 1 - Overview](./images/tp3-pr-1-3.png)
+![PR 1 - Overview](./images/tp3-pr-1-final.png)
 
-### PR 2: feat: implement selected offer in seller details (GET /sellers/{sellerId}) with tests #60
+### PR 2: feat: add TP3 CD - Dockerfile, PORT env, GitHub Actions deploy, docke… #59
 
-![PR 2 - Overview](./images/tp3-pr-2-1.png)
-![PR 2 - Overview](./images/tp3-pr-2-2.png)
-![PR 2 - Overview](./images/tp3-pr-2-3.png)
+![PR 2 - Overview](./images/tp3-pr-2-final.png)
 
 ### PR 3: feat: Implémentation - POST /products/{productId}/sell #57
 
@@ -145,35 +141,166 @@ Que pouvez-vous faire pour améliorer l'état de vos tests? Donnez au moins 3 so
 
 ### Diagramme révisé (TP3):
 
-![Diagramme d’architecture TP3](./images/.png)
+![Diagramme d’architecture TP3](./images/tp3-diagClass.png)
 
 **Outils utilisés :**
 
 ### Choix d'architecture :
 
-### Décscription des rôles de classes principales:
+### Description des rôles des classes principales
+### Couche API
+#### HealthResource
+**Rôle :** Vérifier l’état de santé du service.
 
-#### :
+**Responsabilités :**
 
-**Rôle:**
+- **reçoit** GET /health.
+- **retourne** un `HealthResponse` indiquant l’état du système.
+### SellerResource
+- **Rôle** : Ressource REST pour la gestion des vendeurs.
 
-**Responsabilités principales :**
+- **Responsabilités** :
 
-#### :
+- **reçoit** POST /sellers (`CreateSellerRequest`) et GET /sellers/{sellerId}.
+- **utilise** `SellerAssembler` pour convertir la requête en `SellerDto`.
+- **utilise** `SellerServiceImpl` pour créer / récupérer un vendeur.
+- **retourne** un `SellerResponse` (incluant les informations utiles sur les produits du vendeur).
+#### ProductResource
+- **Rôle** : Ressource REST pour la gestion des produits.
 
-**Rôle:**
+**Responsabilités :**
 
-##### :
+- **reçoit** POST /products (header X-Seller-Id, body `CreateProductRequest`).
+- **reçoit** GET /products (filtrage) et GET /products/{productId} (détail).
+- **utilise** `ProductAssembler` pour produire un `ProductDto`.
+- **utilise** `ProductServiceImpl` pour créer / filtrer / obtenir les produits.
+- **retourne** les réponses API liées aux produits (`ProductResponse`, `ProductsResponse`, `ProductWithDetailsResponse` selon le cas).
+#### OfferResource
+- **Rôle** : Ressource REST pour la création et la gestion d’offres.
 
-**Responsabilités principales :**
+**Responsabilités :**
 
-#### :
+- **reçoit** POST /products/{productId}/offers (`CreateOfferRequest`, header acheteur).
+- **reçoit** les requêtes de sélection/acceptation d’offre (`AcceptOfferRequest`) selon les endpoints du projet.
+- **utilise** `OfferAssembler` pour construire un OfferDto.
+- **utilise** `OfferServiceImpl` pour appliquer les règles métier.
+- **retourne** les réponses liées aux offres (`OfferResponse`, etc.).
+#### Mappers d’exceptions
+(`ProductExceptionMapper`, `SellerExceptionMapper`, `OfferExceptionMapper`, mappers de requêtes) **Rôle :** Adapter les exceptions métier au protocole HTTP.
 
-#### :
+**Responsabilités :**
+- **capturent** les exceptions du domaine/application.
+- **retournent** un ApiErrorResponse avec un code HTTP cohérent (400, 404, 409, 500, etc.).
+### Couche Application
+#### SellerServiceImpl
+**Rôle :** Service métier pour la gestion des vendeurs et de leurs informations liées.
 
-**Rôles :**
+**Responsabilités :**
 
-**Responsabilités principales :**
+- **crée** les entités Seller depuis `SellerDto` (via `SellerFactory`).
+- **valide** les contraintes de création.
+- **utilise** `SellerRepository` pour persister / récupérer les vendeurs.
+- **utilise** `ProductRepository` et `OfferRepository` pour les informations associées utiles au vendeur.
+#### ProductServiceImpl
+**Rôle :** Service métier pour la gestion et le filtrage des produits.
+
+**Responsabilités :**
+
+- **crée** les entités Product à partir de ProductDto (via `ProductFactory`).
+- **valide** les règles de création (prix minimal, cohérence des données).
+- **utilise** `SellerRepository` pour vérifier le vendeur.
+- **utilise** `ProductRepository` pour persister / récupérer les produits.
+- **utilise** `OfferRepository` pour enrichir les informations liées aux offres (ex. stats).
+#### OfferServiceImpl
+**Rôle :** Service métier pour la création et l’acceptation d’offres.
+
+**Responsabilités :**
+
+- **valide** les règles d’offre (montant minimal, contraintes de message, unicité par contexte métier, etc.).
+- **utilise** ProductRepository pour retrouver le produit ciblé.
+- **utilise** SellerRepository pour vérifier la cohérence métier côté vendeur.
+- **utilise** OfferRepository pour persister et consulter les offres.
+- **crée/manipule** les entités Offer via `OfferFactory`.
+- **Assemblers** applicatifs/API
+- (`SellerAssembler`, `ProductAssembler`, `OfferAssembler`) **Rôle :** Mapper entre structures API et DTOs métier.
+**Responsabilités :**
+
+- **CreateSellerRequest** -> `SellerDto`
+- **CreateProductRequest** (+ sellerId) -> `ProductDto`
+- **CreateOfferRequest** -> `OfferDto`
+- **centraliser** le mapping et éviter de coupler les services aux objets HTTP.
+### Couche Entities (Domaine)
+#### Seller
+**Rôle :** Représente un vendeur dans le domaine.
+
+**Responsabilités :**
+
+- **porte** les données métier du vendeur.
+- **participe** aux relations métier avec ses produits.
+#### Product
+**Rôle :** Représente un produit mis en vente.
+
+**Responsabilités :**
+
+- **porte** les champs métier (titre, description, prix, vendeur, date, etc.).
+- **a** une `ProductCategory`.
+- **peut être lié** à plusieurs offres.
+#### Offer
+**Rôle :** Représente une offre faite sur un produit.
+
+**Responsabilités :**
+
+- **porte** les informations de l’offre (montant, message, acheteur, référence produit).
+- **est** manipulée par `OfferServiceImpl` et utilisée pour les vues/statistiques produit.
+#### ProductCategory
+**Rôle :** Enumération des catégories métier de produit.
+
+#### Factories
+- (`SellerFactory`, `ProductFactory`, `OfferFactory`) **Rôle :** Encapsuler la création des entités du domaine.
+
+**Responsabilités :**
+
+- **centraliser** la construction des objets métier.
+- **homogénéiser** l’initialisation (id, date, structure par défaut).
+### Couche Infrastructure
+#### Interfaces de repository
+- `SellerRepository`
+- `ProductRepository`
+- `OfferRepository`
+**Rôle :** Définir les contrats d’accès aux données, indépendamment du stockage.
+
+#### Implémentations locales (in-memory)
+- `SellerRepositoryLocal`
+- `ProductRepositoryLocal`
+- `OfferRepositoryLocal`
+**Rôle :** Implémenter les contrats repository pour un stockage en mémoire (tests / exécution locale).
+
+#### Implémentations Mongo (si présentes dans ton scope de diagramme)
+- `SellerRepositoryMongo`
+- `ProductRepositoryMongo`
+- `OfferRepositoryMongo`
+**Rôle :** Implémenter les mêmes contrats pour la persistance MongoDB.
+
+#### DependencyBinder
+**Rôle :** Configurer l’injection de dépendances entre interfaces et implémentations concrètes.
+
+### Explication des choix d’architecture
+**Architecture en couches**
+
+**Le projet suit une architecture claire en 4 couches :**
+
+- API : exposition HTTP et contrats d’échange.
+- Application : orchestration des cas d’usage métier.
+- Entities : cœur métier et invariants.
+- Infrastructure : persistance et détails techniques.
+- Ce découpage améliore :
+
+- la lisibilité (responsabilités séparées),
+- la testabilité (tests unitaires des services/domaines),
+- la maintenabilité (remplacement d’implémentations repository sans toucher la logique métier).
+- Dépendances et couplage
+- Les services applicatifs dépendent de plusieurs repositories (`SellerRepository`, `ProductRepository`, `OfferRepository`) pour exécuter des cas d’usage transverses (seller/product/offer).
+- C’est acceptable pour ce TP, mais cela peut augmenter le couplage inter-agrégats à long terme.
 
 ## Stories
 
