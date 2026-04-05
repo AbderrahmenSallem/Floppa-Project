@@ -11,6 +11,7 @@ import ca.ulaval.glo2003.api.requests.AcceptOfferRequest;
 import ca.ulaval.glo2003.api.requests.CreateOfferRequest;
 import ca.ulaval.glo2003.api.resources.ProductResource;
 import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
+import ca.ulaval.glo2003.application.services.FavoriteServiceImpl;
 import ca.ulaval.glo2003.application.services.OfferServiceImpl;
 import ca.ulaval.glo2003.application.services.ProductServiceImpl;
 import ca.ulaval.glo2003.entities.Offer;
@@ -38,6 +39,7 @@ public class OfferIntegrationTest extends JerseyTest {
 
   private ProductServiceImpl productServiceMock = Mockito.mock(ProductServiceImpl.class);
   private OfferServiceImpl offerServiceMock = Mockito.mock(OfferServiceImpl.class);
+  private FavoriteServiceImpl favoriteServiceMock = Mockito.mock(FavoriteServiceImpl.class);
 
   @Override
   protected Application configure() {
@@ -48,6 +50,7 @@ public class OfferIntegrationTest extends JerseyTest {
               protected void configure() {
                 bind(productServiceMock).to(ProductServiceImpl.class);
                 bind(offerServiceMock).to(OfferServiceImpl.class);
+                bind(favoriteServiceMock).to(FavoriteServiceImpl.class);
               }
             })
         .register(RequestValidationExceptionMapper.class)
