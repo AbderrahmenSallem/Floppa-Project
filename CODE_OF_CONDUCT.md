@@ -1,4 +1,4 @@
-# Code of Conduct — floppa_project (Team 22)
+# Code of Conduct — floppa_project 
 
 ## Our Pledge
 
