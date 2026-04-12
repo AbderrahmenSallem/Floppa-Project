@@ -203,34 +203,125 @@ Oui, absolument. L’IA est un outil puissant, mais elle ne remplace pas le juge
 
 # Description des stories ajoutées :
 
-# 
+# Ajouter un produit aux favoris
 
-
+Permet à un acheteur de gérer sa liste de produits favoris et de la consulter. L'acheteur est identifié via le header `X-Buyer-Username`, cohérent avec l'identification utilisée pour les offres.
 
 ## Critères de succès
 
+- Un acheteur peut ajouter un produit à ses favoris
+- Un acheteur peut retirer un produit de ses favoris
+- Un acheteur peut consulter la liste complète de ses produits favoris
+- Ajouter un produit déjà en favoris retourne une erreur `409`
+- Retirer un produit absent des favoris retourne une erreur `404`
+- Retourne `404` si le produit n'existe pas
 
 ## Spécifications
 
-### Requête
+### Route 1 — Ajouter aux favoris
 
 **Path**
 
+    POST /products/{productId}/favorites
 
 **Headers**
 
+| Header | Requis | Description |
+|--------|--------|-------------|
+| `X-Buyer-Username` | Oui | Nom d'utilisateur de l'acheteur |
 
+**Réponses**
 
-### Réponses
+`201 Created` — produit ajouté aux favoris *(aucun corps)*
 
+`404 Not Found` — produit introuvable
 
+    { "error": "NOT_FOUND", "description": "..." }
+
+`409 Conflict` — produit déjà dans les favoris
+
+    { "error": "ALREADY_EXISTS", "description": "..." }
 
 ---
 
-# 
+### Route 2 — Retirer des favoris
+
+**Path**
+
+    DELETE /products/{productId}/favorites
+
+**Headers**
+
+| Header | Requis | Description |
+|--------|--------|-------------|
+| `X-Buyer-Username` | Oui | Nom d'utilisateur de l'acheteur |
+
+**Réponses**
+
+`204 No Content` — produit retiré des favoris *(aucun corps)*
+
+`404 Not Found` — produit introuvable ou absent des favoris
+
+    { "error": "NOT_FOUND", "description": "..." }
+
+---
+
+### Route 3 — Consulter les favoris
+
+**Path**
+
+    GET /buyers/{username}/favorites
+
+**Headers**
+
+*(aucun header requis)*
+
+**Réponses**
+
+`200 OK`
+
+    {
+      "products": [
+        {
+          "id": "abc123",
+          "createdAt": "2026-04-12T10:00:00Z",
+          "title": "Laptop gaming",
+          "description": "Très bon état...",
+          "suggestedPrice": 850.00,
+          "category": "electronics",
+          "saleStatus": "ongoing",
+          "seller": {
+            "id": "seller-xyz",
+            "name": "Jean Tremblay"
+          },
+          "offers": {
+            "count": 3,
+            "avgAmount": 900.00
+          }
+        }
+      ]
+    }
+
+| Champ | Type | Description |
+|-------|------|-------------|
+| `products` | `array` | Liste des produits en favoris (vide si aucun) |
+| `products[].saleStatus` | `string` | `ongoing` ou `sold` |
+| `products[].offers.count` | `number` | Nombre d'offres reçues |
+| `products[].offers.avgAmount` | `number` | Montant moyen des offres (`null` si aucune offre) |
+
+
+---
+# Historique des offres reçues par produit
+
+Permet au vendeur de consulter toutes les offres soumises sur l'un de ses produits, avec leur statut (en attente ou gagnante). Cela donne de la visibilité au vendeur sur l'intérêt porté à ses produits.
 
 ## Critères de succès
 
+- La route retourne la liste complète des offres pour un produit donné
+- Seul le vendeur propriétaire du produit peut consulter cet historique
+- Chaque offre indique si elle est en attente (`pending`) ou gagnante (`winner`)
+- Retourne `404` si le produit n'existe pas
+- Retourne `403` si le vendeur n'est pas propriétaire du produit
 
 ## Spécifications
 
@@ -238,11 +329,51 @@ Oui, absolument. L’IA est un outil puissant, mais elle ne remplace pas le juge
 
 **Path**
 
+    GET /products/{productId}/offers/history
 
 **Headers**
 
-
+| Header | Requis | Description |
+|--------|--------|-------------|
+| `X-Seller-Id` | Oui | Identifiant du vendeur — doit correspondre au vendeur du produit |
 
 ### Réponses
 
+**200 OK**
 
+    {
+      "productId": "abc123",
+      "offers": [
+        {
+          "buyer": "johndoe",
+          "amount": 120.00,
+          "message": "Je suis très intéressé par ce produit...",
+          "createdAt": "2026-04-12T10:00:00Z",
+          "status": "pending"
+        },
+        {
+          "buyer": "janedoe",
+          "amount": 135.00,
+          "message": "Je peux venir chercher le produit dès aujourd'hui...",
+          "createdAt": "2026-04-12T11:00:00Z",
+          "status": "winner"
+        }
+      ]
+    }
+
+| Champ | Type | Description |
+|-------|------|-------------|
+| `productId` | `string` | Identifiant du produit |
+| `offers[].buyer` | `string` | Nom d'utilisateur de l'acheteur |
+| `offers[].amount` | `number` | Montant de l'offre |
+| `offers[].message` | `string` | Message accompagnant l'offre |
+| `offers[].createdAt` | `string` | Date de soumission de l'offre (ISO 8601) |
+| `offers[].status` | `string` | `pending` ou `winner` |
+
+**404 Not Found** — produit introuvable
+
+    { "error": "NOT_FOUND", "description": "Product with id abc123 does not exist" }
+
+**403 Forbidden** — vendeur non propriétaire du produit
+
+    { "error": "NOT_PERMITTED", "description": "Seller with id xyz does not own product with id abc123" }
