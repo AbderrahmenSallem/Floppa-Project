@@ -1,6 +1,7 @@
 package ca.ulaval.glo2003.application.services;
 
 import ca.ulaval.glo2003.api.assemblers.ProductAssembler;
+import ca.ulaval.glo2003.application.dtos.OfferHistoryItemDto;
 import ca.ulaval.glo2003.application.dtos.ProductDto;
 import ca.ulaval.glo2003.application.dtos.ProductFilterDto;
 import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
@@ -86,6 +87,25 @@ public class ProductServiceImpl {
       return true;
     }
     return product.getPrice() <= filter.maxPrice;
+  }
+
+  public List<OfferHistoryItemDto> getOfferHistory(String sellerId, String productId) {
+    productValidator.ensureProductExists(productId);
+    sellerValidator.ensureSellerExists(sellerId);
+    productValidator.ensureSellerOwnsProduct(sellerId, productId);
+    List<Offer> offers = offerRepository.getOffersByProductId(productId);
+    return offers.stream()
+        .map(
+            offer -> {
+              OfferHistoryItemDto dto = new OfferHistoryItemDto();
+              dto.buyer = offer.getBuyer();
+              dto.amount = offer.getAmount();
+              dto.message = offer.getMessage();
+              dto.createdAt = offer.getCreatedAt().toString();
+              dto.status = offer.getWinner() ? "winner" : "pending";
+              return dto;
+            })
+        .toList();
   }
 
   private ProductSummaryDto createSummary(Product product) {

@@ -5,6 +5,7 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+import ca.ulaval.glo2003.application.dtos.OfferHistoryItemDto;
 import ca.ulaval.glo2003.application.dtos.ProductDto;
 import ca.ulaval.glo2003.application.dtos.ProductFilterDto;
 import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
@@ -19,6 +20,7 @@ import ca.ulaval.glo2003.entities.Seller;
 import ca.ulaval.glo2003.entities.SellerRepository;
 import ca.ulaval.glo2003.entities.exceptions.productexceptions.InvalidProductPriceException;
 import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotFoundException;
+import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotOwnedBySellerException;
 import ca.ulaval.glo2003.entities.exceptions.sellerexceptions.SellerNotFoundException;
 
 import org.junit.jupiter.api.Test;
@@ -245,5 +247,80 @@ public class ProductServiceImplTest {
 
     assertThatThrownBy(() -> service.getProduct("missing"))
         .isInstanceOf(ProductNotFoundException.class);
+  }
+
+  @Test
+  void givenProductWithOffers_whenGettingOfferHistory_thenReturnsAllOffers() {
+    Offer offer1 = new Offer("product-123", "buyer1", "msg", 20.0);
+    Offer offer2 = new Offer("product-123", "buyer2", "msg", 40.0);
+    when(offerRepository.getOffersByProductId("product-123"))
+        .thenReturn(java.util.List.of(offer1, offer2));
+
+    java.util.List<OfferHistoryItemDto> result =
+        service.getOfferHistory("seller-123", "product-123");
+
+    assertThat(result).hasSize(2);
+  }
+
+  @Test
+  void givenProductWithNoOffers_whenGettingOfferHistory_thenReturnsEmptyList() {
+    when(offerRepository.getOffersByProductId("product-123")).thenReturn(java.util.List.of());
+
+    java.util.List<OfferHistoryItemDto> result =
+        service.getOfferHistory("seller-123", "product-123");
+
+    assertThat(result).isEmpty();
+  }
+
+  @Test
+  void givenWinnerOffer_whenGettingOfferHistory_thenStatusIsWinner() {
+    Offer offer = new Offer("product-123", "buyer1", "msg", 20.0);
+    offer.setWinner(true);
+    when(offerRepository.getOffersByProductId("product-123")).thenReturn(java.util.List.of(offer));
+
+    java.util.List<OfferHistoryItemDto> result =
+        service.getOfferHistory("seller-123", "product-123");
+
+    assertThat(result.get(0).status).isEqualTo("winner");
+  }
+
+  @Test
+  void givenPendingOffer_whenGettingOfferHistory_thenStatusIsPending() {
+    Offer offer = new Offer("product-123", "buyer1", "msg", 20.0);
+    when(offerRepository.getOffersByProductId("product-123")).thenReturn(java.util.List.of(offer));
+
+    java.util.List<OfferHistoryItemDto> result =
+        service.getOfferHistory("seller-123", "product-123");
+
+    assertThat(result.get(0).status).isEqualTo("pending");
+  }
+
+  @Test
+  void givenNonExistingProduct_whenGettingOfferHistory_thenThrowsProductNotFoundException() {
+    doThrow(new ProductNotFoundException(""))
+        .when(productValidator)
+        .ensureProductExists("product-123");
+
+    assertThatThrownBy(() -> service.getOfferHistory("seller-123", "product-123"))
+        .isInstanceOf(ProductNotFoundException.class);
+  }
+
+  @Test
+  void givenNonExistingSeller_whenGettingOfferHistory_thenThrowsSellerNotFoundException() {
+    doThrow(new SellerNotFoundException("")).when(sellerValidator).ensureSellerExists("seller-123");
+
+    assertThatThrownBy(() -> service.getOfferHistory("seller-123", "product-123"))
+        .isInstanceOf(SellerNotFoundException.class);
+  }
+
+  @Test
+  void
+      givenSellerDoesNotOwnProduct_whenGettingOfferHistory_thenThrowsProductNotOwnedBySellerException() {
+    doThrow(new ProductNotOwnedBySellerException(""))
+        .when(productValidator)
+        .ensureSellerOwnsProduct("seller-123", "product-123");
+
+    assertThatThrownBy(() -> service.getOfferHistory("seller-123", "product-123"))
+        .isInstanceOf(ProductNotOwnedBySellerException.class);
   }
 }

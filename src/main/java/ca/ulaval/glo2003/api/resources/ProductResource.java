@@ -6,9 +6,11 @@ import ca.ulaval.glo2003.api.mappers.ProductFilterMapper;
 import ca.ulaval.glo2003.api.requests.AcceptOfferRequest;
 import ca.ulaval.glo2003.api.requests.CreateOfferRequest;
 import ca.ulaval.glo2003.api.requests.CreateProductRequest;
+import ca.ulaval.glo2003.api.responses.OffersHistoryResponse;
 import ca.ulaval.glo2003.api.responses.ProductWithDetailsResponse;
 import ca.ulaval.glo2003.api.responses.ProductsResponse;
 import ca.ulaval.glo2003.application.dtos.OfferDto;
+import ca.ulaval.glo2003.application.dtos.OfferHistoryItemDto;
 import ca.ulaval.glo2003.application.dtos.ProductDto;
 import ca.ulaval.glo2003.application.dtos.ProductFilterDto;
 import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
@@ -92,6 +94,17 @@ public class ProductResource {
         OfferAssembler.createOfferDtoFromCreateOfferRequest(createOfferRequest, buyer, productId);
     offerService.createOffer(offerDto);
     return Response.status(Response.Status.CREATED).build();
+  }
+
+  @GET
+  @Path("{productId}/offers/history")
+  @Produces(MediaType.APPLICATION_JSON)
+  public Response getOfferHistory(
+      @PathParam("productId") String productId, @HeaderParam(SELLER_HEADER_KEY) String sellerId) {
+    java.util.List<OfferHistoryItemDto> history =
+        productService.getOfferHistory(sellerId, productId);
+    OffersHistoryResponse response = OffersHistoryResponse.from(productId, history);
+    return Response.ok(response).build();
   }
 
   @POST
