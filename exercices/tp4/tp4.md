@@ -6,46 +6,52 @@ Nous suivons une méthodologie agile stricte avec :
 - **Branches dédiées** : 
 - **TDD partiel** : Les tests unitaires sont écrits avant ou pendant l'implémentation
 
-## Github Project
+## Github Project: Tableau Kanban
+
+![Github Project](./images/tp4-project.png)
 
 
 
 ## Milestone
 
- 
+ ![Milestone TP4](./images/tp4-milestone.png)
 
 ## Issues (3 minimum)
 
-### Issue 1: 
+### Issue 1: Open Source — Préparation du projet et mise en place des pratiques #73
 
-![Issue 1](../)
 
-### Issue 2: 
+![Issue 1](./images/tp4-issue-1.png)
 
-![Issue 2](../)
+### Issue 2: Implémentation des stories et consolidation des tests #72
 
-### Issue 3: Checker la  divisi
+![Issue 2](./images/tp4-issue-2.png)
 
-![Issue 3](../)
+### Issue 3: Sécurité — Analyse des vulnérabilités et pratiques sécurisées #80
+
+![Issue 3](./images/tp4-issue-3.png)
 
 ## Pull Requests (3 minimum)
 
-### PR 1: 
+### PR 1: Ajout de l’historique des offres reçues par produit #84
 
-![PR 1 - Overview](../)
-![PR 1 - Overview](../)
+![PR 1 - Overview](./images/tp4-pr-1.png)
 
-### PR 2: 
+### PR 2: Ajout de la gestion des produits favoris pour les acheteurs #83
 
-![PR 2 - Overview](../)
-![PR 2 - Overview](../)
+![PR 2 - Overview](./images/tp4-pr-2.png)
 
-### PR 3: 
+### PR 3: Refactor architecture layers for TP4 #82
 
-![PR 3 - Overview](../)
-![PR 3 - Overview](../)
+![PR 3 - Overview](./images/tp4-pr-3.png)
 
 ## Arbre de commits
+
+![Arbre de commits](./images/tp4-git-graph-1.png)
+![Arbre de commits](./images/tp4-git-graph-2.png)
+![Arbre de commits](./images/tp4-git-graph-3.png)
+![Arbre de commits](./images/tp4-git-graph-4.png)
+![Arbre de commits](./images/tp4-git-graph-5.png)
 
 **Convention utilisée** :  
 `feat:`, `fix:`, `docs:`, `style:`, `refactor:`
@@ -151,7 +157,7 @@ Oui, absolument. L’IA est un outil puissant, mais elle ne remplace pas le juge
 ## Requis architecturaux
 
 ### Diagramme
-![Diagramme d’architecture TP4](../img/Diagramme_architecture.tp4.png)
+![Diagramme d’architecture TP4](./img/Diagramme_architecture.tp4.png)
 
 ### Décrire les rôles de classes principales :
 
@@ -159,7 +165,7 @@ Oui, absolument. L’IA est un outil puissant, mais elle ne remplace pas le juge
 
 
 ## Outils de métrique:
-![Diagramme d’architecture TP4](../img/outils_metriques1.tp4.png)
+![Diagramme d’architecture TP4](./img/outils_metriques1.tp4.png)
 
 
 # Sécurité Logicielle
