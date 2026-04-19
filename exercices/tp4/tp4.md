@@ -56,14 +56,24 @@ Nous suivons une méthodologie agile stricte avec :
 1) Décrivez **deux problématiques** liées à votre processus et proposez **deux plans distincts par problématique** pour les résoudre. Soyez
 constructifs dans vos critiques et évitez d'attribuer la faute à une personne ou un groupe en particulier.
 
-### Problématique 1 : 
+### Problématique 1 : Difficulté à garder les branches synchronisées
+
+Pendant le projet, il nous est arrivé de travailler sur des branches qui n’étaient pas toujours à jour avec la branche principale de développement. Quand plusieurs personnes modifiaient des fichiers similaires, cela créait parfois des conflits ou des différences entre le code local et le code sur GitHub. Cela nous a fait perdre du temps, surtout lorsqu’il fallait refaire ou déplacer des changements pour les remettre sur une branche propre.
+
 **Plan de résolution proposé :**  
+Pour éviter ce problème, nous pourrions prendre l’habitude de faire des mises à jour plus régulières de nos branches avec la branche de développement. Avant de commencer une tâche ou avant d’ouvrir une PR, il faudrait vérifier l’état de la branche avec `git status`, récupérer les changements récents et lancer les tests. Nous pourrions aussi garder les branches plus petites et les merger plus rapidement pour éviter qu’elles restent ouvertes trop longtemps.
+  
 
 ---
 
-### Problématique 2 : 
+### Problématique 2 : Validation locale pas toujours faite au bon moment
+
+Pendant le projet, il nous est arrivé de pousser ou de préparer une PR avant d’avoir complètement validé les changements localement. Parfois, des erreurs de formatage, des tests qui échouaient ou des problèmes d’imports apparaissaient seulement après coup. Cela ralentissait le travail, parce qu’il fallait revenir corriger des détails qui auraient pu être détectés plus tôt.
 
 **Plan de résolution proposé :**  
+Pour résoudre ce problème, nous appliquerions une règle plus stricte avant chaque commit ou PR : lancer au minimum `mvn spotless:check` et `mvn test`, et utiliser `mvn spotless:apply` si le formatage n’est pas conforme. Cela permettrait de détecter les erreurs plus tôt et de garder des PR plus propres dès le départ.
+
+ 
 
 
 2) Décrivez la démarche que vous avez entreprise pour intégrer de nouveaux outils technologiques. Quelles étaient les étapes du processus? 
@@ -71,25 +81,42 @@ Comment avez-vous réagi aux différents bogues? Avez-vous exploré ces outils �
 
 **Étapes du processus :**
 
+Pour intégrer de nouveaux outils ou de nouvelles pratiques, nous avons généralement commencé par analyser ce qui existait déjà dans le projet, les workflows GitHub Actions. Ensuite, nous avons ajouté la configuration nécessaire, puis nous avons testé localement avec Maven. Par exemple, nous avons utilisé des commandes comme `mvn test`, `mvn spotless:check` et `mvn spotless:apply` pour vérifier que les changements respectaient les règles du projet. Une fois que tout fonctionnait localement, les changements pouvaient être poussés sur GitHub pour être validés par la CI.
+
 
 **Réaction face aux bogues :**
 
+Quand un bogue ou une erreur apparaissait, nous avons essayé de partir du message d’erreur pour détecter le problème , on vérifie l’état du dépôt, les fichiers touchés et les tests concernés. Ensuite, nous corrigions le problème de façon ciblée et nous relancions les commandes Maven pour confirmer que la correction fonctionnait.
 
-**Leçons apprises :**
+
+
+**Leçons apprises :****Leçons apprises :**
+
+Nous avons appris qu’il est important de valider souvent son travail, même pour des changements qui semblent simples. Un petit refactor ou un changement d’import peut avoir des effets sur plusieurs tests. Nous avons aussi appris que les outils comme Maven, Spotless et la CI sont utiles pour détecter rapidement les erreurs, mais qu’ils doivent être utilisés régulièrement pour être vraiment efficaces.
+
 
 
 3) Quels sont les **bons coups** de votre équipe? De quelles réalisations êtes-vous fiers? Nommez-en **trois**.
-- ** ** 
-- ** **
-- ** **
+
+- **Amélioration de la couverture de tests :** nous avons ajouté et consolidé plusieurs tests, ce qui nous a permis de détecter plus rapidement les régressions et de valider les fonctionnalités importantes.
+
+- **Architecture plus claire :** nous avons porté attention à la séparation entre l’API, la logique applicative, le domaine et la persistance. Cela rend le projet plus facile à comprendre et à maintenir.
+
+- **Meilleure organisation du travail :** nous avons utilisé des issues, des branches, des PR et des reviews pour mieux suivre l’avancement et garder une trace des décisions prises pendant le projet.
+
 
 4) Quel **conseil** donneriez-vous aux prochains étudiants qui devront réaliser ce projet?
 
+Nous leur conseillerions de ne pas attendre la fin pour organiser le dépôt et remplir la documentation. Le projet demande beaucoup de traces GitHub, de tests et de justification. C’est beaucoup plus simple de les faire au fur et à mesure plutôt que d’essayer de tout reconstruire à la fin. Nous leur conseillerions aussi de garder les branches petites et de lancer les tests avant chaque PR.
+
+
 5) Quels apprentissages, astuces ou techniques acquis lors de ce projet pensez-vous pouvoir réutiliser plus tard? 
 Décrivez-en **au moins deux**. Il peut s'agir d'apprentissages techniques, pratiques, liés au travail
-- ** :**  
 
-- ** :**  
+- **Utilisation de Maven et des outils de validation :** nous avons appris à utiliser Maven pour lancer les tests, vérifier le formatage et valider le projet avant de pousser du code. C’est une habitude qu’on pourra réutiliser dans d’autres projets Java.
+
+- **Travail avec branches et PR :** nous avons mieux compris l’importance de faire des branches dédiées, d’écrire des commits clairs et de passer par des PR pour obtenir une review. Cela rend le travail d’équipe plus organisé et réduit les risques d’intégrer du code non validé.
+ 
 
 
 ### Outils d'intelligence artificielle
