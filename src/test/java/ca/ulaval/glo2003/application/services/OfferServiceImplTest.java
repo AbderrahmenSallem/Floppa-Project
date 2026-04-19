@@ -11,8 +11,6 @@ import ca.ulaval.glo2003.application.validators.ProductValidator;
 import ca.ulaval.glo2003.application.validators.SellerValidator;
 import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.OfferRepository;
-import ca.ulaval.glo2003.entities.Product;
-import ca.ulaval.glo2003.entities.ProductCategory;
 import ca.ulaval.glo2003.entities.ProductRepository;
 import ca.ulaval.glo2003.entities.SellerRepository;
 import ca.ulaval.glo2003.entities.exceptions.offerexceptions.BuyerOfferOnProductAlreadyExistsException;
@@ -223,10 +221,5 @@ public class OfferServiceImplTest {
     dto.message = "I can pay today and pick this product up immediately after your confirmation.";
     dto.amount = 150.0;
     return dto;
-  }
-
-  private Product existingProduct() {
-    return new Product(
-        "Laptop", "Gaming laptop", 100.0, ProductCategory.ELECTRONICS, "product-123", "seller-123");
   }
 }

@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import dev.morphia.Datastore;
 import dev.morphia.query.Query;
 
+@SuppressWarnings("unchecked")
 class SellerRepositoryMongoTest {
 
   private Datastore datastore;

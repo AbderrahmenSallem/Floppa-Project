@@ -40,7 +40,6 @@ class OfferValidatorTest {
   @InjectMocks private OfferValidator offerValidator;
 
   private OfferDto offerDto;
-  private Product mockProduct;
 
   @BeforeEach
   void setUp() {

@@ -14,6 +14,7 @@ import java.util.List;
 import dev.morphia.Datastore;
 import dev.morphia.query.Query;
 
+@SuppressWarnings("unchecked")
 class OfferRepositoryMongoTest {
 
   private Datastore datastore;
@@ -60,5 +61,35 @@ class OfferRepositoryMongoTest {
     List<Offer> result = repository.getOffersByProductId("p");
 
     assertThat(result).hasSize(1);
+  }
+
+  @Test
+  void givenWinnerOfferEntityInDatastore_whenGettingOffersByProductId_thenWinnerFieldIsMapped() {
+    Query<OfferEntity> query = mock(Query.class);
+
+    OfferEntity entity = new OfferEntity("id", "msg", 10, "p", "b", null, true);
+
+    when(datastore.find(OfferEntity.class)).thenReturn(query);
+    when(query.filter(any())).thenReturn(query);
+    when(query.stream()).thenReturn(List.of(entity).stream());
+
+    List<Offer> result = repository.getOffersByProductId("p");
+
+    assertThat(result.get(0).getWinner()).isTrue();
+  }
+
+  @Test
+  void givenPendingOfferEntityInDatastore_whenGettingOffersByProductId_thenWinnerFieldIsFalse() {
+    Query<OfferEntity> query = mock(Query.class);
+
+    OfferEntity entity = new OfferEntity("id", "msg", 10, "p", "b", null, false);
+
+    when(datastore.find(OfferEntity.class)).thenReturn(query);
+    when(query.filter(any())).thenReturn(query);
+    when(query.stream()).thenReturn(List.of(entity).stream());
+
+    List<Offer> result = repository.getOffersByProductId("p");
+
+    assertThat(result.get(0).getWinner()).isFalse();
   }
 }

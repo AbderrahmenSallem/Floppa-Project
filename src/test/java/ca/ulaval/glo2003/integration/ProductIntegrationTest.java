@@ -10,6 +10,7 @@ import ca.ulaval.glo2003.api.exceptionmappers.requests.RequestValidationExceptio
 import ca.ulaval.glo2003.api.requests.CreateProductRequest;
 import ca.ulaval.glo2003.api.resources.ProductResource;
 import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
+import ca.ulaval.glo2003.application.dtos.OfferHistoryItemDto;
 import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
 import ca.ulaval.glo2003.application.services.OfferServiceImpl;
 import ca.ulaval.glo2003.application.services.ProductServiceImpl;
@@ -17,6 +18,7 @@ import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductCategory;
 import ca.ulaval.glo2003.entities.exceptions.productexceptions.InvalidProductPriceException;
 import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotFoundException;
+import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotOwnedBySellerException;
 import ca.ulaval.glo2003.entities.exceptions.sellerexceptions.SellerNotFoundException;
 
 import jakarta.ws.rs.client.Entity;
@@ -406,5 +408,62 @@ public class ProductIntegrationTest extends JerseyTest {
     assertThat(response.getStatus()).isEqualTo(404);
     ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
     assertThat(errorResponse.error()).isEqualTo("NOT_FOUND");
+  }
+
+  @Test
+  void givenSellerOwnsProduct_whenGettingOfferHistory_thenReturn200WithOffers() throws Exception {
+    OfferHistoryItemDto offer = new OfferHistoryItemDto();
+    offer.buyer = "buyer1";
+    offer.amount = 120.0;
+    offer.message = "A message long enough for this offer";
+    offer.createdAt = "2026-04-12T10:00:00Z";
+    offer.status = "pending";
+
+    Mockito.when(productServiceMock.getOfferHistory("seller-123", "product-123"))
+        .thenReturn(List.of(offer));
+
+    Response response =
+        target("products/product-123/offers/history")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Seller-Id", "seller-123")
+            .get();
+
+    assertThat(response.getStatus()).isEqualTo(200);
+    String payload = response.readEntity(String.class);
+    Map<?, ?> body = objectMapper.readValue(payload, Map.class);
+    List<?> offers = (List<?>) body.get("offers");
+    assertThat(offers).hasSize(1);
+  }
+
+  @Test
+  void givenUnknownProduct_whenGettingOfferHistory_thenReturn404() {
+    Mockito.when(productServiceMock.getOfferHistory(Mockito.any(), Mockito.any()))
+        .thenThrow(new ProductNotFoundException("Product not found"));
+
+    Response response =
+        target("products/missing/offers/history")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Seller-Id", "seller-123")
+            .get();
+
+    assertThat(response.getStatus()).isEqualTo(404);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("NOT_FOUND");
+  }
+
+  @Test
+  void givenSellerDoesNotOwnProduct_whenGettingOfferHistory_thenReturn403() {
+    Mockito.when(productServiceMock.getOfferHistory(Mockito.any(), Mockito.any()))
+        .thenThrow(new ProductNotOwnedBySellerException("Seller does not own this product"));
+
+    Response response =
+        target("products/product-123/offers/history")
+            .request(MediaType.APPLICATION_JSON)
+            .header("X-Seller-Id", "other-seller")
+            .get();
+
+    assertThat(response.getStatus()).isEqualTo(403);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("NOT_PERMITTED");
   }
 }
