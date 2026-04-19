@@ -1,5 +1,6 @@
 package ca.ulaval.glo2003;
 
+import ca.ulaval.glo2003.api.exceptionmappers.FavoriteExceptionMapper;
 import ca.ulaval.glo2003.api.exceptionmappers.OfferExceptionMapper;
 import ca.ulaval.glo2003.api.exceptionmappers.ProductExceptionMapper;
 import ca.ulaval.glo2003.api.exceptionmappers.SellerExceptionMapper;
@@ -29,7 +30,8 @@ public class Main {
             .register(RequestValidationExceptionMapper.class)
             .register(ProductExceptionMapper.class)
             .register(SellerExceptionMapper.class)
-            .register(OfferExceptionMapper.class);
+            .register(OfferExceptionMapper.class)
+            .register(FavoriteExceptionMapper.class);
 
     GrizzlyHttpServerFactory.createHttpServer(URI.create(baseUri), rc);
     System.out.printf("Jersey app started with endpoints available at %s%n", baseUri);
