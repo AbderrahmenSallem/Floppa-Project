@@ -1,12 +1,13 @@
 package ca.ulaval.glo2003.infrastructure.repositories.contracts.mongodb;
 
+import org.opentest4j.TestAbortedException;
+import org.testcontainers.DockerClientFactory;
+import org.testcontainers.containers.MongoDBContainer;
+
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import dev.morphia.Datastore;
 import dev.morphia.Morphia;
-import org.opentest4j.TestAbortedException;
-import org.testcontainers.DockerClientFactory;
-import org.testcontainers.containers.MongoDBContainer;
 
 public final class MongoRepositoryContractTestSupport {
 
@@ -27,7 +28,9 @@ public final class MongoRepositoryContractTestSupport {
       MONGO.start();
       mongoClient = MongoClients.create(MONGO.getReplicaSetUrl());
       datastore = Morphia.createDatastore(mongoClient, DATABASE_NAME);
-      datastore.getMapper().mapPackage("ca.ulaval.glo2003.infrastructure.repositories.mongodb.entities");
+      datastore
+          .getMapper()
+          .mapPackage("ca.ulaval.glo2003.infrastructure.repositories.mongodb.entities");
       datastore.ensureIndexes();
     }
     return datastore;
