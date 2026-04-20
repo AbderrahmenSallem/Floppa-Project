@@ -55,7 +55,6 @@ Nous suivons une méthodologie agile stricte avec :
 
 **Convention utilisée** :  
 `feat:`, `fix:`, `docs:`, `style:`, `refactor:`
-![Arbre de commits](../)
 
 ## Processus
 
