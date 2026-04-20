@@ -171,22 +171,36 @@ Oui, absolument. L’IA est un outil puissant, mais elle ne remplace pas le juge
 # Sécurité Logicielle
 
 ## Analyse des dépendances
+Dans ce projet, l’analyse des dépendances est réalisée via GitHub Dependabot. Cet outil scanne automatiquement les dépendances définies dans le fichier pom.xml (Maven), ainsi que les dépendances transitives, afin d’identifier les vulnérabilités connues (CVE).
+
+Dependabot génère des alertes de sécurité dans l’onglet Security du dépôt GitHub et propose automatiquement des pull requests permettant de mettre à jour les librairies vers une version corrigée lorsqu’un correctif est disponible.
+
+Un exemple détecté est une vulnérabilité de type XXE (XML External Entity) sur la librairie org.assertj:assertj-core, qui peut être corrigée en mettant à jour la version vers 3.27.7.
 
 ---
 ## Analyse automatique du code et CI/CD
 
 ### 1. Objectif
+L’objectif de cette étape est d’intégrer une analyse automatique au pipeline CI/CD afin de détecter des vulnérabilités potentielles dès les phases de développement. Cela permet de repérer rapidement des problèmes liés aux dépendances ou aux mauvaises pratiques de programmation, avant que le code ne soit fusionné ou déployé.
 
+Cette approche s’inscrit dans une logique DevSecOps, où la sécurité est intégrée directement dans le processus de développement et non traitée uniquement en fin de projet.
 
 ---
 
 ### 2. Intégration au pipeline CI
+L’analyse est automatisée grâce à GitHub Actions et à Dependabot.
 
+Dependabot est configuré via le fichier .github/dependabot.yml
+Les analyses sont exécutées automatiquement et génèrent des alertes dès qu’une vulnérabilité est identifiée
+Dependabot peut également proposer automatiquement des pull requests pour corriger les dépendances vulnérables
+
+Une tentative d’intégration de CodeQL a également été réalisée via un workflow GitHub Actions (.github/workflows/codeql.yml). Cependant, GitHub CodeQL nécessite l’activation de GitHub Advanced Security, qui n’est pas disponible sur ce dépôt (fonctionnalité payante pour les dépôts privés). Par conséquent, seules les analyses Dependabot ont pu être utilisées pour ce TP.
 
 ---
 
 ## 4. Preuves d’analyse automatique : captures d’écran
-
+![Dependabot - vulnérabilité #1](./images/tp4-securite-analyse-1.png)
+![Dependabot - vulnérabilité #2](./images/tp4-securite-analyse-2.png)
 ---
 
 
