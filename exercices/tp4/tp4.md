@@ -410,3 +410,6 @@ Permet au vendeur de consulter toutes les offres soumises sur l'un de ses produi
 **403 Forbidden** — vendeur non propriétaire du produit
 
     { "error": "NOT_PERMITTED", "description": "Seller with id xyz does not own product with id abc123" }
+
+## Déclaration d'utilisation de l'IA:
+L’intelligence artificielle a été utilisée comme outil d’assistance pour proposer une implémentation la plus simple et claire possible, ainsi que pour reformuler certaines descriptions de classes et de fonctionnalités de manière plus concise. Le code suggéré a été relu, adapté et validé manuellement par l’équipe afin de s’assurer qu’il respecte les exigences du TP, l’architecture du projet et les bonnes pratiques de développement.
