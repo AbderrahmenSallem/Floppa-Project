@@ -6,12 +6,15 @@ import ca.ulaval.glo2003.api.mappers.ProductFilterMapper;
 import ca.ulaval.glo2003.api.requests.AcceptOfferRequest;
 import ca.ulaval.glo2003.api.requests.CreateOfferRequest;
 import ca.ulaval.glo2003.api.requests.CreateProductRequest;
+import ca.ulaval.glo2003.api.responses.OffersHistoryResponse;
 import ca.ulaval.glo2003.api.responses.ProductWithDetailsResponse;
 import ca.ulaval.glo2003.api.responses.ProductsResponse;
 import ca.ulaval.glo2003.application.dtos.OfferDto;
+import ca.ulaval.glo2003.application.dtos.OfferHistoryItemDto;
 import ca.ulaval.glo2003.application.dtos.ProductDto;
 import ca.ulaval.glo2003.application.dtos.ProductFilterDto;
 import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
+import ca.ulaval.glo2003.application.services.FavoriteServiceImpl;
 import ca.ulaval.glo2003.application.services.OfferServiceImpl;
 import ca.ulaval.glo2003.application.services.ProductServiceImpl;
 import ca.ulaval.glo2003.entities.Product;
@@ -32,13 +35,18 @@ public class ProductResource {
   private final ProductFilterMapper filterMapper = new ProductFilterMapper();
   private ProductServiceImpl productService;
 
-  private final String OFFER_HEADER_KEY = "X-Buyer-Username";
+  private final String BUYER_HEADER_KEY = "X-Buyer-Username";
   private OfferServiceImpl offerService;
+  private FavoriteServiceImpl favoriteService;
 
   @Inject
-  public ProductResource(ProductServiceImpl productService, OfferServiceImpl offerService) {
+  public ProductResource(
+      ProductServiceImpl productService,
+      OfferServiceImpl offerService,
+      FavoriteServiceImpl favoriteService) {
     this.productService = productService;
     this.offerService = offerService;
+    this.favoriteService = favoriteService;
   }
 
   @POST
@@ -85,13 +93,24 @@ public class ProductResource {
   @Produces(MediaType.APPLICATION_JSON)
   public Response createOffer(
       @PathParam("productId") String productId,
-      @HeaderParam(OFFER_HEADER_KEY) String buyer,
+      @HeaderParam(BUYER_HEADER_KEY) String buyer,
       @Valid CreateOfferRequest createOfferRequest,
       @Context UriInfo uriInfo) {
     OfferDto offerDto =
         OfferAssembler.createOfferDtoFromCreateOfferRequest(createOfferRequest, buyer, productId);
     offerService.createOffer(offerDto);
     return Response.status(Response.Status.CREATED).build();
+  }
+
+  @GET
+  @Path("{productId}/offers/history")
+  @Produces(MediaType.APPLICATION_JSON)
+  public Response getOfferHistory(
+      @PathParam("productId") String productId, @HeaderParam(SELLER_HEADER_KEY) String sellerId) {
+    java.util.List<OfferHistoryItemDto> history =
+        productService.getOfferHistory(sellerId, productId);
+    OffersHistoryResponse response = OffersHistoryResponse.from(productId, history);
+    return Response.ok(response).build();
   }
 
   @POST
@@ -105,5 +124,25 @@ public class ProductResource {
       @Context UriInfo uriInfo) {
     offerService.acceptOffer(seller, productId, acceptOfferRequest.username);
     return Response.ok().build();
+  }
+
+  @POST
+  @Path("{productId}/favorites")
+  @Produces(MediaType.APPLICATION_JSON)
+  public Response addFavorite(
+      @PathParam("productId") String productId,
+      @HeaderParam(BUYER_HEADER_KEY) String buyerUsername) {
+    favoriteService.addFavorite(buyerUsername, productId);
+    return Response.status(Response.Status.CREATED).build();
+  }
+
+  @DELETE
+  @Path("{productId}/favorites")
+  @Produces(MediaType.APPLICATION_JSON)
+  public Response removeFavorite(
+      @PathParam("productId") String productId,
+      @HeaderParam(BUYER_HEADER_KEY) String buyerUsername) {
+    favoriteService.removeFavorite(buyerUsername, productId);
+    return Response.noContent().build();
   }
 }
