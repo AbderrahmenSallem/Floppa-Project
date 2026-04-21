@@ -160,21 +160,211 @@ Oui, absolument. L’IA est un outil puissant, mais elle ne remplace pas le juge
 
 ### Décrire les rôles de classes principales :
 
-Le projet est organisé autour de plusieurs couches ayant des responsabilités distinctes.
+### Couche API
 
-- Les contrôleurs exposent les routes REST de l’application. Ils reçoivent les requêtes HTTP, valident les paramètres de base et retournent les réponses appropriées.
-- Les services contiennent la logique applicative. Ils coordonnent les opérations liées aux produits, aux offres, aux favoris et aux vendeurs.
-- Les classes du domaine représentent les concepts principaux du système, comme les produits, les offres, les vendeurs et les acheteurs.
-- Les repositories assurent l’accès aux données. Ils permettent de sauvegarder, rechercher et mettre à jour les entités sans exposer directement la base de données aux autres couches.
-- Les DTO servent à transporter les données entre l’API et les clients, en évitant d’exposer directement les objets internes du domaine.
+#### HealthResource
+**Rôle :** Vérifier l'état de santé du service.
+
+**Responsabilités :**
+
+- **reçoit** GET /health.
+- **retourne** un `HealthResponse` indiquant l'état du système.
+
+#### SellerResource
+**Rôle :** Ressource REST pour la gestion des vendeurs.
+
+**Responsabilités :**
+
+- **reçoit** POST /sellers (`CreateSellerRequest`) et GET /sellers/{sellerId}.
+- **utilise** `SellerAssembler` pour convertir la requête en `SellerDto`.
+- **utilise** `SellerServiceImpl` pour créer / récupérer un vendeur.
+- **utilise** `SellerResponseAssembler` pour construire la réponse détaillée (`SellerResponse`).
+
+#### ProductResource
+**Rôle :** Ressource REST centrale pour les produits, les offres et les favoris sur produit.
+
+**Responsabilités :**
+
+- **reçoit** POST /products (header X-Seller-Id, body `CreateProductRequest`).
+- **reçoit** GET /products et GET /products/{productId}.
+- **reçoit** POST /products/{productId}/offers et POST /products/{productId}/sell.
+- **reçoit** GET /products/{productId}/offers/history.
+- **reçoit** POST /products/{productId}/favorites et DELETE /products/{productId}/favorites.
+- **utilise** `ProductAssembler`, `OfferAssembler` et `ProductFilterMapper`.
+- **délègue** la logique à `ProductServiceImpl`, `OfferServiceImpl` et `FavoriteServiceImpl`.
+- **retourne** `ProductsResponse`, `ProductWithDetailsResponse`, `OffersHistoryResponse` et les statuts HTTP appropriés.
+
+#### BuyerResource
+**Rôle :** Ressource REST pour la consultation des favoris d'un acheteur.
+
+**Responsabilités :**
+
+- **reçoit** GET /buyers/{username}/favorites.
+- **utilise** `FavoriteServiceImpl` pour récupérer la liste des produits favoris.
+- **retourne** une `FavoritesResponse`.
+
+#### Mappers d'exceptions
+(`ProductExceptionMapper`, `SellerExceptionMapper`, `OfferExceptionMapper`, `FavoriteExceptionMapper`, `UnhandledThrowableMapper`, mappers de requêtes) **Rôle :** Adapter les exceptions métier/application au protocole HTTP.
+
+**Responsabilités :**
+
+- **capturent** les exceptions du domaine/application.
+- **retournent** un `ApiErrorResponse` avec un code HTTP cohérent (400, 404, 409, 500, etc.).
+- **reportent** les erreurs serveur via le module de monitoring (`ErrorReporting`) lorsque pertinent.
+
+### Couche Application
+
+#### SellerServiceImpl
+**Rôle :** Service métier pour la gestion des vendeurs.
+
+**Responsabilités :**
+
+- **valide** l'âge via `SellerValidator`.
+- **crée** les entités `Seller` via `SellerFactory`.
+- **utilise** `SellerRepository` pour persister / récupérer les vendeurs.
+- **utilise** `ProductRepository` et `OfferRepository` pour enrichir les vues vendeur.
+
+#### ProductServiceImpl
+**Rôle :** Service métier pour la gestion des produits, du filtrage et de l'historique des offres.
+
+**Responsabilités :**
+
+- **valide** les règles de création produit (prix minimum) via `ProductValidator`.
+- **valide** l'existence vendeur via `SellerValidator`.
+- **utilise** `ProductRepository` pour créer / lire / filtrer les produits.
+- **utilise** `SellerRepository` et `OfferRepository` pour construire les résumés (`ProductSummaryDto`).
+- **gère** le cas d'usage GET /products/{productId}/offers/history (vérifications d'accès vendeur + mapping en `OfferHistoryItemDto`).
+
+#### OfferServiceImpl
+**Rôle :** Service métier pour la création et l'acceptation d'offres.
+
+**Responsabilités :**
+
+- **valide** les règles d'offre via `OfferValidator` (montant, taille du message, unicité par acheteur/produit).
+- **valide** l'état du produit via `ProductValidator`.
+- **valide** l'existence vendeur via `SellerValidator` lors de l'acceptation.
+- **utilise** `OfferRepository` pour persister les offres et marquer l'offre gagnante.
+- **utilise** `ProductRepository` pour marquer le produit comme vendu lors de l'acceptation.
+
+#### FavoriteServiceImpl
+**Rôle :** Service métier pour la gestion des produits favoris d'un acheteur.
+
+**Responsabilités :**
+
+- **valide** l'existence produit via `ProductValidator`.
+- **valide** les règles favoris via `FavoriteValidator` (déjà présent / absent).
+- **utilise** `FavoriteRepository` pour ajouter / retirer / lister les favoris.
+- **utilise** `ProductRepository`, `SellerRepository` et `OfferRepository` pour construire les vues détaillées (`ProductSummaryDto`) des favoris.
+
+#### Assemblers et mappers applicatifs/API
+(`SellerAssembler`, `SellerResponseAssembler`, `ProductAssembler`, `OfferAssembler`, `ProductFilterMapper`) **Rôle :** Mapper entre structures HTTP, DTOs applicatifs et objets de domaine.
+
+**Responsabilités :**
+
+- **CreateSellerRequest** -> `SellerDto`
+- **CreateProductRequest** (+ sellerId) -> `ProductDto`
+- **CreateOfferRequest** -> `OfferDto`
+- **Query params produits** -> `ProductFilterDto`
+- **SellerService** -> `SellerResponse`
+- **centraliser** le mapping et limiter le couplage entre API et logique métier.
+
+### Couche Entities (Domaine)
+
+#### Seller
+**Rôle :** Représente un vendeur dans le domaine.
+
+#### Product
+**Rôle :** Représente un produit mis en vente.
+
+**Responsabilités :**
+
+- **porte** les données métier (titre, description, prix, vendeur, date, état vendu/non vendu).
+- **référence** une `ProductCategory`.
+
+#### Offer
+**Rôle :** Représente une offre faite sur un produit.
+
+**Responsabilités :**
+
+- **porte** les informations d'offre (montant, message, acheteur, produit, date).
+- **porte** l'état gagnante/en attente via le flag winner.
+
+#### ProductCategory
+**Rôle :** Enumération des catégories métier de produit.
+
+#### Contrats de repository
+- `SellerRepository`
+- `ProductRepository`
+- `OfferRepository`
+- `FavoriteRepository`
+
+**Rôle :** Définir les contrats d'accès aux données, indépendamment du stockage.
+
+#### Exceptions métier
+(`sellerexceptions`, `productexceptions`, `offerexceptions`, `favoriteexceptions`) **Rôle :** Représenter explicitement les violations de règles métier.
+
+### Couche Infrastructure
+
+#### Implémentations locales (in-memory)
+- `SellerRepositoryLocal`
+- `ProductRepositoryLocal`
+- `OfferRepositoryLocal`
+- `FavoriteRepositoryLocal`
+
+**Rôle :** Implémenter les contrats repository pour un stockage en mémoire (tests / exécution locale).
+
+#### Implémentations Mongo
+- `SellerRepositoryMongo`
+- `ProductRepositoryMongo`
+- `OfferRepositoryMongo`
+
+**Rôle :** Implémenter les contrats de persistance MongoDB pour vendeurs, produits et offres.
+
+#### Entités de persistance Mongo
+- `SellerEntity`
+- `ProductEntity`
+- `OfferEntity`
+
+**Rôle :** Représenter le schéma de persistance Morphia côté Mongo.
+
+#### DependencyBinder
+**Rôle :** Configurer l'injection de dépendances (validators, services, repositories) selon le mode de persistance.
+
+**Responsabilités :**
+
+- **bind** les validators et services en singleton.
+- **sélectionne** les repositories Mongo ou in-memory selon la propriété système `persistence`.
+- **construit** la connexion Morphia si `persistence=mongo`.
+- **conserve** les favoris en repository local (`FavoriteRepositoryLocal`) même en mode Mongo.
 
 ### Choix d'architecture :
 
-Nous avons choisi une architecture en couches afin de séparer clairement les responsabilités du projet. La couche API gère les échanges HTTP, la couche applicative contient les règles d’affaires, la couche domaine représente les concepts principaux, et la couche persistance s’occupe de l’accès aux données.
+**Architecture en couches**
 
-Ce choix facilite la maintenance, car une modification dans une couche a moins d’impact sur les autres. Par exemple, les changements liés aux routes REST ne devraient pas modifier directement la logique métier ou l’accès aux données. Cette architecture rend aussi le projet plus testable, puisque les services peuvent être testés indépendamment des contrôleurs et de la base de données.
+**Le projet suit une architecture claire en 4 couches :**
 
-Cette séparation a été particulièrement utile pour les stories ajoutées, comme la gestion des produits favoris et l’historique des offres reçues par produit. Ces fonctionnalités nécessitent de coordonner plusieurs concepts du domaine tout en gardant une API claire et cohérente.
+- API : exposition HTTP et contrats d'échange.
+- Application : orchestration des cas d'usage métier.
+- Entities : coeur métier, règles et exceptions.
+- Infrastructure : persistance et détails techniques (in-memory / Mongo, DI).
+
+**Ce découpage améliore :**
+
+- la lisibilité (responsabilités séparées),
+- la testabilité (services et validateurs testables isolément),
+- la maintenabilité (changement de stratégie de persistance sans impacter les routes HTTP).
+
+**Evolutions architecturales TP4 vs TP3 :**
+
+- ajout du sous-système Favoris (`BuyerResource`, `FavoriteServiceImpl`, `FavoriteRepository`, `FavoriteValidator`, `FavoriteExceptionMapper`).
+- ajout du cas d'usage Historique des offres par produit (`GET /products/{productId}/offers/history`) dans `ProductServiceImpl`.
+- regroupement des endpoints d'offres et favoris directement dans `ProductResource`.
+- couverture de persistance partielle : vendeurs/produits/offres supportent Mongo, les favoris restent en mémoire.
+
+**Dépendances et couplage**
+
+- Les services applicatifs dépendent de plusieurs repositories (`SellerRepository`, `ProductRepository`, `OfferRepository`, `FavoriteRepository`) pour des cas d'usage transverses.
+- Ce choix est cohérent pour le TP, mais augmente le couplage inter-agrégats et sera à surveiller si le domaine continue de grossir.
 
 ## Outils de métrique:
 ![Diagramme d’architecture TP4](./img/outils_metriques1.tp4.png)
