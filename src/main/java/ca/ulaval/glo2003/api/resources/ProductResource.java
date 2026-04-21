@@ -21,6 +21,7 @@ import ca.ulaval.glo2003.entities.Product;
 
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
@@ -93,7 +94,7 @@ public class ProductResource {
   @Produces(MediaType.APPLICATION_JSON)
   public Response createOffer(
       @PathParam("productId") String productId,
-      @HeaderParam(BUYER_HEADER_KEY) String buyer,
+      @HeaderParam(BUYER_HEADER_KEY) @NotBlank String buyer,
       @Valid CreateOfferRequest createOfferRequest,
       @Context UriInfo uriInfo) {
     OfferDto offerDto =

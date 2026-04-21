@@ -89,6 +89,25 @@ public class OfferIntegrationTest extends JerseyTest {
   }
 
   @Test
+  void givenMissingBuyerUsernameHeader_whenCreatingOffer_thenReturn400() {
+    CreateOfferRequest request = new CreateOfferRequest();
+    request.message =
+        "I can pay today and pick this product up immediately after your confirmation.";
+    request.amount = 150.0;
+
+    Response response =
+        target("products")
+            .path("product-123")
+            .path("offers")
+            .request(MediaType.APPLICATION_JSON)
+            .post(Entity.json(request));
+
+    assertThat(response.getStatus()).isEqualTo(400);
+    ApiErrorResponse errorResponse = response.readEntity(ApiErrorResponse.class);
+    assertThat(errorResponse.error()).isEqualTo("MISSING_PARAMETER");
+  }
+
+  @Test
   void givenMissingMessage_whenCreatingOffer_thenReturn400() {
     CreateOfferRequest request = new CreateOfferRequest();
     request.amount = 150.0;
