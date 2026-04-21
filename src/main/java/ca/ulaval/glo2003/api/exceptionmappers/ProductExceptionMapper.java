@@ -6,6 +6,7 @@ import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductAlreadySol
 import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductException;
 import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotFoundException;
 import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotOwnedBySellerException;
+import ca.ulaval.glo2003.monitoring.ErrorReporting;
 
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;
@@ -28,6 +29,7 @@ public class ProductExceptionMapper implements ExceptionMapper<ProductException>
   }
 
   private Response error(String errorType, Response.Status status, Exception ex) {
+    ErrorReporting.captureServerError(ex, status);
     return Response.status(status).entity(new ApiErrorResponse(errorType, ex.getMessage())).build();
   }
 }

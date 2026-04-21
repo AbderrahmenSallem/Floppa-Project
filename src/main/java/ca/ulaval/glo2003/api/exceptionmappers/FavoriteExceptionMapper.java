@@ -4,6 +4,7 @@ import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
 import ca.ulaval.glo2003.entities.exceptions.favoriteexceptions.FavoriteException;
 import ca.ulaval.glo2003.entities.exceptions.favoriteexceptions.ProductAlreadyInFavoritesException;
 import ca.ulaval.glo2003.entities.exceptions.favoriteexceptions.ProductNotInFavoritesException;
+import ca.ulaval.glo2003.monitoring.ErrorReporting;
 
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;
@@ -27,6 +28,8 @@ public class FavoriteExceptionMapper implements ExceptionMapper<FavoriteExceptio
       errorType = "FAVORITE_ERROR";
       status = Response.Status.INTERNAL_SERVER_ERROR;
     }
+
+    ErrorReporting.captureServerError(ex, status);
 
     ApiErrorResponse error = new ApiErrorResponse(errorType, ex.getMessage());
     return Response.status(status).entity(error).build();
