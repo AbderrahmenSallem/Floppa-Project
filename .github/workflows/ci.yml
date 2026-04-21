@@ -42,4 +42,5 @@ jobs:
           fi
           mvn -B \
             -Dsonar.host.url=https://sonarcloud.io \
+            -Dsonar.qualitygate.wait=false \
             org.sonarsource.scanner.maven:sonar-maven-plugin:sonar

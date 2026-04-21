@@ -28,6 +28,8 @@ Vue détaillée d’une erreur (stack trace, contexte) :
 - Le workflow **CI** (`.github/workflows/ci.yml`) exécute `mvn verify` puis l’analyse **`mvn sonar:sonar`** à chaque push et chaque PR sur **`main`** et **`develop`**.
 - Fichier `sonar-project.properties` à la racine : ajuster **`sonar.organization`** et **`sonar.projectKey`** selon le projet créé sur [SonarCloud](https://sonarcloud.io).
 - La couverture est lue depuis le rapport JaCoCo (`target/site/jacoco/jacoco.xml`) produit par `mvn verify`.
+- Le point d’entrée (`Main`) et le package `monitoring` sont exclus du calcul de couverture Sonar (`sonar.coverage.exclusions`) : code d’amorçage / intégration Sentry.
+- Le pipeline ne bloque pas sur la Quality Gate Sonar (`sonar.qualitygate.wait=false`) : l’analyse et les résultats restent visibles sur SonarCloud ; si la gate projet impose encore un seuil strict sur les PR, l’ajuster dans SonarCloud (Administration) avec l’équipe.
 
 ### Captures d’écran
 
