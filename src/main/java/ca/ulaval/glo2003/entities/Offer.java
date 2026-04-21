@@ -3,6 +3,7 @@ package ca.ulaval.glo2003.entities;
 import java.time.Instant;
 
 public class Offer {
+
   private final String message;
   private final double amount;
   private final String productId;

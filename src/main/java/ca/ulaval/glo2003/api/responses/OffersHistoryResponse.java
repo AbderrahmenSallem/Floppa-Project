@@ -5,6 +5,7 @@ import ca.ulaval.glo2003.application.dtos.OfferHistoryItemDto;
 import java.util.List;
 
 public class OffersHistoryResponse {
+
   public String productId;
   public List<OfferItemResponse> offers;
 

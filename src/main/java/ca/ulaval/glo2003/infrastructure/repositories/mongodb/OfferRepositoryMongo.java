@@ -23,7 +23,7 @@ public class OfferRepositoryMongo implements OfferRepository {
   }
 
   @Override
-  public boolean offerFromBuyerForPorductIdExists(String buyer, String productId) {
+  public boolean offerFromBuyerForProductIdExists(String buyer, String productId) {
     return datastore
             .find(OfferEntity.class)
             .filter(Filters.eq("buyer", buyer), Filters.eq("productId", productId))

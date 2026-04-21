@@ -21,6 +21,9 @@ import java.util.List;
   "offers"
 })
 public class ProductResponse {
+
+  private static final String SALE_STATUS_SOLD = "sold";
+  private static final String SALE_STATUS_ONGOING = "ongoing";
   public String id;
   public String createdAt;
   public String title;
@@ -63,7 +66,7 @@ public class ProductResponse {
     return response;
   }
 
-  private static String saleStatusFrom(boolean sold) {
-    return sold ? "sold" : "ongoing";
+  public static String saleStatusFrom(boolean sold) {
+    return sold ? SALE_STATUS_SOLD : SALE_STATUS_ONGOING;
   }
 }

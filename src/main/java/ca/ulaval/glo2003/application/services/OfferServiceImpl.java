@@ -1,7 +1,5 @@
 package ca.ulaval.glo2003.application.services;
 
-import ca.ulaval.glo2003.api.assemblers.OfferAssembler;
-import ca.ulaval.glo2003.application.dtos.OfferDto;
 import ca.ulaval.glo2003.application.validators.OfferValidator;
 import ca.ulaval.glo2003.application.validators.ProductValidator;
 import ca.ulaval.glo2003.application.validators.SellerValidator;
@@ -19,12 +17,11 @@ public class OfferServiceImpl {
   @Inject private OfferValidator offerValidator;
   @Inject private SellerValidator sellerValidator;
 
-  public Offer createOffer(OfferDto dto) {
-    productValidator.ensureProductExists(dto.productId);
-    productValidator.ensureProductNotSold(dto.productId);
-    offerValidator.ensureValidOfferParams(dto);
-    offerValidator.ensureBuyerHasNoOfferOnProduct(dto);
-    Offer offer = OfferAssembler.createOfferFromOfferDto(dto);
+  public Offer createOffer(Offer offer) {
+    productValidator.ensureProductExists(offer.getProductId());
+    productValidator.ensureProductNotSold(offer.getProductId());
+    offerValidator.ensureValidOfferParams(offer);
+    offerValidator.ensureBuyerHasNoOfferOnProduct(offer);
     repository.createOffer(offer);
     return offer;
   }

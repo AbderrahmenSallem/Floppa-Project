@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 public class FavoriteRepositoryLocal implements FavoriteRepository {
+
   private final Map<String, List<String>> favorites = new HashMap<>();
 
   @Override

@@ -10,8 +10,10 @@ import ca.ulaval.glo2003.api.resources.SellerResource;
 import ca.ulaval.glo2003.api.responses.ApiErrorResponse;
 import ca.ulaval.glo2003.application.services.SellerServiceImpl;
 import ca.ulaval.glo2003.entities.Offer;
+import ca.ulaval.glo2003.entities.OfferRepository;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductCategory;
+import ca.ulaval.glo2003.entities.ProductRepository;
 import ca.ulaval.glo2003.entities.Seller;
 import ca.ulaval.glo2003.entities.exceptions.sellerexceptions.SellerNotFoundException;
 
@@ -32,6 +34,8 @@ import java.util.List;
 public class SellerIntegrationTest extends JerseyTest {
 
   private SellerServiceImpl sellerServiceMock = Mockito.mock(SellerServiceImpl.class);
+  private ProductRepository productRepositoryMock = Mockito.mock(ProductRepository.class);
+  private OfferRepository offerRepositoryMock = Mockito.mock(OfferRepository.class);
 
   @Override
   protected Application configure() {
@@ -41,6 +45,8 @@ public class SellerIntegrationTest extends JerseyTest {
               @Override
               protected void configure() {
                 bind(sellerServiceMock).to(SellerServiceImpl.class);
+                bind(productRepositoryMock).to(ProductRepository.class);
+                bind(offerRepositoryMock).to(OfferRepository.class);
               }
             })
         .register(RequestValidationExceptionMapper.class)
@@ -209,12 +215,12 @@ public class SellerIntegrationTest extends JerseyTest {
             "Alice", "2000-06-12", "alice@mail.com", "1234567890", "Hi", sellerId, "2000-06-12");
 
     Mockito.when(sellerServiceMock.getSeller(sellerId)).thenReturn(fakeSeller);
-    Mockito.when(sellerServiceMock.getProducts(sellerId)).thenReturn(new ArrayList<>());
+    Mockito.when(productRepositoryMock.getProducts(sellerId)).thenReturn(new ArrayList<>());
 
     Response response = target("sellers").path(sellerId).request(MediaType.APPLICATION_JSON).get();
     assertThat(response.getStatus()).isEqualTo(200);
     Mockito.verify(sellerServiceMock).getSeller(sellerId);
-    Mockito.verify(sellerServiceMock).getProducts(sellerId);
+    Mockito.verify(productRepositoryMock).getProducts(sellerId);
   }
 
   @Test
@@ -243,8 +249,8 @@ public class SellerIntegrationTest extends JerseyTest {
     offer2.setWinner(true);
 
     Mockito.when(sellerServiceMock.getSeller(sellerId)).thenReturn(fakeSeller);
-    Mockito.when(sellerServiceMock.getProducts(sellerId)).thenReturn(List.of(product));
-    Mockito.when(sellerServiceMock.getOffersByProductId(productId))
+    Mockito.when(productRepositoryMock.getProducts(sellerId)).thenReturn(List.of(product));
+    Mockito.when(offerRepositoryMock.getOffersByProductId(productId))
         .thenReturn(List.of(offer1, offer2));
 
     Response response = target("sellers").path(sellerId).request(MediaType.APPLICATION_JSON).get();
@@ -261,7 +267,7 @@ public class SellerIntegrationTest extends JerseyTest {
     assertThat(body).contains("\"username\":\"sammy456\"");
     assertThat(body).contains("\"selectedOffer\":{\"username\":\"sammy456\",\"amount\":34.24}");
     assertThat(body).contains("\"saleStatus\":\"sold\"");
-    Mockito.verify(sellerServiceMock).getOffersByProductId(productId);
+    Mockito.verify(offerRepositoryMock).getOffersByProductId(productId);
   }
 
   @Test
@@ -276,8 +282,8 @@ public class SellerIntegrationTest extends JerseyTest {
             "Nice hairbrush", "Pink and all.", 34.21, ProductCategory.BEAUTY, productId, sellerId);
 
     Mockito.when(sellerServiceMock.getSeller(sellerId)).thenReturn(fakeSeller);
-    Mockito.when(sellerServiceMock.getProducts(sellerId)).thenReturn(List.of(product));
-    Mockito.when(sellerServiceMock.getOffersByProductId(productId)).thenReturn(List.of());
+    Mockito.when(productRepositoryMock.getProducts(sellerId)).thenReturn(List.of(product));
+    Mockito.when(offerRepositoryMock.getOffersByProductId(productId)).thenReturn(List.of());
 
     Response response = target("sellers").path(sellerId).request(MediaType.APPLICATION_JSON).get();
     String body = response.readEntity(String.class);
@@ -291,7 +297,7 @@ public class SellerIntegrationTest extends JerseyTest {
     assertThat(body).contains("\"items\":[]");
     assertThat(body).contains("\"selectedOffer\":null");
     assertThat(body).contains("\"saleStatus\":\"ongoing\"");
-    Mockito.verify(sellerServiceMock).getOffersByProductId(productId);
+    Mockito.verify(offerRepositoryMock).getOffersByProductId(productId);
   }
 
   @Test

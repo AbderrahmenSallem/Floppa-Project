@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
 
-import ca.ulaval.glo2003.application.dtos.ProductDto;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductCategory;
 import ca.ulaval.glo2003.entities.ProductRepository;
@@ -13,7 +12,6 @@ import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductAlreadySol
 import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotFoundException;
 import ca.ulaval.glo2003.entities.exceptions.productexceptions.ProductNotOwnedBySellerException;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -37,46 +35,53 @@ class ProductValidatorTest {
 
   @Mock private SellerValidator sellerValidator;
 
-  private ProductDto productDto;
-
-  @BeforeEach
-  void setUp() {
-    productDto = new ProductDto();
-  }
-
   @Test
   void givenPriceAtMinimum_whenEnsureValidPrice_thenDoesNotThrow() {
-    productDto.price = MINIMUM_PRICE;
+    // Arrange
+    Product product =
+        new Product("title", "desc", MINIMUM_PRICE, ProductCategory.ELECTRONICS, "id", "seller");
 
-    assertDoesNotThrow(() -> productValidator.ensureValidPrice(productDto));
+    // Act & Assert
+    assertDoesNotThrow(() -> productValidator.ensureValidPrice(product));
   }
 
   @Test
   void givenPriceAboveMinimum_whenEnsureValidPrice_thenDoesNotThrow() {
-    productDto.price = VALID_PRICE;
+    // Arrange
+    Product product =
+        new Product("title", "desc", VALID_PRICE, ProductCategory.ELECTRONICS, "id", "seller");
 
-    assertDoesNotThrow(() -> productValidator.ensureValidPrice(productDto));
+    // Act & Assert
+    assertDoesNotThrow(() -> productValidator.ensureValidPrice(product));
   }
 
   @Test
   void givenPriceBelowMinimum_whenEnsureValidPrice_thenThrowsInvalidProductPriceException() {
-    productDto.price = PRICE_BELOW_MINIMUM;
+    // Arrange
+    Product product =
+        new Product(
+            "title", "desc", PRICE_BELOW_MINIMUM, ProductCategory.ELECTRONICS, "id", "seller");
 
+    // Act & Assert
     assertThrows(
-        InvalidProductPriceException.class, () -> productValidator.ensureValidPrice(productDto));
+        InvalidProductPriceException.class, () -> productValidator.ensureValidPrice(product));
   }
 
   @Test
   void givenExistingProductId_whenEnsureProductExists_thenDoesNotThrow() {
+    // Arrange
     when(productRepository.productExists(VALID_PRODUCT_ID)).thenReturn(true);
 
+    // Act & Assert
     assertDoesNotThrow(() -> productValidator.ensureProductExists(VALID_PRODUCT_ID));
   }
 
   @Test
   void givenUnknownProductId_whenEnsureProductExists_thenThrowsProductNotFoundException() {
+    // Arrange
     when(productRepository.productExists(UNKNOWN_PRODUCT_ID)).thenReturn(false);
 
+    // Act & Assert
     assertThrows(
         ProductNotFoundException.class,
         () -> productValidator.ensureProductExists(UNKNOWN_PRODUCT_ID));
@@ -84,15 +89,19 @@ class ProductValidatorTest {
 
   @Test
   void givenAvailableProduct_whenEnsureProductNotSold_thenDoesNotThrow() {
+    // Arrange
     when(productRepository.productAvailableForSale(VALID_PRODUCT_ID)).thenReturn(true);
 
+    // Act & Assert
     assertDoesNotThrow(() -> productValidator.ensureProductNotSold(VALID_PRODUCT_ID));
   }
 
   @Test
   void givenSoldProduct_whenEnsureProductNotSold_thenThrowsProductAlreadySoldException() {
+    // Arrange
     when(productRepository.productAvailableForSale(VALID_PRODUCT_ID)).thenReturn(false);
 
+    // Act & Assert
     assertThrows(
         ProductAlreadySoldException.class,
         () -> productValidator.ensureProductNotSold(VALID_PRODUCT_ID));
@@ -100,11 +109,13 @@ class ProductValidatorTest {
 
   @Test
   void givenSellerOwnsProduct_whenEnsureSellerOwnsProduct_thenDoesNotThrow() {
+    // Arrange
     Product product =
         new Product(
             "title", "desc", 10.0, ProductCategory.ELECTRONICS, VALID_PRODUCT_ID, VALID_SELLER_ID);
     when(productRepository.getProduct(VALID_PRODUCT_ID)).thenReturn(product);
 
+    // Act & Assert
     assertDoesNotThrow(
         () -> productValidator.ensureSellerOwnsProduct(VALID_SELLER_ID, VALID_PRODUCT_ID));
   }
@@ -112,11 +123,13 @@ class ProductValidatorTest {
   @Test
   void
       givenSellerDoesNotOwnProduct_whenEnsureSellerOwnsProduct_thenThrowsProductNotOwnedBySellerException() {
+    // Arrange
     Product product =
         new Product(
             "title", "desc", 10.0, ProductCategory.ELECTRONICS, VALID_PRODUCT_ID, OTHER_SELLER_ID);
     when(productRepository.getProduct(VALID_PRODUCT_ID)).thenReturn(product);
 
+    // Act & Assert
     assertThrows(
         ProductNotOwnedBySellerException.class,
         () -> productValidator.ensureSellerOwnsProduct(VALID_SELLER_ID, VALID_PRODUCT_ID));

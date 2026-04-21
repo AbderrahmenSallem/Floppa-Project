@@ -6,6 +6,7 @@ import jakarta.json.bind.annotation.JsonbPropertyOrder;
 
 @JsonbPropertyOrder({"username", "amount"})
 public class SelectedOfferResponse {
+
   public String username;
   public Double amount;
 

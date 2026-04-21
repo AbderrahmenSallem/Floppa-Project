@@ -1,6 +1,7 @@
 package ca.ulaval.glo2003.entities;
 
 public class Seller {
+
   private String name;
   private String birthdate;
   private String email;

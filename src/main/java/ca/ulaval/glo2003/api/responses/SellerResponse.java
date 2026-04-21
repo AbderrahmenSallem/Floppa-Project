@@ -17,6 +17,7 @@ import java.util.List;
   "products"
 })
 public class SellerResponse {
+
   public String id;
   public String createdAt;
   public String name;

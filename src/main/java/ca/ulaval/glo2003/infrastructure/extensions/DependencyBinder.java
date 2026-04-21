@@ -23,6 +23,9 @@ import dev.morphia.Morphia;
 
 public class DependencyBinder extends AbstractBinder {
 
+  private static final String PERSISTENCE_MONGO = "mongo";
+  private static final String PERSISTENCE_INMEMORY = "inmemory";
+
   @Override
   @SuppressWarnings("removal")
   protected void configure() {
@@ -40,14 +43,11 @@ public class DependencyBinder extends AbstractBinder {
     bindAsContract(FavoriteServiceImpl.class).in(Singleton.class);
 
     // repositories
-    String persistence = System.getProperty("persistence", "inmemory");
-    System.out.println(persistence);
-    if (persistence.equalsIgnoreCase("mongo")) {
+    String persistence = System.getProperty("persistence", PERSISTENCE_INMEMORY);
+    if (persistence.equalsIgnoreCase(PERSISTENCE_MONGO)) {
 
       String mongoUrl = System.getenv("MONGO_CLUSTER_URL");
       String mongoDb = System.getenv("MONGO_DATABASE");
-      System.out.println(mongoUrl);
-      System.out.println(mongoDb);
 
       if (mongoUrl == null || mongoDb == null) {
         throw new RuntimeException("Missing MongoDB environment variables");

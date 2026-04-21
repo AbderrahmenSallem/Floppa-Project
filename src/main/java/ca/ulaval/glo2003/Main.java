@@ -24,13 +24,9 @@ public class Main {
   public static void startServer() {
     SentryBootstrap.initFromEnvironment();
 
-    // Une seule fois pour valider Sentry : SENTRY_DSN + SENTRY_TRIGGER_TEST_EVENT=true puis retirer
-    // la variable.
     if (SentryBootstrap.isSentryEnabled()
         && Boolean.parseBoolean(System.getenv("SENTRY_TRIGGER_TEST_EVENT"))) {
-      Sentry.captureException(
-          new IllegalStateException(
-              "Sentry connectivity test (TP4) — retirer SENTRY_TRIGGER_TEST_EVENT"));
+      Sentry.captureException(new IllegalStateException("Sentry connectivity test"));
     }
 
     int port = ServerConfiguration.resolveListeningPort();

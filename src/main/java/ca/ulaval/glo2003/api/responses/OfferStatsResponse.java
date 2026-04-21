@@ -3,6 +3,7 @@ package ca.ulaval.glo2003.api.responses;
 import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
 
 public class OfferStatsResponse {
+
   public int count;
   public Double avgAmount;
 

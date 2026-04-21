@@ -38,8 +38,8 @@ public abstract class AbstractOfferRepositoryContractTest {
     repository.createOffer(otherOffer);
     repository.acceptOfferForProduct("buyer-1", "product-id-1");
 
-    assertThat(repository.offerFromBuyerForPorductIdExists("buyer-1", "product-id-1")).isTrue();
-    assertThat(repository.offerFromBuyerForPorductIdExists("buyer-2", "product-id-1")).isTrue();
+    assertThat(repository.offerFromBuyerForProductIdExists("buyer-1", "product-id-1")).isTrue();
+    assertThat(repository.offerFromBuyerForProductIdExists("buyer-2", "product-id-1")).isTrue();
 
     Offer winner =
         repository.getOffersByProductId("product-id-1").stream()

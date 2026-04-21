@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import ca.ulaval.glo2003.application.dtos.OfferDto;
+import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.OfferRepository;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductRepository;
@@ -14,7 +14,6 @@ import ca.ulaval.glo2003.entities.exceptions.offerexceptions.InvalidMessageLengt
 import ca.ulaval.glo2003.entities.exceptions.offerexceptions.InvalidOfferAmountException;
 import ca.ulaval.glo2003.entities.exceptions.offerexceptions.NoOfferOnProductByBuyerException;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -39,15 +38,6 @@ class OfferValidatorTest {
 
   @InjectMocks private OfferValidator offerValidator;
 
-  private OfferDto offerDto;
-
-  @BeforeEach
-  void setUp() {
-    offerDto = new OfferDto();
-    offerDto.productId = PRODUCT_ID;
-    offerDto.buyer = BUYER_ID;
-  }
-
   private void givenProductRepositoryReturnsProductWithPrice(double price) {
     Product mockProduct = mock(Product.class);
     when(mockProduct.getPrice()).thenReturn(price);
@@ -56,74 +46,88 @@ class OfferValidatorTest {
 
   @Test
   void givenAmountAbovePriceAndValidMessage_whenEnsureValidOfferParams_thenDoesNotThrow() {
+    // Arrange
     givenProductRepositoryReturnsProductWithPrice(PRODUCT_PRICE);
-    offerDto.amount = AMOUNT_ABOVE_PRICE;
-    offerDto.message = VALID_MESSAGE;
+    Offer offer = new Offer(PRODUCT_ID, BUYER_ID, VALID_MESSAGE, AMOUNT_ABOVE_PRICE);
 
-    assertDoesNotThrow(() -> offerValidator.ensureValidOfferParams(offerDto));
+    // Act & Assert
+    assertDoesNotThrow(() -> offerValidator.ensureValidOfferParams(offer));
   }
 
   @Test
   void
       givenAmountEqualToProductPrice_whenEnsureValidOfferParams_thenThrowsInvalidOfferAmountException() {
+    // Arrange
     givenProductRepositoryReturnsProductWithPrice(PRODUCT_PRICE);
-    offerDto.amount = AMOUNT_EQUAL_TO_PRICE;
-    offerDto.message = VALID_MESSAGE;
+    Offer offer = new Offer(PRODUCT_ID, BUYER_ID, VALID_MESSAGE, AMOUNT_EQUAL_TO_PRICE);
 
+    // Act & Assert
     assertThrows(
-        InvalidOfferAmountException.class, () -> offerValidator.ensureValidOfferParams(offerDto));
+        InvalidOfferAmountException.class, () -> offerValidator.ensureValidOfferParams(offer));
   }
 
   @Test
   void
       givenAmountBelowProductPrice_whenEnsureValidOfferParams_thenThrowsInvalidOfferAmountException() {
+    // Arrange
     givenProductRepositoryReturnsProductWithPrice(PRODUCT_PRICE);
-    offerDto.amount = AMOUNT_BELOW_PRICE;
-    offerDto.message = VALID_MESSAGE;
+    Offer offer = new Offer(PRODUCT_ID, BUYER_ID, VALID_MESSAGE, AMOUNT_BELOW_PRICE);
 
+    // Act & Assert
     assertThrows(
-        InvalidOfferAmountException.class, () -> offerValidator.ensureValidOfferParams(offerDto));
+        InvalidOfferAmountException.class, () -> offerValidator.ensureValidOfferParams(offer));
   }
 
   @Test
   void givenMessageTooShort_whenEnsureValidOfferParams_thenThrowsInvalidMessageLengthException() {
+    // Arrange
     givenProductRepositoryReturnsProductWithPrice(PRODUCT_PRICE);
-    offerDto.amount = AMOUNT_ABOVE_PRICE;
-    offerDto.message = SHORT_MESSAGE;
+    Offer offer = new Offer(PRODUCT_ID, BUYER_ID, SHORT_MESSAGE, AMOUNT_ABOVE_PRICE);
 
+    // Act & Assert
     assertThrows(
-        InvalidMessageLengthException.class, () -> offerValidator.ensureValidOfferParams(offerDto));
+        InvalidMessageLengthException.class, () -> offerValidator.ensureValidOfferParams(offer));
   }
 
   @Test
   void givenBuyerWithNoExistingOffer_whenEnsureBuyerHasNoOfferOnProduct_thenDoesNotThrow() {
-    when(offerRepository.offerFromBuyerForPorductIdExists(BUYER_ID, PRODUCT_ID)).thenReturn(false);
+    // Arrange
+    when(offerRepository.offerFromBuyerForProductIdExists(BUYER_ID, PRODUCT_ID)).thenReturn(false);
+    Offer offer = new Offer(PRODUCT_ID, BUYER_ID, VALID_MESSAGE, AMOUNT_ABOVE_PRICE);
 
-    assertDoesNotThrow(() -> offerValidator.ensureBuyerHasNoOfferOnProduct(offerDto));
+    // Act & Assert
+    assertDoesNotThrow(() -> offerValidator.ensureBuyerHasNoOfferOnProduct(offer));
   }
 
   @Test
   void
       givenBuyerWithExistingOffer_whenEnsureBuyerHasNoOfferOnProduct_thenThrowsBuyerOfferOnProductAlreadyExistsException() {
-    when(offerRepository.offerFromBuyerForPorductIdExists(BUYER_ID, PRODUCT_ID)).thenReturn(true);
+    // Arrange
+    when(offerRepository.offerFromBuyerForProductIdExists(BUYER_ID, PRODUCT_ID)).thenReturn(true);
+    Offer offer = new Offer(PRODUCT_ID, BUYER_ID, VALID_MESSAGE, AMOUNT_ABOVE_PRICE);
 
+    // Act & Assert
     assertThrows(
         BuyerOfferOnProductAlreadyExistsException.class,
-        () -> offerValidator.ensureBuyerHasNoOfferOnProduct(offerDto));
+        () -> offerValidator.ensureBuyerHasNoOfferOnProduct(offer));
   }
 
   @Test
   void givenBuyerWithExistingOffer_whenEnsureBuyerHasOfferOnProduct_thenDoesNotThrow() {
-    when(offerRepository.offerFromBuyerForPorductIdExists(BUYER_ID, PRODUCT_ID)).thenReturn(true);
+    // Arrange
+    when(offerRepository.offerFromBuyerForProductIdExists(BUYER_ID, PRODUCT_ID)).thenReturn(true);
 
+    // Act & Assert
     assertDoesNotThrow(() -> offerValidator.ensureBuyerHasOfferOnProduct(BUYER_ID, PRODUCT_ID));
   }
 
   @Test
   void
       givenBuyerWithNoExistingOffer_whenEnsureBuyerHasOfferOnProduct_thenThrowsNoOfferOnProductByBuyerException() {
-    when(offerRepository.offerFromBuyerForPorductIdExists(BUYER_ID, PRODUCT_ID)).thenReturn(false);
+    // Arrange
+    when(offerRepository.offerFromBuyerForProductIdExists(BUYER_ID, PRODUCT_ID)).thenReturn(false);
 
+    // Act & Assert
     assertThrows(
         NoOfferOnProductByBuyerException.class,
         () -> offerValidator.ensureBuyerHasOfferOnProduct(BUYER_ID, PRODUCT_ID));

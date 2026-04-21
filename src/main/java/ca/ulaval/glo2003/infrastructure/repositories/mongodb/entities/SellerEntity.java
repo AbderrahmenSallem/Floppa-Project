@@ -5,6 +5,7 @@ import dev.morphia.annotations.Id;
 
 @Entity("sellers")
 public class SellerEntity {
+
   private String name;
   private String birthdate;
   private String email;

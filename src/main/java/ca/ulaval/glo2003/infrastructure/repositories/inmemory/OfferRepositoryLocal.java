@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 public class OfferRepositoryLocal implements OfferRepository {
+
   private final Map<String, List<Offer>> offers = new HashMap<>();
 
   @Override
@@ -17,7 +18,7 @@ public class OfferRepositoryLocal implements OfferRepository {
   }
 
   @Override
-  public boolean offerFromBuyerForPorductIdExists(String buyer, String productId) {
+  public boolean offerFromBuyerForProductIdExists(String buyer, String productId) {
     if (!offers.containsKey(buyer)) return false;
 
     return offers.get(buyer).stream().anyMatch(offer -> offer.getProductId().equals(productId));

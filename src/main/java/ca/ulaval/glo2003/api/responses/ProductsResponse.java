@@ -5,6 +5,7 @@ import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
 import java.util.List;
 
 public class ProductsResponse {
+
   public List<ProductWithDetailsResponse> products;
 
   public static ProductsResponse from(List<ProductSummaryDto> dtos) {

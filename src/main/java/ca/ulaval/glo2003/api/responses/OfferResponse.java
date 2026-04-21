@@ -11,6 +11,7 @@ import java.util.List;
 @JsonbNillable
 @JsonbPropertyOrder({"count", "avgAmount", "minAmount", "maxAmount", "items"})
 public class OfferResponse {
+
   public int count;
   public Double avgAmount = null;
   public Double minAmount = null;

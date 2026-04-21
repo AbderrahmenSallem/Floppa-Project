@@ -5,6 +5,7 @@ import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
 import java.util.List;
 
 public class FavoritesResponse {
+
   public List<ProductWithDetailsResponse> products;
 
   public static FavoritesResponse from(List<ProductSummaryDto> dtos) {

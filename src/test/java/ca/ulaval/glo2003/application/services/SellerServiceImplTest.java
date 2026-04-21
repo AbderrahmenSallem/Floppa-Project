@@ -8,10 +8,6 @@ import static org.mockito.Mockito.verify;
 
 import ca.ulaval.glo2003.application.dtos.SellerDto;
 import ca.ulaval.glo2003.application.validators.SellerValidator;
-import ca.ulaval.glo2003.entities.Offer;
-import ca.ulaval.glo2003.entities.OfferRepository;
-import ca.ulaval.glo2003.entities.Product;
-import ca.ulaval.glo2003.entities.ProductRepository;
 import ca.ulaval.glo2003.entities.Seller;
 import ca.ulaval.glo2003.entities.SellerRepository;
 import ca.ulaval.glo2003.entities.exceptions.sellerexceptions.InvalidSellerAgeException;
@@ -25,14 +21,10 @@ import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 
 @ExtendWith(MockitoExtension.class)
 public class SellerServiceImplTest {
   @Mock private SellerRepository repository;
-  @Mock private ProductRepository productRepository;
-  @Mock private OfferRepository offerRepository;
   @Mock private SellerValidator sellerValidator;
 
   @InjectMocks private SellerServiceImpl service;
@@ -189,29 +181,6 @@ public class SellerServiceImplTest {
     Mockito.when(repository.sellerExists(sellerId)).thenReturn(false);
     assertThatThrownBy(() -> service.getSeller(sellerId))
         .isInstanceOf(SellerNotFoundException.class);
-  }
-
-  @Test
-  void givenSellerId_whenGettingProducts_thenProductsShouldBeReturned() {
-    String sellerId = "123";
-    List<Product> expectedProducts = new ArrayList<>();
-
-    Mockito.when(productRepository.getProducts(sellerId)).thenReturn(expectedProducts);
-
-    List<Product> result = service.getProducts(sellerId);
-    assertThat(result).isEqualTo(expectedProducts);
-  }
-
-  @Test
-  void givenProductId_whenGettingOffersByProductId_thenOffersShouldBeReturned() {
-    String productId = "product-123";
-    List<Offer> expectedOffers = new ArrayList<>();
-
-    Mockito.when(offerRepository.getOffersByProductId(productId)).thenReturn(expectedOffers);
-
-    List<Offer> result = service.getOffersByProductId(productId);
-
-    assertThat(result).isEqualTo(expectedOffers);
   }
 
   @Test

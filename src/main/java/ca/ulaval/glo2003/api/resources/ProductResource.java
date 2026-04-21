@@ -9,7 +9,6 @@ import ca.ulaval.glo2003.api.requests.CreateProductRequest;
 import ca.ulaval.glo2003.api.responses.OffersHistoryResponse;
 import ca.ulaval.glo2003.api.responses.ProductWithDetailsResponse;
 import ca.ulaval.glo2003.api.responses.ProductsResponse;
-import ca.ulaval.glo2003.application.dtos.OfferDto;
 import ca.ulaval.glo2003.application.dtos.OfferHistoryItemDto;
 import ca.ulaval.glo2003.application.dtos.ProductDto;
 import ca.ulaval.glo2003.application.dtos.ProductFilterDto;
@@ -17,6 +16,7 @@ import ca.ulaval.glo2003.application.dtos.ProductSummaryDto;
 import ca.ulaval.glo2003.application.services.FavoriteServiceImpl;
 import ca.ulaval.glo2003.application.services.OfferServiceImpl;
 import ca.ulaval.glo2003.application.services.ProductServiceImpl;
+import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.Product;
 
 import jakarta.inject.Inject;
@@ -32,11 +32,11 @@ import java.net.URI;
 
 @Path("/products")
 public class ProductResource {
-  private final String SELLER_HEADER_KEY = "X-Seller-Id";
+
+  private static final String SELLER_HEADER_KEY = "X-Seller-Id";
+  private static final String BUYER_HEADER_KEY = "X-Buyer-Username";
   private final ProductFilterMapper filterMapper = new ProductFilterMapper();
   private ProductServiceImpl productService;
-
-  private final String BUYER_HEADER_KEY = "X-Buyer-Username";
   private OfferServiceImpl offerService;
   private FavoriteServiceImpl favoriteService;
 
@@ -59,8 +59,9 @@ public class ProductResource {
       @Context UriInfo uriInfo) {
     ProductDto dto =
         ProductAssembler.createProductDtoFromProductRequest(createProductRequest, sellerId);
-    Product product = productService.createProduct(dto, sellerId);
-    URI location = uriInfo.getAbsolutePathBuilder().path(product.getId()).build();
+    Product product = ProductAssembler.createProductFromProductDto(dto);
+    Product createdProduct = productService.createProduct(product, sellerId);
+    URI location = uriInfo.getAbsolutePathBuilder().path(createdProduct.getId()).build();
     return Response.created(location).build();
   }
 
@@ -97,9 +98,8 @@ public class ProductResource {
       @HeaderParam(BUYER_HEADER_KEY) @NotBlank String buyer,
       @Valid CreateOfferRequest createOfferRequest,
       @Context UriInfo uriInfo) {
-    OfferDto offerDto =
-        OfferAssembler.createOfferDtoFromCreateOfferRequest(createOfferRequest, buyer, productId);
-    offerService.createOffer(offerDto);
+    Offer offer = OfferAssembler.createOfferFromRequest(createOfferRequest, buyer, productId);
+    offerService.createOffer(offer);
     return Response.status(Response.Status.CREATED).build();
   }
 

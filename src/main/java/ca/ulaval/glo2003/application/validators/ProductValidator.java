@@ -1,6 +1,5 @@
 package ca.ulaval.glo2003.application.validators;
 
-import ca.ulaval.glo2003.application.dtos.ProductDto;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductRepository;
 import ca.ulaval.glo2003.entities.exceptions.productexceptions.InvalidProductPriceException;
@@ -16,8 +15,8 @@ public class ProductValidator {
 
   @Inject private ProductRepository productRepository;
 
-  public void ensureValidPrice(ProductDto dto) {
-    if (dto.price < MIN_PRODUCT_PRICE) {
+  public void ensureValidPrice(Product product) {
+    if (product.getPrice() < MIN_PRODUCT_PRICE) {
       throw new InvalidProductPriceException("Price must be at least " + MIN_PRODUCT_PRICE);
     }
   }

@@ -6,6 +6,7 @@ import ca.ulaval.glo2003.entities.Seller;
 import java.time.LocalDate;
 
 public class SellerFactory {
+
   public Seller create(
       String name, String birthdate, String email, String phoneNumber, String bio) {
     return new Seller(

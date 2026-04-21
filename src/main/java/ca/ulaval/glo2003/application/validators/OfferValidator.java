@@ -1,6 +1,6 @@
 package ca.ulaval.glo2003.application.validators;
 
-import ca.ulaval.glo2003.application.dtos.OfferDto;
+import ca.ulaval.glo2003.entities.Offer;
 import ca.ulaval.glo2003.entities.OfferRepository;
 import ca.ulaval.glo2003.entities.Product;
 import ca.ulaval.glo2003.entities.ProductRepository;
@@ -18,26 +18,26 @@ public class OfferValidator {
   @Inject private OfferRepository offerRepository;
   @Inject private ProductRepository productRepository;
 
-  public void ensureValidOfferParams(OfferDto dto) {
-    Product product = productRepository.getProduct(dto.productId);
-    if (dto.amount <= product.getPrice()) {
+  public void ensureValidOfferParams(Offer offer) {
+    Product product = productRepository.getProduct(offer.getProductId());
+    if (offer.getAmount() <= product.getPrice()) {
       throw new InvalidOfferAmountException("Offer amount must be greater than the product price");
     }
-    if (dto.message.length() < MIN_MESSAGE_LENGTH) {
+    if (offer.getMessage().length() < MIN_MESSAGE_LENGTH) {
       throw new InvalidMessageLengthException(
           "Offer message must be at least " + MIN_MESSAGE_LENGTH + " characters long");
     }
   }
 
-  public void ensureBuyerHasNoOfferOnProduct(OfferDto dto) {
-    if (offerRepository.offerFromBuyerForPorductIdExists(dto.buyer, dto.productId)) {
+  public void ensureBuyerHasNoOfferOnProduct(Offer offer) {
+    if (offerRepository.offerFromBuyerForProductIdExists(offer.getBuyer(), offer.getProductId())) {
       throw new BuyerOfferOnProductAlreadyExistsException(
-          "Buyer " + dto.buyer + " already has an offer on product " + dto.productId);
+          "Buyer " + offer.getBuyer() + " already has an offer on product " + offer.getProductId());
     }
   }
 
   public void ensureBuyerHasOfferOnProduct(String buyer, String productId) {
-    if (!offerRepository.offerFromBuyerForPorductIdExists(buyer, productId)) {
+    if (!offerRepository.offerFromBuyerForProductIdExists(buyer, productId)) {
       throw new NoOfferOnProductByBuyerException(
           "Buyer " + buyer + " does not have an offer on product " + productId);
     }
