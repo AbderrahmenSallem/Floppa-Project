@@ -160,8 +160,21 @@ Oui, absolument. L’IA est un outil puissant, mais elle ne remplace pas le juge
 
 ### Décrire les rôles de classes principales :
 
+Le projet est organisé autour de plusieurs couches ayant des responsabilités distinctes.
+
+- Les contrôleurs exposent les routes REST de l’application. Ils reçoivent les requêtes HTTP, valident les paramètres de base et retournent les réponses appropriées.
+- Les services contiennent la logique applicative. Ils coordonnent les opérations liées aux produits, aux offres, aux favoris et aux vendeurs.
+- Les classes du domaine représentent les concepts principaux du système, comme les produits, les offres, les vendeurs et les acheteurs.
+- Les repositories assurent l’accès aux données. Ils permettent de sauvegarder, rechercher et mettre à jour les entités sans exposer directement la base de données aux autres couches.
+- Les DTO servent à transporter les données entre l’API et les clients, en évitant d’exposer directement les objets internes du domaine.
+
 ### Choix d'architecture :
 
+Nous avons choisi une architecture en couches afin de séparer clairement les responsabilités du projet. La couche API gère les échanges HTTP, la couche applicative contient les règles d’affaires, la couche domaine représente les concepts principaux, et la couche persistance s’occupe de l’accès aux données.
+
+Ce choix facilite la maintenance, car une modification dans une couche a moins d’impact sur les autres. Par exemple, les changements liés aux routes REST ne devraient pas modifier directement la logique métier ou l’accès aux données. Cette architecture rend aussi le projet plus testable, puisque les services peuvent être testés indépendamment des contrôleurs et de la base de données.
+
+Cette séparation a été particulièrement utile pour les stories ajoutées, comme la gestion des produits favoris et l’historique des offres reçues par produit. Ces fonctionnalités nécessitent de coordonner plusieurs concepts du domaine tout en gardant une API claire et cohérente.
 
 ## Outils de métrique:
 ![Diagramme d’architecture TP4](./img/outils_metriques1.tp4.png)
