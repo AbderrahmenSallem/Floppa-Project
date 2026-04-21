@@ -33,9 +33,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          # Évite que le scanner tombe sur localhost:9000 (défaut SonarQube local) si une variable / cache Maven le force.
+          SONAR_HOST_URL: https://sonarcloud.io
         run: |
           if [ -z "${SONAR_TOKEN:-}" ]; then
             echo "::notice title=SonarCloud::SONAR_TOKEN absent — analyse ignorée (ajouter le secret pour SonarCloud)."
             exit 0
           fi
-          mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+          mvn -B \
+            -Dsonar.host.url=https://sonarcloud.io \
+            org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
