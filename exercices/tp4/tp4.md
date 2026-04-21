@@ -158,6 +158,11 @@ Oui, absolument. L’IA est un outil puissant, mais elle ne remplace pas le juge
 ### Diagramme
 ![Diagramme d’architecture TP4](./img/Diagramme_architecture.tp4.png)
 
+**Outils utilisés :**
+
+Le diagramme a été réalisé à partir de la structure du projet et des classes principales du TP4. Il illustre les couches API, Application, Domaine et Infrastructure ainsi que les dépendances entre les ressources, services, repositories et entités.
+
+
 ### Décrire les rôles de classes principales :
 
 ### Couche API
@@ -292,6 +297,12 @@ Oui, absolument. L’IA est un outil puissant, mais elle ne remplace pas le juge
 #### ProductCategory
 **Rôle :** Enumération des catégories métier de produit.
 
+
+#### Exceptions métier
+(`sellerexceptions`, `productexceptions`, `offerexceptions`, `favoriteexceptions`) **Rôle :** Représenter explicitement les violations de règles métier.
+
+### Couche Infrastructure
+
 #### Contrats de repository
 - `SellerRepository`
 - `ProductRepository`
@@ -299,11 +310,6 @@ Oui, absolument. L’IA est un outil puissant, mais elle ne remplace pas le juge
 - `FavoriteRepository`
 
 **Rôle :** Définir les contrats d'accès aux données, indépendamment du stockage.
-
-#### Exceptions métier
-(`sellerexceptions`, `productexceptions`, `offerexceptions`, `favoriteexceptions`) **Rôle :** Représenter explicitement les violations de règles métier.
-
-### Couche Infrastructure
 
 #### Implémentations locales (in-memory)
 - `SellerRepositoryLocal`
