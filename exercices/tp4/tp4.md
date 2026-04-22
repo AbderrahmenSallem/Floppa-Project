@@ -156,7 +156,7 @@ Analyse détaillée (issues, smells, couverture, etc.) :
 ## Requis architecturaux
 
 ### Diagramme
-![Diagramme d’architecture TP4](./images/Diagramme_architecture.tp4.png)
+![Diagramme d’architecture](./images/Diagramme_architecture.png)
 
 **Outils utilisés :**
 
