@@ -95,7 +95,7 @@ Quand un bogue ou une erreur apparaissait, nous avons essayé de partir du messa
 
 
 
-**Leçons apprises :****Leçons apprises :**
+**Leçons apprises :**
 
 Nous avons appris qu’il est important de valider souvent son travail, même pour des changements qui semblent simples. Un petit refactor ou un changement d’import peut avoir des effets sur plusieurs tests. Nous avons aussi appris que les outils comme Maven, Spotless et la CI sont utiles pour détecter rapidement les erreurs, mais qu’ils doivent être utilisés régulièrement pour être vraiment efficaces.
 
@@ -124,39 +124,35 @@ Décrivez-en **au moins deux**. Il peut s'agir d'apprentissages techniques, prat
  
 
 
-### Outils d'intelligence artificielle
+## Outils d'analyses de code
 
-#### 1) Avez-vous utilisé, dans le cadre du cours, du projet ou à titre personnel, un outil d’intelligence artificielle (ex. : ChatGPT, Copilot, Claude, Cursor, etc.) pour vous aider à programmer?
-- Si **oui**, lequel et comment l’avez-vous utilisé? (ex. : amélioration de la qualité du code, exploration, résolution de bogues, etc.).
-- Si **non**, quelles raisons vous ont empêché d’en utiliser un?
-##### Réponse :
-Oui, nous avons utilisé **ChatGPT** et **Claude** tout au long du projet. Ces outils nous ont principalement servi à améliorer la qualité du code : ils nous permettaient d’obtenir des suggestions de refactoring, de vérifier la cohérence de notre logique et de repérer des bogues potentiels avant même d’exécuter les tests. Nous les avons également utilisés pour comparer différentes approches architecturales — par exemple, pour évaluer les compromis entre différents patterns de conception dans le contexte d’une API REST en Java. Cette double utilisation (ChatGPT et Claude) nous a permis de croiser les réponses et de prendre des décisions plus éclairées.
+### Qualité du code — SonarCloud
 
+#### Configuration
 
-#### 2)En vous basant sur votre expérience dans ce projet, quel est le principal avantage de l’IA pour le développement logiciel? Expliquez en quelques phrases.
-##### Réponse :
-Le principal avantage que nous avons constaté est l’**accélération de la prise de décision technique**. Face à un choix d’architecture ou à un bug difficile à cerner, l’IA offre rapidement plusieurs pistes de réflexion documentées, ce qui réduit considérablement le temps passé à chercher dans la documentation ou à tâtonner. Elle agit comme un collaborateur disponible à tout moment, capable d’expliquer des concepts complexes et d’adapter ses réponses au contexte précis du projet.
+- Projet SonarCloud lié au dépôt ; secret **`SONAR_TOKEN`** configuré dans GitHub (Settings → Secrets).
+- Le workflow **CI** (`.github/workflows/ci.yml`) exécute `mvn verify` puis l’analyse **`mvn sonar:sonar`** à chaque push et PR sur **`main`** et **`develop`**.
+- Fichier `sonar-project.properties` à la racine : ajuster **`sonar.organization`** et **`sonar.projectKey`** selon le projet créé sur [SonarCloud](https://sonarcloud.io).
+- La couverture est lue depuis le rapport JaCoCo (`target/site/jacoco/jacoco.xml`) produit par `mvn verify`.
+- Le point d’entrée (`Main`) et le package `monitoring` sont exclus du calcul de couverture Sonar (`sonar.coverage.exclusions`) : code d’amorçage / intégration Sentry.
+- Le pipeline ne bloque pas sur la Quality Gate Sonar (`sonar.qualitygate.wait=false`) : l’analyse et les résultats restent visibles sur SonarCloud ; si la gate projet impose encore un seuil strict sur les PR, l’ajuster dans SonarCloud (Administration) avec l’équipe.
 
+#### Captures d’écran
 
-#### 3) Quels risques concrets avez-vous observés (ou pourriez-vous anticiper) en utilisant l’IA dans un projet comme celui-ci?
-##### Réponse :
-Le risque principal que nous avons observé est la **confiance aveugle envers les suggestions de l’IA**. Il nous est arrivé que des réponses semblent correctes en surface mais introduisent des incohérences avec le reste du code ou ne respectent pas les conventions établies dans notre projet. Un autre risque est la **dépendance** : à force d’utiliser l’IA pour débloquer des situations, on peut perdre le réflexe de comprendre profondément un problème avant de chercher une solution. Enfin, l’IA peut générer du code fonctionnel mais non sécurisé, notamment sur des aspects comme la validation des entrées ou la gestion des exceptions.
+Analyse globale (tableau de bord / vue sommaire) :
 
+![SonarCloud — vue globale](./images/sonar-overview.png)
 
-#### 4) Selon vous, aura-t-on toujours besoin de spécialistes en développement logiciel malgré cette technologie? Justifiez votre réponse.
-##### Réponse :
-Oui, absolument. L’IA est un outil puissant, mais elle ne remplace pas le jugement d’un ingénieur expérimenté. Elle ne comprend pas le contexte métier d’un projet, ne prend pas de responsabilité sur les décisions d’architecture, et ne peut pas anticiper les besoins futurs d’un système. Les spécialistes restent indispensables pour cadrer les problèmes, valider les solutions proposées par l’IA, assurer la sécurité et la maintenabilité du code, et gérer la complexité humaine des projets. L’IA augmente la productivité des développeurs — elle ne les remplace pas.
+Analyse détaillée (issues, smells, couverture, etc.) :
 
+![SonarCloud — détail](./images/sonar-issues-detail.png)
 
-
-## Outils d'analyses de code ()
-
-
+---
 
 ## Requis architecturaux
 
 ### Diagramme
-![Diagramme d’architecture TP4](./img/Diagramme_architecture.tp4.png)
+![Diagramme d’architecture TP4](./images/Diagramme_architecture.tp4.png)
 
 **Outils utilisés :**
 
@@ -373,8 +369,31 @@ Le diagramme a été réalisé à partir de la structure du projet et des classe
 - Ce choix est cohérent pour le TP, mais augmente le couplage inter-agrégats et sera à surveiller si le domaine continue de grossir.
 
 ## Outils de métrique:
-![Diagramme d’architecture TP4](./img/outils_metriques1.tp4.png)
 
+![Outils de métrique — capture](./images/outils_metriques1.tp4.png)
+
+### Outils d'intelligence artificielle
+
+#### 1) Avez-vous utilisé, dans le cadre du cours, du projet ou à titre personnel, un outil d’intelligence artificielle (ex. : ChatGPT, Copilot, Claude, Cursor, etc.) pour vous aider à programmer?
+- Si **oui**, lequel et comment l’avez-vous utilisé? (ex. : amélioration de la qualité du code, exploration, résolution de bogues, etc.).
+- Si **non**, quelles raisons vous ont empêché d’en utiliser un?
+##### Réponse :
+Oui, nous avons utilisé **ChatGPT** et **Claude** tout au long du projet. Ces outils nous ont principalement servi à améliorer la qualité du code : ils nous permettaient d’obtenir des suggestions de refactoring, de vérifier la cohérence de notre logique et de repérer des bogues potentiels avant même d’exécuter les tests. Nous les avons également utilisés pour comparer différentes approches architecturales — par exemple, pour évaluer les compromis entre différents patterns de conception dans le contexte d’une API REST en Java. Cette double utilisation (ChatGPT et Claude) nous a permis de croiser les réponses et de prendre des décisions plus éclairées.
+
+
+#### 2)En vous basant sur votre expérience dans ce projet, quel est le principal avantage de l’IA pour le développement logiciel? Expliquez en quelques phrases.
+##### Réponse :
+Le principal avantage que nous avons constaté est l’**accélération de la prise de décision technique**. Face à un choix d’architecture ou à un bug difficile à cerner, l’IA offre rapidement plusieurs pistes de réflexion documentées, ce qui réduit considérablement le temps passé à chercher dans la documentation ou à tâtonner. Elle agit comme un collaborateur disponible à tout moment, capable d’expliquer des concepts complexes et d’adapter ses réponses au contexte précis du projet.
+
+
+#### 3) Quels risques concrets avez-vous observés (ou pourriez-vous anticiper) en utilisant l’IA dans un projet comme celui-ci?
+##### Réponse :
+Le risque principal que nous avons observé est la **confiance aveugle envers les suggestions de l’IA**. Il nous est arrivé que des réponses semblent correctes en surface mais introduisent des incohérences avec le reste du code ou ne respectent pas les conventions établies dans notre projet. Un autre risque est la **dépendance** : à force d’utiliser l’IA pour débloquer des situations, on peut perdre le réflexe de comprendre profondément un problème avant de chercher une solution. Enfin, l’IA peut générer du code fonctionnel mais non sécurisé, notamment sur des aspects comme la validation des entrées ou la gestion des exceptions.
+
+
+#### 4) Selon vous, aura-t-on toujours besoin de spécialistes en développement logiciel malgré cette technologie? Justifiez votre réponse.
+##### Réponse :
+Oui, absolument. L’IA est un outil puissant, mais elle ne remplace pas le jugement d’un ingénieur expérimenté. Elle ne comprend pas le contexte métier d’un projet, ne prend pas de responsabilité sur les décisions d’architecture, et ne peut pas anticiper les besoins futurs d’un système. Les spécialistes restent indispensables pour cadrer les problèmes, valider les solutions proposées par l’IA, assurer la sécurité et la maintenabilité du code, et gérer la complexité humaine des projets. L’IA augmente la productivité des développeurs — elle ne les remplace pas.
 
 # Sécurité Logicielle
 
@@ -456,9 +475,9 @@ Une tentative d’intégration de CodeQL a également été réalisée via un wo
 
    Notre `CONTRIBUTING.md` s’inspire du **[Nayafia Contributing Template](https://github.com/nayafia/contributing-template/blob/HEAD/CONTRIBUTING-template.md)**, tel qu’indiqué dans la section « Why We Chose This Model » du fichier. Nous avons retenu ce modèle pour sa structure complète et éprouvée qui couvre tous les aspects essentiels d’une contribution (processus, conventions de branches, revue de code, rapport de bugs, etc.). Il a été entièrement réécrit et adapté aux outils concrets de notre projet (Java 21, Maven, Spotless, MongoDB, GitHub Actions) pour éviter tout plagiat tout en bénéficiant d’une base solide.
 
-# Description des stories ajoutées :
+## Description des stories ajoutées
 
-# Ajouter un produit aux favoris
+### Ajouter un produit aux favoris
 
 Permet à un acheteur de gérer sa liste de produits favoris et de la consulter. L'acheteur est identifié via le header `X-Buyer-Username`, cohérent avec l'identification utilisée pour les offres.
 
@@ -566,7 +585,8 @@ Permet à un acheteur de gérer sa liste de produits favoris et de la consulter.
 
 
 ---
-# Historique des offres reçues par produit
+
+### Historique des offres reçues par produit
 
 Permet au vendeur de consulter toutes les offres soumises sur l'un de ses produits, avec leur statut (en attente ou gagnante). Cela donne de la visibilité au vendeur sur l'intérêt porté à ses produits.
 
@@ -652,26 +672,3 @@ Vue globale du dashboard Sentry (liste des erreurs) :
 Vue détaillée d’une erreur (stack trace, contexte) :
 
 ![Sentry — détail d’une erreur](./images/sentry-issue-detail.png)
-
----
-
-## Qualité du code — SonarCloud
-
-### Configuration
-
-- Projet SonarCloud lié au dépôt ; secret **`SONAR_TOKEN`** configuré dans GitHub (Settings → Secrets).
-- Le workflow **CI** (`.github/workflows/ci.yml`) exécute `mvn verify` puis l’analyse **`mvn sonar:sonar`** à chaque push et PR sur **`main`** et **`develop`**.
-- Fichier `sonar-project.properties` à la racine : ajuster **`sonar.organization`** et **`sonar.projectKey`** selon le projet créé sur [SonarCloud](https://sonarcloud.io).
-- La couverture est lue depuis le rapport JaCoCo (`target/site/jacoco/jacoco.xml`) produit par `mvn verify`.
-- Le point d’entrée (`Main`) et le package `monitoring` sont exclus du calcul de couverture Sonar (`sonar.coverage.exclusions`) : code d’amorçage / intégration Sentry.
-- Le pipeline ne bloque pas sur la Quality Gate Sonar (`sonar.qualitygate.wait=false`) : l’analyse et les résultats restent visibles sur SonarCloud ; si la gate projet impose encore un seuil strict sur les PR, l’ajuster dans SonarCloud (Administration) avec l’équipe.
-
-### Captures d’écran
-
-Analyse globale (tableau de bord / vue sommaire) :
-
-![SonarCloud — vue globale](./images/sonar-overview.png)
-
-Analyse détaillée (issues, smells, couverture, etc.) :
-
-![SonarCloud — détail](./images/sonar-issues-detail.png)
