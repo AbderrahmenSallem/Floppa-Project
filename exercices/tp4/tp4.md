@@ -374,8 +374,6 @@ Le diagramme a été réalisé à partir de la structure du projet et des classe
 
 ## Outils de métrique:
 
-![Outils de métrique — capture](./images/outils_metriques1.tp4.png)
-
 ## Outils d'intelligence artificielle
 
 #### 1) Avez-vous utilisé, dans le cadre du cours, du projet ou à titre personnel, un outil d’intelligence artificielle (ex. : ChatGPT, Copilot, Claude, Cursor, etc.) pour vous aider à programmer?
