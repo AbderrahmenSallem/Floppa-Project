@@ -2,14 +2,19 @@
 
 ## Planification du travail :
 Nous suivons une méthodologie agile stricte avec :
-- **Découpage horizentale** : 
+
+- **Découpage verticale** : 
+Les fonctionnalités sont découpées en petites unités complètes (vertical slices) apportant de la valeur utilisateur. Chaque story inclut toutes les couches nécessaires (API, logique métier, persistance, tests), ce qui permet d’obtenir rapidement un produit fonctionnel à chaque itération, conformément à une approche incrémentale.
+
 - **Branches dédiées** : 
-- **TDD partiel** : Les tests unitaires sont écrits avant ou pendant l'implémentation
+Chaque fonctionnalité ou correction est développée dans une branche Git distincte afin d’isoler les changements. Cela permet un développement parallèle sans interférence entre les membres de l’équipe et facilite la gestion de configuration et des changements (merge, review, historique).
+
+- **TDD partiel** : 
+Les tests unitaires sont écrits avant ou pendant l’implémentation afin de valider rapidement le comportement du code. Cette approche améliore la qualité du logiciel.
 
 ## Github Project: Tableau Kanban
 
 ![Github Project](./images/tp4-project.png)
-
 
 
 ## Milestone
@@ -58,8 +63,7 @@ Nous suivons une méthodologie agile stricte avec :
 
 ## Processus
 
-1) Décrivez **deux problématiques** liées à votre processus et proposez **deux plans distincts par problématique** pour les résoudre. Soyez
-constructifs dans vos critiques et évitez d'attribuer la faute à une personne ou un groupe en particulier.
+1) Décrivez **deux problématiques** liées à votre processus et proposez **deux plans distincts par problématique** pour les résoudre. Soyez constructifs dans vos critiques et évitez d'attribuer la faute à une personne ou un groupe en particulier.
 
 ### Problématique 1 : Difficulté à garder les branches synchronisées
 
@@ -67,19 +71,21 @@ Pendant le projet, il nous est arrivé de travailler sur des branches qui n’é
 
 **Plan de résolution proposé :**  
 Pour éviter ce problème, nous pourrions prendre l’habitude de faire des mises à jour plus régulières de nos branches avec la branche de développement. Avant de commencer une tâche ou avant d’ouvrir une PR, il faudrait vérifier l’état de la branche avec `git status`, récupérer les changements récents et lancer les tests. Nous pourrions aussi garder les branches plus petites et les merger plus rapidement pour éviter qu’elles restent ouvertes trop longtemps.
-  
+
+**Deuxième plan de résolution :**  
+Nous pourrions également renforcer l’utilisation de l’intégration continue en exigeant que chaque branche soit synchronisée avec la branche principale avant le merge (via un rebase ou merge obligatoire). De plus, instaurer une règle d’équipe comme « intégrer au moins une fois par jour » permettrait de réduire les écarts entre les branches et d’éviter un “integration hell”.
 
 ---
 
-### Problématique 2 : Validation locale pas toujours faite au bon moment
+### Problématique 2 : Couverture et régularité des tests insuffisantes
 
-Pendant le projet, il nous est arrivé de pousser ou de préparer une PR avant d’avoir complètement validé les changements localement. Parfois, des erreurs de formatage, des tests qui échouaient ou des problèmes d’imports apparaissaient seulement après coup. Cela ralentissait le travail, parce qu’il fallait revenir corriger des détails qui auraient pu être détectés plus tôt.
+Même si nous avons appliqué du TDD partiel, les tests n’étaient pas toujours écrits de manière systématique. Certaines fonctionnalités étaient implémentées rapidement sans tests complets, ce qui a entraîné des régressions ou des bugs détectés tardivement.
 
 **Plan de résolution proposé :**  
-Pour résoudre ce problème, nous appliquerions une règle plus stricte avant chaque commit ou PR : lancer au minimum `mvn spotless:check` et `mvn test`, et utiliser `mvn spotless:apply` si le formatage n’est pas conforme. Cela permettrait de détecter les erreurs plus tôt et de garder des PR plus propres dès le départ.
+Nous pourrions rendre obligatoire l’écriture de tests unitaires pour chaque nouvelle fonctionnalité ou correction de bug. Les tests devraient couvrir les cas normaux, les cas limites et les erreurs possibles afin de garantir le bon comportement du code. Cela permettrait de détecter les problèmes plus tôt et d’améliorer la qualité globale du logiciel.
 
- 
-
+**Deuxième plan de résolution :**  
+Nous pourrions intégrer des règles dans le pipeline CI (ex : refus du merge si certains tests échouent ou si la couverture de tests est insuffisante). En complément, adopter une culture de responsabilité collective où chaque membre vérifie les tests lors des revues de code permettrait d’assurer une meilleure discipline et une qualité constante du produit.
 
 2) Décrivez la démarche que vous avez entreprise pour intégrer de nouveaux outils technologiques. Quelles étaient les étapes du processus? 
 Comment avez-vous réagi aux différents bogues? Avez-vous exploré ces outils à l'aide de tests unitaires ou manuels? Qu'avez-vous appris grâce à cette démarche?
@@ -94,11 +100,9 @@ Pour intégrer de nouveaux outils ou de nouvelles pratiques, nous avons généra
 Quand un bogue ou une erreur apparaissait, nous avons essayé de partir du message d’erreur pour détecter le problème , on vérifie l’état du dépôt, les fichiers touchés et les tests concernés. Ensuite, nous corrigions le problème de façon ciblée et nous relancions les commandes Maven pour confirmer que la correction fonctionnait.
 
 
-
 **Leçons apprises :**
 
 Nous avons appris qu’il est important de valider souvent son travail, même pour des changements qui semblent simples. Un petit refactor ou un changement d’import peut avoir des effets sur plusieurs tests. Nous avons aussi appris que les outils comme Maven, Spotless et la CI sont utiles pour détecter rapidement les erreurs, mais qu’ils doivent être utilisés régulièrement pour être vraiment efficaces.
-
 
 
 3) Quels sont les **bons coups** de votre équipe? De quelles réalisations êtes-vous fiers? Nommez-en **trois**.
@@ -372,7 +376,7 @@ Le diagramme a été réalisé à partir de la structure du projet et des classe
 
 ![Outils de métrique — capture](./images/outils_metriques1.tp4.png)
 
-### Outils d'intelligence artificielle
+## Outils d'intelligence artificielle
 
 #### 1) Avez-vous utilisé, dans le cadre du cours, du projet ou à titre personnel, un outil d’intelligence artificielle (ex. : ChatGPT, Copilot, Claude, Cursor, etc.) pour vous aider à programmer?
 - Si **oui**, lequel et comment l’avez-vous utilisé? (ex. : amélioration de la qualité du code, exploration, résolution de bogues, etc.).
@@ -434,6 +438,44 @@ Une tentative d’intégration de CodeQL a également été réalisée via un wo
 ---
 ## Pratiques sécuritaires
 
+### Gestion des secrets
+- Aucun secret hardcodé : `SENTRY_DSN`, `MONGO_CLUSTER_URL`, `MONGO_DATABASE`, `PORT`, `SONAR_TOKEN` sont lus depuis les variables d'environnement
+- `SentryBootstrap` vérifie que `SENTRY_DSN` est non vide avant d'initialiser (pas de crash si absent)
+- `SONAR_TOKEN` et `GITHUB_TOKEN` passent par les secrets GitHub Actions (jamais en clair dans le code)
+- `.gitignore` exclut `.env`, `secrets/`, `credentials.json`, `*.pem`, `*.key`, `*.cert`
+
+### Validation des entrées
+- Annotations Jakarta Bean Validation sur toutes les requêtes API : `@Valid`, `@NotBlank`, `@NotNull`
+- Header `X-Buyer-Username` protégé avec `@NotBlank`
+- `ProductFilterMapper` valide et rejette les paramètres de query invalides (prix négatifs, catégorie inconnue, plage min > max)
+
+### Gestion des erreurs centralisée
+- Exception mappers dédiés par domaine : `ProductExceptionMapper`, `SellerExceptionMapper`, `OfferExceptionMapper`, `FavoriteExceptionMapper`
+- `UnhandledThrowableMapper` capte toutes les exceptions non prévues pour éviter d'exposer des stack traces au client
+
+### Monitoring en production
+- Sentry (`io.sentry:sentry:7.19.0`) intégré pour capturer les erreurs runtime
+- Sentry activé uniquement si `SENTRY_DSN` est présent — aucune dépendance bloquante si absent
+
+### Analyse de qualité en CI
+- SonarCloud déclenché à chaque push/PR sur `main` et `develop`
+- JaCoCo pour mesurer la couverture de tests (rapport sous `target/site/jacoco`)
+- Spotless (Google Java Format) pour la vérification du formatage
+
+### Principe du moindre privilège dans les workflows
+- Workflow `correction.yml` : `permissions: contents: read` uniquement
+- Workflow `deploy.yml` : `permissions: contents: read, packages: write` (minimum pour publier sur GHCR)
+
+### Verrouillage des dépendances
+- Toutes les versions explicitement fixées dans `pom.xml` (Mockito `5.11.0`, JUnit `5.10.2`, AssertJ `3.25.3`, Jackson `2.16.2`, etc.)
+- BOM Jersey `3.1.11` importé via `dependencyManagement`
+
+### Déploiement sécurisé
+- Image Docker taguée avec le SHA du commit (`${{ github.sha }}`) pour la traçabilité
+- Authentification GHCR via `${{ secrets.GITHUB_TOKEN }}` (jamais de mot de passe en clair)
+
+### Configuration du port runtime
+- `ServerConfiguration` lit `PORT` depuis l'environnement avec fallback sur `8080`, valide le format et loggue un avertissement si invalide
 
 ---
 ## Open Sourcing
